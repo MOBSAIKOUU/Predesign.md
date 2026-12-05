@@ -6,7 +6,7 @@
   display: flex;
   overflow: hidden;
   height: 22px;
-  border: 1px solid #ffffff30;
+  border: 1px solid var(--app-border-strong);
   border-radius: 4px;
 }
 .swatches > span {
@@ -19,10 +19,10 @@
   gap: 10px;
   width: 100%;
   padding: 9px;
-  background: #252525;
-  border: 1px solid #414141;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
   border-radius: 5px;
-  color: #ccc;
+  color: var(--app-text-secondary);
   font-size: 10px;
   text-align: left;
 }
@@ -53,18 +53,18 @@
 .option {
   min-width: 0;
   text-align: left;
-  border: 1px solid #3c3c3c;
-  background: #222;
+  border: 1px solid var(--app-border);
+  background: var(--app-control);
   border-radius: 5px;
   padding: 6px;
-  color: #bdbdbd;
+  color: var(--app-text-secondary);
 }
 .option:hover {
-  border-color: #777;
+  border-color: var(--app-text-subtle);
 }
 .option[aria-pressed='true'] {
-  border-color: #b3b3b3;
-  background: #303030;
+  border-color: var(--app-selection-indicator);
+  background: var(--app-selected);
 }
 .option > span:last-child {
   display: flex;

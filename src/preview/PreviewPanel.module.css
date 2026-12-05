@@ -14,7 +14,7 @@
   justify-content: space-between;
   gap: 20px;
   padding: 26px 35px 21px;
-  color: #929292;
+  color: var(--app-text-muted);
   font-size: 10px;
 }
 .toolbar > div {
@@ -24,29 +24,29 @@
 }
 .toolbar strong {
   font-weight: 450;
-  color: #cecece;
+  color: var(--app-text);
 }
 .liveDot {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: #b3b3b3;
-  box-shadow: 0 0 0 3px #ffffff06;
+  background: var(--app-selection-indicator);
+  box-shadow: 0 0 0 3px var(--app-canvas-dot);
   margin-right: 2px;
 }
 .divider {
-  color: #4a4a4a;
+  color: var(--app-border-strong);
   padding: 0 6px;
 }
 .frameLabel {
   display: flex;
   gap: 6px;
   align-items: center;
-  color: #909090;
+  color: var(--app-text-muted);
   font-size: 9px;
   padding: 5px 8px;
-  border: 1px solid #303030;
-  background: #191919;
+  border: 1px solid var(--app-border);
+  background: var(--app-header);
   border-radius: 5px;
 }
 .canvas {
@@ -57,11 +57,15 @@
   align-items: center;
   overflow: hidden;
   padding: 28px 40px 35px;
-  background-image: radial-gradient(#ffffff13 0.65px, transparent 0.65px);
+  background-image: radial-gradient(var(--app-canvas-dot) 0.65px, transparent 0.65px);
   background-size: 18px 18px;
   background-position: center top;
 }
 .frameArea {
+  /* Keep native controls and scrollbars stable when the surrounding editor changes mode. */
+  color: var(--preview-text);
+  color-scheme: dark;
+  --preview-scrollbar: #454545;
   width: 100%;
   display: flex;
   align-items: start;
@@ -75,7 +79,7 @@
   justify-content: space-between;
   gap: 15px;
   padding: 17px 40px 24px;
-  color: #828282;
+  color: var(--app-text-subtle);
   font-size: 9px;
 }
 .canvasFooter > span {
@@ -85,7 +89,7 @@
 }
 .canvasFooter > span:last-child {
   font-size: 8px;
-  color: #686868;
+  color: var(--app-border-strong);
 }
 .workspaceFooter {
   flex-shrink: 0;
@@ -94,8 +98,8 @@
   justify-content: space-between;
   gap: 10px;
   padding: 13px 35px;
-  border-top: 1px solid #252525;
-  color: #696969;
+  border-top: 1px solid var(--app-surface);
+  color: var(--app-text-subtle);
   font-size: 8px;
 }
 .workspaceFooter > span:first-child {

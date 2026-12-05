@@ -1,6 +1,9 @@
 /** Composes the workspace header, design panel, and live preview. Registers browser lifecycle saving without owning design-update logic. */
 import { useEffect } from 'react';
-import { Check, ChevronRight, CircleHelp, Layers, X } from 'lucide-react';
+import { Check, ChevronRight, CircleHelp, Moon, Sun, X } from 'lucide-react';
+import { useInterfaceTheme } from './useInterfaceTheme';
+import darkLogo from '../assets/md-logo-dark.svg';
+import lightLogo from '../assets/md-logo-light.svg';
 import { designStore, useDesignStore } from '../design/useDesignStore';
 import DesignPanel from '../editor/DesignPanel';
 import PreviewPanel from '../preview/PreviewPanel';
@@ -16,6 +19,9 @@ const saveLabels = {
 };
 
 export default function App() {
+  const { interfaceTheme, toggleInterfaceTheme } = useInterfaceTheme();
+  const isDarkMode = interfaceTheme === 'dark';
+  const themeToggleLabel = isDarkMode ? 'Switch to light mode' : 'Switch to dark mode';
   const saveStatus = useDesignStore((state) => state.saveStatus);
   const notice = useDesignStore((state) => state.notice);
   const clearNotice = useDesignStore((state) => state.clearNotice);
@@ -40,9 +46,13 @@ export default function App() {
     <div className={styles.app}>
       <header className={styles.header}>
         <div className={styles.brand}>
-          <span className={styles.brandMark}>
-            <Layers size={20} strokeWidth={1.4} />
-          </span>
+          <img
+            className={styles.brandMark}
+            src={isDarkMode ? darkLogo : lightLogo}
+            alt="Predesign.md logo"
+            width="38"
+            height="36"
+          />
           <span>
             predesign<span className={styles.brandExtension}>.md</span>
           </span>
@@ -58,6 +68,15 @@ export default function App() {
             <Check size={10} />
             {saveLabels[saveStatus]}
           </span>
+          <button
+            type="button"
+            className={styles.themeToggle}
+            onClick={toggleInterfaceTheme}
+            aria-label={themeToggleLabel}
+            title={themeToggleLabel}
+          >
+            {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
           <details className={styles.help}>
             <summary aria-label="How Predesign.md works">
               <CircleHelp size={16} />

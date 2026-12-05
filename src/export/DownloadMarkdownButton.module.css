@@ -6,17 +6,17 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #e9e9e9;
-  border: 1px solid #f0f0f0;
+  background: var(--app-action-background);
+  border: 1px solid var(--app-action-background);
   border-radius: 6px;
-  color: #202020;
+  color: var(--app-action-text);
   padding: 9px 13px;
   font-size: 10px;
   font-weight: 600;
-  box-shadow: inset 0 -1px 0 #0000000a;
+  box-shadow: inset 0 -1px 0 var(--app-shadow);
 }
 .button:hover {
-  background: #fff;
+  background: var(--app-action-hover);
 }
 .extension {
   font-family: var(--app-font-mono);

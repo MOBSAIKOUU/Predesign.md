@@ -14,7 +14,7 @@
   min-height: 64px;
   padding: 0 25px;
   border-bottom: 1px solid var(--app-border);
-  background: #191919;
+  background: var(--app-header);
   position: relative;
   z-index: 10;
 }
@@ -28,14 +28,14 @@
   letter-spacing: -0.7px;
 }
 .brandMark {
-  display: grid;
-  place-items: center;
-  color: #e4e4e4;
-  width: 28px;
-  height: 28px;
+  display: block;
+  width: 38px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
 }
 .brandExtension {
-  color: #929292;
+  color: var(--app-text-muted);
   font-weight: 450;
 }
 .brand small {
@@ -43,25 +43,25 @@
   font-size: 6px;
   line-height: 1.4;
   font-weight: 400;
-  border: 1px solid #454545;
+  border: 1px solid var(--app-border-strong);
   border-radius: 3px;
   letter-spacing: 0.7px;
   padding: 2px 4px;
   margin: 3px 0 0 1px;
-  color: #999;
+  color: var(--app-text-muted);
 }
 .breadcrumb {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 9px;
-  color: #747474;
+  color: var(--app-text-subtle);
   padding-left: 22px;
-  border-left: 1px solid #373737;
+  border-left: 1px solid var(--app-border);
 }
 .breadcrumb strong {
   font-weight: 450;
-  color: #aaa;
+  color: var(--app-text-secondary);
 }
 .headerActions {
   display: flex;
@@ -69,20 +69,36 @@
   gap: 18px;
   margin-left: auto;
 }
+.themeToggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--app-text-secondary);
+}
+.themeToggle:hover {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
 .saveStatus {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #939393;
+  color: var(--app-text-muted);
   font-size: 8px;
 }
 .saveStatus svg {
-  color: #aaa;
+  color: var(--app-text-secondary);
 }
 .actionDivider {
   height: 20px;
   width: 1px;
-  background: #3a3a3a;
+  background: var(--app-border-strong);
 }
 .workspace {
   display: flex;
@@ -91,7 +107,7 @@
 }
 .help {
   position: relative;
-  color: #939393;
+  color: var(--app-text-muted);
 }
 .help > summary {
   list-style: none;
@@ -106,28 +122,28 @@
   top: 33px;
   right: -40px;
   width: 275px;
-  border: 1px solid #484848;
-  background: #252525;
-  color: #d4d4d4;
+  border: 1px solid var(--app-border-strong);
+  background: var(--app-surface);
+  color: var(--app-text);
   padding: 19px;
   border-radius: 8px;
-  box-shadow: 0 10px 35px #0007;
+  box-shadow: 0 10px 35px var(--app-shadow);
   font-size: 11px;
 }
 .help strong {
   font-weight: 550;
 }
 .help p {
-  color: #aaa;
+  color: var(--app-text-secondary);
   line-height: 1.8;
   margin: 9px 0 12px;
 }
 .help small {
-  color: #959595;
+  color: var(--app-text-muted);
   font-size: 9px;
   line-height: 1.7;
   display: block;
-  border-top: 1px solid #404040;
+  border-top: 1px solid var(--app-border-strong);
   padding-top: 10px;
 }
 .notice {
@@ -139,11 +155,11 @@
   bottom: 26px;
   transform: translateX(-50%);
   padding: 11px 17px;
-  background: #2b2b2b;
-  border: 1px solid #555;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-strong);
   border-radius: 7px;
-  box-shadow: 0 7px 28px #0005;
-  color: #d8d8d8;
+  box-shadow: 0 7px 28px var(--app-shadow);
+  color: var(--app-text);
   font-size: 10px;
   line-height: 1.7;
   max-width: min(500px, 85vw);
@@ -156,12 +172,12 @@
   padding: 2px;
   border: 0;
   background: transparent;
-  color: #aaa;
+  color: var(--app-text-secondary);
   border-radius: 3px;
 }
 .notice > button:hover {
-  background: #444;
-  color: #fff;
+  background: var(--app-hover);
+  color: var(--app-text);
 }
 @media (max-width: 1100px) {
   .breadcrumb {
@@ -184,7 +200,7 @@
     display: none;
   }
   .headerActions {
-    gap: 13px;
+    gap: 9px;
   }
   .saveStatus {
     display: none;
@@ -200,5 +216,20 @@
   }
   .notice {
     bottom: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .header {
+    padding-inline: 10px;
+  }
+  .brand {
+    font-size: 14px;
+  }
+  .brandMark {
+    width: 30px;
+    height: 30px;
+  }
+  .headerActions {
+    gap: 6px;
   }
 }

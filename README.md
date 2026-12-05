@@ -4,7 +4,7 @@
 
 A visual starting point for your next website. Choose a fixed layout, customize its design, and download a self-contained Markdown brief for your preferred AI coding tool.
 
-Predesign.md runs entirely in the browser. It has no accounts, backend, or generative AI connection. It remembers only the current design on the current browser.
+Predesign.md runs entirely in the browser. It has no accounts, backend, or generative AI connection. It remembers the current design and your interface color-mode preference on the current browser.
 
 ## Run locally
 
@@ -22,6 +22,7 @@ On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script.
 ## What you can do
 
 - Choose one of seven fixed layouts from a compact dropdown with radio options.
+- Start in dark mode, or use the sun/moon button in the header to switch the editor to light mode. Your choice is remembered locally and does not change the preview's colors or exported design.
 - Browse 24 complete palettes together in one list, or edit individual colors manually.
 - Choose from 17 named typefaces and adjust type size, corner radius, density, and shadows.
 - Click a preview element to focus and scroll to its settings in section 03, below Look & feel. Edit supported text, appearance variants, and element colors there.
@@ -44,7 +45,9 @@ Sections stay present and in their original order. Templates provide visual refe
 
 | Folder | Responsibility |
 | --- | --- |
-| `src/app` | Workspace layout, application header, local-save feedback, and lifecycle saving. |
+| `src/app` | Workspace layout, application header, interface-theme preference, local-save feedback, and lifecycle saving. |
+| `src/assets`, `public/favicon*`, `public/apple-touch-icon.png` | Supplied SVG logo variants and browser/home-screen icons derived from the dark logo. |
+| `scripts/generate-favicons.js` | Rebuilds raster and ICO favicons from `public/favicon.svg` using the installed Chromium renderer. |
 | `src/design` | Zustand state, Zod validation, browser storage, shared style choices, and design resolution. |
 | `src/editor` | Template selection, system-style controls, selected-element controls, and guidance selection. |
 | `src/preview` | Frame selection, macOS/iOS presentation, and pointer/keyboard element selection. |
@@ -53,7 +56,7 @@ Sections stay present and in their original order. Templates provide visual refe
 | `src/guidance` | Development instructions and pinned source/attribution metadata for adapted community guidance. |
 | `third-party/guidance`, `public/guidance-licenses` | Unchanged guidance snapshots and full licenses included with static distribution. |
 | `src/export` | Pure Markdown generation and a separate browser download utility. |
-| `src/styles` | Global black-and-gray application palette and intentional base styles. |
+| `src/styles` | Global dark and light neutral application palettes and intentional base styles. |
 | `src/design/colorPalettes.js`, `src/design/fontOptions.js` | Complete color presets and named typeface choices shared by controls, validation, and export. |
 | `src/templates/pages` | Four public-page definitions, shared editable metadata, and their distinct preview arrangements. |
 | `e2e` | Real-browser checks against the production static build. |
@@ -67,6 +70,8 @@ The [architecture design](docs/superpowers/specs/2026-12-05-predesign-architectu
 Every source and configuration file that supports comments begins with a plain-language explanation of its purpose. Components receive explicit props, store actions have descriptive names, and browser side effects stay outside template markup.
 
 CSS Modules keep class names local to their importing components. Global application variables use the `--app-` prefix; user-configurable preview variables use `--preview-` and live inside the canvas scope. Changing a preview theme does not recolor the editor.
+
+The interface defaults to dark even when the operating system uses light mode. `src/app/interfaceTheme.js` handles its separate storage and document attributes, and `useInterfaceTheme.js` connects that preference to React. Header logos use the supplied dark and light artwork. Favicons always use the dark artwork; the SVG copies omit the original embedded metadata while preserving the drawing. Run `node scripts/generate-favicons.js` after changing `public/favicon.svg` to rebuild the 16/32px PNGs, 16/32/48px ICO, and 180px Apple touch icon.
 
 JSON does not support comments. `package.json` uses its description field; `package-lock.json` is generated dependency metadata and must remain machine-readable. Generated builds, dependency files, unchanged third-party guidance and licenses, screenshots, traces, and logs retain their original formats.
 
@@ -99,6 +104,8 @@ Deploy the contents of `dist` to a static host. Relative asset paths allow hosti
 ## Saving and export boundaries
 
 The current design is stored under `predesign.current-design` in localStorage. Clearing browser data removes it. There is no named-project library, cloud synchronization, or Markdown re-import in this release.
+
+The editor's mode is stored separately under `predesign.interface-theme`. Missing, invalid, or unavailable storage starts in dark mode; switching still works for the current visit if saving is blocked. Resetting the current design leaves the interface preference intact.
 
 Switching templates keeps system styles and compatible guidance, resets element-specific settings, and clears selection. An unreadable save remains untouched on startup until the user edits or explicitly resets the design. Storage failure leaves editing and Markdown download available.
 
