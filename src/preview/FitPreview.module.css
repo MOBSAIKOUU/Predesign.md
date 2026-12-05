@@ -1,0 +1,14 @@
+/* Keeps the full scaled frame centered inside the measured canvas, without creating a scrollable preview region. */
+.viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: clip;
+}
+.content {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  transform-origin: top center;
+}

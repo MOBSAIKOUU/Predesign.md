@@ -1,0 +1,9 @@
+# Keeps installed dependencies, generated builds, and local verification artifacts out of version control.
+node_modules/
+dist/
+.superpowers/
+playwright-report/
+test-results/
+.npm-cache/
+*.log
+.DS_Store

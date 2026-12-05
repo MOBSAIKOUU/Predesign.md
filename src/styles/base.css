@@ -1,0 +1,72 @@
+/* Defines the global black-and-gray application palette, intentional reset styles, and accessible interaction defaults. Preview themes define their own colors. */
+:root {
+  color-scheme: dark;
+  --app-background: #141414;
+  --app-panel: #1b1b1b;
+  --app-surface: #252525;
+  --app-border: #303030;
+  --app-text: #e5e5e5;
+  --app-text-muted: #929292;
+  --app-hover: #2d2d2d;
+  --app-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--app-background);
+  color: var(--app-text);
+  font-size: 13px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button,
+input,
+select,
+textarea,
+summary {
+  outline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid #aaa;
+}
+svg {
+  flex-shrink: 0;
+  display: block;
+}
+::selection {
+  background: #686868;
+  color: #fff;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #454545 transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

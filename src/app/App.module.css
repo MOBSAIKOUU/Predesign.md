@@ -1,0 +1,204 @@
+/* Defines the application shell, neutral toolbar, local-save feedback, and responsive panel arrangement. */
+.app {
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--app-background);
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  height: 64px;
+  min-height: 64px;
+  padding: 0 25px;
+  border-bottom: 1px solid var(--app-border);
+  background: #191919;
+  position: relative;
+  z-index: 10;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.7px;
+}
+.brandMark {
+  display: grid;
+  place-items: center;
+  color: #e4e4e4;
+  width: 28px;
+  height: 28px;
+}
+.brandExtension {
+  color: #929292;
+  font-weight: 450;
+}
+.brand small {
+  font-family: var(--app-font-mono);
+  font-size: 6px;
+  line-height: 1.4;
+  font-weight: 400;
+  border: 1px solid #454545;
+  border-radius: 3px;
+  letter-spacing: 0.7px;
+  padding: 2px 4px;
+  margin: 3px 0 0 1px;
+  color: #999;
+}
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 9px;
+  color: #747474;
+  padding-left: 22px;
+  border-left: 1px solid #373737;
+}
+.breadcrumb strong {
+  font-weight: 450;
+  color: #aaa;
+}
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+}
+.saveStatus {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #939393;
+  font-size: 8px;
+}
+.saveStatus svg {
+  color: #aaa;
+}
+.actionDivider {
+  height: 20px;
+  width: 1px;
+  background: #3a3a3a;
+}
+.workspace {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+.help {
+  position: relative;
+  color: #939393;
+}
+.help > summary {
+  list-style: none;
+  display: flex;
+  cursor: pointer;
+}
+.help > summary::-webkit-details-marker {
+  display: none;
+}
+.help > div {
+  position: absolute;
+  top: 33px;
+  right: -40px;
+  width: 275px;
+  border: 1px solid #484848;
+  background: #252525;
+  color: #d4d4d4;
+  padding: 19px;
+  border-radius: 8px;
+  box-shadow: 0 10px 35px #0007;
+  font-size: 11px;
+}
+.help strong {
+  font-weight: 550;
+}
+.help p {
+  color: #aaa;
+  line-height: 1.8;
+  margin: 9px 0 12px;
+}
+.help small {
+  color: #959595;
+  font-size: 9px;
+  line-height: 1.7;
+  display: block;
+  border-top: 1px solid #404040;
+  padding-top: 10px;
+}
+.notice {
+  display: flex;
+  align-items: start;
+  gap: 14px;
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  padding: 11px 17px;
+  background: #2b2b2b;
+  border: 1px solid #555;
+  border-radius: 7px;
+  box-shadow: 0 7px 28px #0005;
+  color: #d8d8d8;
+  font-size: 10px;
+  line-height: 1.7;
+  max-width: min(500px, 85vw);
+  z-index: 20;
+  pointer-events: auto;
+}
+.notice > button {
+  display: grid;
+  place-items: center;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: #aaa;
+  border-radius: 3px;
+}
+.notice > button:hover {
+  background: #444;
+  color: #fff;
+}
+@media (max-width: 1100px) {
+  .breadcrumb {
+    display: none;
+  }
+  .header {
+    padding-inline: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .header {
+    gap: 10px;
+    padding-inline: 16px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .brand small {
+    display: none;
+  }
+  .headerActions {
+    gap: 13px;
+  }
+  .saveStatus {
+    display: none;
+  }
+  .workspace {
+    flex-direction: column;
+  }
+  .actionDivider {
+    display: none;
+  }
+  .help > div {
+    right: -110px;
+  }
+  .notice {
+    bottom: 15px;
+  }
+}

@@ -1,0 +1,32 @@
+/* Styles the primary Markdown download action and its accessible feedback without affecting template buttons. */
+.container {
+  position: relative;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #e9e9e9;
+  border: 1px solid #f0f0f0;
+  border-radius: 6px;
+  color: #202020;
+  padding: 9px 13px;
+  font-size: 10px;
+  font-weight: 600;
+  box-shadow: inset 0 -1px 0 #0000000a;
+}
+.button:hover {
+  background: #fff;
+}
+.extension {
+  font-family: var(--app-font-mono);
+}
+.feedback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

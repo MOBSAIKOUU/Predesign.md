@@ -1,0 +1,7 @@
+# Excludes generated artifacts and dependency files from source formatting.
+node_modules/
+dist/
+package-lock.json
+.superpowers/
+test-results/
+playwright-report/

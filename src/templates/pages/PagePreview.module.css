@@ -1,0 +1,362 @@
+/* Gives each public-page template a distinct fixed arrangement while inheriting preview-only colors, type, spacing, and element overrides. */
+.page {
+  color: var(--preview-text);
+  background: var(--preview-background);
+  font-family: var(--preview-font-family);
+  font-size: var(--preview-font-size);
+  min-height: 620px;
+}
+.navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  min-height: 64px;
+  padding: 16px 32px;
+  background: var(--preview-surface);
+  border-bottom: 1px solid var(--preview-border);
+}
+.navigation > strong {
+  font-size: 1.2em;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.navigation nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  font-size: 0.8em;
+  color: var(--preview-text);
+}
+.navigation[data-variant='minimal'] {
+  background: transparent;
+  border-color: transparent;
+}
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  padding: 40px 32px;
+}
+.introduction {
+  min-width: 0;
+  flex: 1;
+}
+.heading h1 {
+  font-size: 2.7em;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.heading p {
+  font-size: 0.95em;
+  color: var(--preview-muted);
+  line-height: 1.7;
+  margin: 18px 0 0;
+  max-width: 46ch;
+}
+.heading[data-variant='compact'] h1 {
+  font-size: 1.8em;
+}
+.primaryButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+  padding: 11px 16px;
+  margin-top: 22px;
+  background: var(--preview-accent);
+  color: var(--preview-accent-text);
+  border: 1px solid var(--preview-accent);
+  border-radius: var(--preview-radius);
+  font-size: 0.8em;
+}
+.primaryButton > span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.primaryButton > svg {
+  flex-shrink: 0;
+}
+.primaryButton[data-variant='outline'] {
+  color: var(--preview-accent);
+  background: transparent;
+}
+.content {
+  padding: 32px;
+}
+.content h2 {
+  margin: 0 0 20px;
+  font-size: 1.15em;
+  font-weight: 600;
+}
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--preview-border);
+  border-radius: var(--preview-radius);
+  background: var(--preview-surface);
+  box-shadow: var(--preview-shadow);
+}
+.cardBody {
+  padding: var(--preview-card-padding);
+}
+.card small {
+  display: block;
+  color: var(--preview-accent);
+  font-size: 0.65em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.card h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 7px;
+  font-size: 1em;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.card p {
+  margin: 0;
+  line-height: 1.7;
+  color: var(--preview-muted);
+  font-size: 0.8em;
+}
+.content[data-variant='minimal'] .card {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px 32px;
+  border-top: 1px solid var(--preview-border);
+  font-size: 0.75em;
+}
+.footer > span {
+  color: var(--preview-muted);
+}
+.footer[data-variant='compact'] {
+  padding-block: 12px;
+}
+.artwork {
+  position: relative;
+  overflow: hidden;
+  height: 160px;
+  background: color-mix(in srgb, var(--preview-accent) 12%, var(--preview-surface));
+}
+.artwork > span {
+  position: absolute;
+  display: block;
+}
+.productSkeleton {
+  flex: 1;
+  width: 100%;
+  height: 230px;
+  border: 1px solid var(--preview-border);
+  border-radius: var(--preview-radius);
+  background: var(--preview-surface);
+  box-shadow: var(--preview-shadow);
+}
+.productSkeleton > span:first-child {
+  inset: 0 auto 0 0;
+  width: 24%;
+  background: color-mix(in srgb, var(--preview-accent) 10%, var(--preview-surface));
+  border-right: 1px solid var(--preview-border);
+}
+.productSkeleton > span:nth-child(2) {
+  top: 15%;
+  left: 32%;
+  width: 35%;
+  height: 9%;
+  background: var(--preview-border);
+  border-radius: 4px;
+  box-shadow: 0 35px 0 var(--preview-border);
+}
+.productSkeleton > span:last-child {
+  inset: 52% 9% 12% 32%;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--preview-accent) 16%, var(--preview-surface));
+  border-bottom: 3px solid var(--preview-accent);
+}
+.storefront .hero,
+.editorial .hero {
+  text-align: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--preview-accent) 7%, var(--preview-background));
+}
+.storefront .heading p,
+.editorial .heading p {
+  margin-inline: auto;
+}
+.storefront .artwork {
+  height: 190px;
+}
+.tote > span:first-child {
+  width: 76px;
+  height: 86px;
+  background: var(--preview-accent);
+  border-radius: 5px 5px 14px 14px;
+  left: calc(50% - 38px);
+  top: 65px;
+  opacity: 0.8;
+}
+.tote > span:nth-child(2) {
+  width: 40px;
+  height: 45px;
+  border: 8px solid var(--preview-accent);
+  border-radius: 25px 25px 0 0;
+  left: calc(50% - 20px);
+  top: 37px;
+}
+.cup > span:first-child {
+  width: 74px;
+  height: 78px;
+  background: var(--preview-accent);
+  border-radius: 4px 4px 30px 30px;
+  left: calc(50% - 37px);
+  top: 65px;
+  opacity: 0.6;
+}
+.cup > span:nth-child(2) {
+  width: 35px;
+  height: 40px;
+  border: 8px solid var(--preview-accent);
+  border-radius: 50%;
+  left: calc(50% + 20px);
+  top: 76px;
+  opacity: 0.6;
+}
+.lamp > span:first-child {
+  width: 92px;
+  height: 55px;
+  background: var(--preview-accent);
+  border-radius: 50px 50px 4px 4px;
+  left: calc(50% - 46px);
+  top: 40px;
+}
+.lamp > span:nth-child(2) {
+  width: 7px;
+  height: 70px;
+  background: var(--preview-text);
+  left: calc(50% - 3px);
+  top: 94px;
+}
+.lamp > span:last-child {
+  width: 65px;
+  height: 8px;
+  background: var(--preview-text);
+  border-radius: 50%;
+  left: calc(50% - 32px);
+  top: 155px;
+}
+.portfolio .heading h1 {
+  font-size: 3.4em;
+}
+.portfolio .heading[data-variant='compact'] h1 {
+  font-size: 1.8em;
+}
+.portfolio .cardGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.portfolio .card:last-child {
+  grid-column: 1 / -1;
+}
+.portfolio .artwork {
+  height: 180px;
+}
+.portfolio .artwork > span:first-child {
+  width: 115px;
+  height: 115px;
+  border: 22px solid var(--preview-accent);
+  border-radius: 50%;
+  top: 32px;
+  left: calc(50% - 58px);
+}
+.portfolio .artwork[data-art-index='1'] > span:first-child {
+  border-radius: 12px;
+  transform: rotate(-18deg);
+}
+.portfolio .artwork[data-art-index='2'] > span:first-child {
+  border-radius: 0;
+  width: 130px;
+  height: 90px;
+  transform: rotate(12deg);
+}
+.editorial .cardGrid {
+  grid-template-columns: 1.6fr 1fr;
+}
+.editorial .card:first-child {
+  grid-row: span 2;
+}
+.editorial .card:first-child .artwork {
+  height: 220px;
+}
+.editorial .card:not(:first-child) .artwork {
+  height: 70px;
+}
+.editorial .artwork > span:first-child {
+  width: 90px;
+  height: 130%;
+  top: -15%;
+  left: 30%;
+  background: var(--preview-accent);
+  transform: rotate(30deg);
+  opacity: 0.7;
+}
+.editorial .artwork > span:nth-child(2) {
+  width: 70px;
+  height: 110%;
+  top: 0;
+  left: 65%;
+  background: var(--preview-muted);
+  transform: rotate(30deg);
+  opacity: 0.3;
+}
+@container (max-width: 600px) {
+  .navigation,
+  .hero,
+  .content,
+  .footer {
+    padding-inline: 18px;
+  }
+  .navigation {
+    gap: 14px;
+  }
+  .navigation nav {
+    gap: 12px;
+  }
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .productSkeleton {
+    flex: none;
+  }
+  .cardGrid,
+  .portfolio .cardGrid,
+  .editorial .cardGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portfolio .card:last-child {
+    grid-column: auto;
+  }
+  .editorial .card:first-child {
+    grid-row: auto;
+  }
+  .editorial .card:not(:first-child) .artwork {
+    height: 140px;
+  }
+}

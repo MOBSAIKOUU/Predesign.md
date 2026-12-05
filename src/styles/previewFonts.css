@@ -1,0 +1,12 @@
+/* Bundles recognizable webfonts with the static site. The browser loads only the faces used by the selected preview. */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/roboto/wght.css';
+@import '@fontsource-variable/open-sans/wght.css';
+@import '@fontsource-variable/montserrat/wght.css';
+@import '@fontsource-variable/merriweather/wght.css';
+@import '@fontsource-variable/playfair-display/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/lato/latin-400.css';
+@import '@fontsource/lato/latin-700.css';

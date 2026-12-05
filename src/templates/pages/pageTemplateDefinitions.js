@@ -1,0 +1,127 @@
+/** Supplies the distinct content and fixed layout rules for the additional public-facing website templates. */
+export const pageTemplateDefinitions = [
+  {
+    id: 'landing',
+    label: 'Landing page',
+    category: 'Marketing',
+    description: 'Product introduction and feature highlights.',
+    brand: 'Launch',
+    navigation: ['Product', 'Features', 'Contact'],
+    heading: 'Build your next project',
+    descriptionText: 'Plan, collaborate, and ship from one workspace.',
+    action: 'Get started',
+    contentHeading: 'Built for your workflow',
+    items: [
+      {
+        title: 'Plan your work',
+        detail: 'Keep tasks and priorities in one place.',
+        caption: '01 / PLAN',
+      },
+      {
+        title: 'Work together',
+        detail: 'Share updates and review progress.',
+        caption: '02 / COLLABORATE',
+      },
+      {
+        title: 'Track results',
+        detail: 'Measure progress against your goals.',
+        caption: '03 / DELIVER',
+      },
+    ],
+    layoutRules: [
+      'Use a 64px navigation bar, then a two-column hero with equal text and abstract product-skeleton columns and a 36px gap.',
+      'Use a hero heading at 2.7 times the base font size. Place the primary action below the description.',
+      'Place three equal feature cards below the hero with 16px gaps, followed by the footer.',
+    ],
+  },
+  {
+    id: 'storefront',
+    label: 'Storefront',
+    category: 'E-commerce',
+    description: 'Collection banner and product catalog.',
+    brand: 'Goods',
+    navigation: ['Shop', 'Collections', 'About'],
+    heading: 'Everyday essentials',
+    descriptionText: 'Browse the latest collection of home and lifestyle products.',
+    action: 'Shop collection',
+    contentHeading: 'Featured products',
+    items: [
+      { title: 'Everyday tote', detail: 'Canvas / Natural', caption: '$32', artwork: 'tote' },
+      { title: 'Ceramic cup', detail: 'Stoneware / Sand', caption: '$24', artwork: 'cup' },
+      { title: 'Desk lamp', detail: 'Aluminum / Charcoal', caption: '$89', artwork: 'lamp' },
+    ],
+    layoutRules: [
+      'Use a 64px shop navigation bar with three destinations and a shopping-bag icon.',
+      'Place a centered collection banner above a three-column product grid with 16px gaps.',
+      'Give each product an abstract CSS product silhouette, name, material description, and price; keep all three products visible before the footer.',
+    ],
+  },
+  {
+    id: 'portfolio',
+    label: 'Portfolio',
+    category: 'Personal / Studio',
+    description: 'Profile introduction and selected project grid.',
+    brand: 'AM',
+    navigation: ['Work', 'About', 'Contact'],
+    heading: 'Alex Morgan',
+    descriptionText: 'Product designer working on digital products and brand identities.',
+    action: 'Contact me',
+    contentHeading: 'Selected work',
+    items: [
+      {
+        title: 'Northwind identity',
+        detail: 'Brand strategy and visual identity',
+        caption: '2026 / BRANDING',
+      },
+      {
+        title: 'Atlas platform',
+        detail: 'Product strategy and interface design',
+        caption: '2026 / PRODUCT',
+      },
+      {
+        title: 'Field notes',
+        detail: 'Editorial design and art direction',
+        caption: '2025 / EDITORIAL',
+      },
+    ],
+    layoutRules: [
+      'Use a 64px navigation bar with a compact monogram and three destinations.',
+      'Place a left-aligned profile introduction with a heading at 3.4 times the base font size, a short biography, and a contact action.',
+      'Display three projects in a two-column grid with 16px gaps; the third project spans both columns. Put an abstract geometric cover above each project title.',
+    ],
+  },
+  {
+    id: 'editorial',
+    label: 'Editorial',
+    category: 'Blog / Publication',
+    description: 'Publication masthead and featured article layout.',
+    brand: 'Journal',
+    navigation: ['Latest', 'Design', 'Culture'],
+    heading: 'The Journal',
+    descriptionText: 'Articles on design, culture, and the people behind them.',
+    action: 'Browse articles',
+    contentHeading: 'Latest stories',
+    items: [
+      {
+        title: 'Inside the design process',
+        detail: 'A conversation with independent makers about their daily practice.',
+        caption: 'DESIGN / 8 MIN READ',
+      },
+      {
+        title: 'Materials in focus',
+        detail: 'How everyday materials shape the spaces around us.',
+        caption: 'CULTURE / 5 MIN READ',
+      },
+      {
+        title: 'Working independently',
+        detail: 'Notes on building a sustainable creative practice.',
+        caption: 'PEOPLE / 6 MIN READ',
+      },
+    ],
+    layoutRules: [
+      'Use a 64px navigation bar, followed by a centered publication masthead and its browse action.',
+      'Arrange the article region in 1.6fr and 1fr columns with 16px gaps; the lead article spans both rows in the first column, with two smaller articles stacked in the second.',
+      'Show abstract geometric covers, category/read-time captions, titles, and summaries; put the footer after the article region.',
+    ],
+  },
+];
