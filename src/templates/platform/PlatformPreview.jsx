@@ -10,31 +10,11 @@ import {
   Sparkles,
 } from 'lucide-react';
 import SelectableElement from '../../preview/SelectableElement';
+import Skeleton from '../../preview/Skeleton';
+import PreviewText from '../../preview/PreviewText';
 import styles from './PlatformPreview.module.css';
 
-const collections = [
-  {
-    key: 'card1',
-    category: 'IDENTITY',
-    count: '12 items',
-    style: 'identity',
-    detail: 'Logos, colors, and brand assets.',
-  },
-  {
-    key: 'card2',
-    category: 'EXPERIENCE',
-    count: '8 items',
-    style: 'spaces',
-    detail: 'Product and interface references.',
-  },
-  {
-    key: 'card3',
-    category: 'INSPIRATION',
-    count: '16 items',
-    style: 'details',
-    detail: 'Saved patterns and visual references.',
-  },
-];
+const collectionKeys = ['card1', 'card2', 'card3'];
 
 export default function PlatformPreview({ design, selectedElementId, onElementSelect }) {
   const { elements } = design;
@@ -51,7 +31,6 @@ export default function PlatformPreview({ design, selectedElementId, onElementSe
         <strong className={styles.brand}>
           <Layers size={22} />
           {navigation.text.brand}
-          <span>®</span>
         </strong>
         <nav aria-label="Sample platform navigation">
           <span>{navigation.text.item1}</span>
@@ -61,15 +40,19 @@ export default function PlatformPreview({ design, selectedElementId, onElementSe
         <div className={styles.navigationTools}>
           <Search size={15} />
           <Bell size={15} />
-          <span className={styles.avatar}>JD</span>
+          <span className={styles.avatar}>U</span>
         </div>
       </SelectableElement>
 
       <main className={styles.main}>
         <SelectableElement element={header} {...selection} className={styles.introduction}>
-          <span className={styles.eyebrow}>YOUR CREATIVE CORNER</span>
+          <span className={styles.eyebrow}>
+            <Skeleton width="100px" />
+          </span>
           <h1>{header.text.heading}</h1>
-          <p>{header.text.description}</p>
+          <p>
+            <PreviewText text={header.text.description} width="180px" />
+          </p>
           <SelectableElement element={button} {...selection} className={styles.primaryButton}>
             <Plus size={13} />
             {button.text.label}
@@ -93,27 +76,27 @@ export default function PlatformPreview({ design, selectedElementId, onElementSe
               </span>
             </div>
             <div className={styles.collectionGrid}>
-              {collections.map((collection) => (
-                <article className={styles.collectionCard} key={collection.key}>
-                  <div
-                    className={`${styles.artwork} ${styles[collection.style]}`}
-                    aria-hidden="true"
-                  >
-                    <span />
-                    <span />
-                    <span />
+              {collectionKeys.map((key, index) => (
+                <article className={styles.collectionCard} key={key}>
+                  <div className={styles.artwork} aria-hidden="true">
+                    <Skeleton image />
                   </div>
                   <div className={styles.cardDetails}>
                     <small>
-                      {collection.category}
+                      <PreviewText
+                        text={design.template.sampleContent.collectionCategories[index]}
+                        width="45px"
+                      />
                       <Ellipsis size={12} />
                     </small>
-                    <h3>{content.text[collection.key]}</h3>
-                    <p>{collection.detail}</p>
+                    <h3>{content.text[key]}</h3>
+                    <p>
+                      <Skeleton width="75%" />
+                    </p>
                     <div>
                       <span>
                         <Layers size={10} />
-                        {collection.count}
+                        {design.template.sampleContent.collectionCounts[index]}
                       </span>
                       <ArrowRight size={13} />
                     </div>
@@ -129,31 +112,23 @@ export default function PlatformPreview({ design, selectedElementId, onElementSe
 
           <SelectableElement element={activity} {...selection} className={styles.activity}>
             <h2>{activity.text.heading}</h2>
-            <p>{activity.text.description}</p>
-            <div className={styles.activityItem}>
-              <span className={styles.activityAvatar}>AM</span>
-              <div>
-                <strong>Alex added 3 new ideas</strong>
-                <p>Brand essentials</p>
-                <small>12 minutes ago</small>
+            <p>
+              <PreviewText text={activity.text.description} width="85%" />
+            </p>
+            {design.template.sampleContent.activity.map((label, index) => (
+              <div className={styles.activityItem} key={index}>
+                <span className={styles.activityAvatar}>{index + 1}</span>
+                <div>
+                  <strong>{label}</strong>
+                  <p>
+                    <Skeleton width="70px" />
+                  </p>
+                  <small>
+                    <Skeleton width="45px" />
+                  </small>
+                </div>
               </div>
-            </div>
-            <div className={styles.activityItem}>
-              <span className={styles.activityAvatar}>JD</span>
-              <div>
-                <strong>You started a collection</strong>
-                <p>Digital spaces</p>
-                <small>2 hours ago</small>
-              </div>
-            </div>
-            <div className={styles.activityItem}>
-              <span className={styles.activityAvatar}>LC</span>
-              <div>
-                <strong>Leah added a reference</strong>
-                <p>Small details</p>
-                <small>Yesterday</small>
-              </div>
-            </div>
+            ))}
             <span className={styles.activityLink}>
               See all activity <ArrowRight size={11} />
             </span>
@@ -161,7 +136,7 @@ export default function PlatformPreview({ design, selectedElementId, onElementSe
         </div>
       </main>
       <footer className={styles.footer}>
-        <span>Collection workspace</span>
+        <Skeleton width="90px" />
         <span>Help ↗</span>
       </footer>
     </div>

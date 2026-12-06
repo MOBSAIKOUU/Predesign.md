@@ -44,10 +44,19 @@
   background: var(--app-hover);
   color: var(--app-text);
 }
-.tabs {
+.tabRow {
   display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 15px;
   padding: 0 23px;
   border-bottom: 1px solid var(--app-border);
+}
+.tabRow > button {
+  align-self: flex-start;
+}
+.tabs {
+  display: flex;
   gap: 25px;
 }
 .tabs button {

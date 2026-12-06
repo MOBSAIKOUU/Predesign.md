@@ -48,30 +48,33 @@ export default function PreviewPanel() {
 
   return (
     <section className={styles.panel} aria-label="Website preview">
-      <div className={styles.toolbar}>
-        <div>
-          <span className={styles.liveDot} />
-          Live preview<span className={styles.divider}>/</span>
-          <strong>{template.shortLabel}</strong>
-        </div>
-        <span className={styles.frameLabel}>
-          <FrameIcon size={12} />
-          {template.previewFrame === 'ios' ? 'iOS frame' : 'macOS frame'}
-        </span>
-      </div>
-      <div className={styles.canvas}>
-        <FitPreview>
-          <div className={styles.frameArea} style={variables}>
-            <PreviewFrame frameType={template.previewFrame}>
-              <TemplatePreview
-                design={design}
-                selectedElementId={selectedElementId}
-                onElementSelect={selectElement}
-              />
-            </PreviewFrame>
+      <FitPreview
+        key={template.id}
+        maxWidth={template.previewFrame === 'ios' ? 342 : 1060}
+        toolbarStart={
+          <div className={styles.previewLabel}>
+            <span className={styles.liveDot} />
+            Live preview<span className={styles.divider}>/</span>
+            <strong className={styles.layoutName}>{template.shortLabel}</strong>
           </div>
-        </FitPreview>
-      </div>
+        }
+        toolbarEnd={
+          <span className={styles.frameLabel}>
+            <FrameIcon size={12} />
+            {template.previewFrame === 'ios' ? 'iOS frame' : 'macOS frame'}
+          </span>
+        }
+      >
+        <div className={styles.frameArea} style={variables}>
+          <PreviewFrame frameType={template.previewFrame}>
+            <TemplatePreview
+              design={design}
+              selectedElementId={selectedElementId}
+              onElementSelect={selectElement}
+            />
+          </PreviewFrame>
+        </div>
+      </FitPreview>
       <div className={styles.canvasFooter}>
         <span>
           <MousePointer2 size={11} />

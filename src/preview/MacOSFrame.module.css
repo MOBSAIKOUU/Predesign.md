@@ -5,9 +5,7 @@
   border: 1px solid #424242;
   border-radius: 12px;
   background: #242424;
-  box-shadow:
-    0 30px 70px #0005,
-    0 3px 12px #0003;
+  box-shadow: var(--preview-frame-shadow);
 }
 .titleBar {
   height: 40px;

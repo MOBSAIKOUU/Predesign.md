@@ -98,7 +98,7 @@ export function createPageTemplate(definition) {
         label: 'Site footer',
         description: 'Footer brand and supporting text.',
         kind: 'footer',
-        defaultText: { brand, caption: 'Contact / Privacy / Terms' },
+        defaultText: { brand, caption: '' },
         supportedVariants: ['default', 'compact'],
         defaultVariant: 'default',
       },

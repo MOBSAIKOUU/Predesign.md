@@ -18,6 +18,8 @@ import {
   Users,
 } from 'lucide-react';
 import SelectableElement from '../../preview/SelectableElement';
+import Skeleton from '../../preview/Skeleton';
+import PreviewText from '../../preview/PreviewText';
 import styles from './DashboardPreview.module.css';
 
 const metricIcons = [TrendingUp, Folder, Users, LayoutDashboard];
@@ -66,22 +68,26 @@ export default function DashboardPreview({ design, selectedElementId, onElementS
         <div className={styles.sidebarBottom}>
           <span>
             <CircleHelp size={13} />
-            Help & getting started
+            Help
             <ArrowUpRight size={10} />
           </span>
           <div className={styles.upgrade}>
             <Sparkles size={14} />
-            <strong>Pro workspace</strong>
-            <p>Additional reports and team tools.</p>
+            <strong>Workspace</strong>
+            <p>
+              <Skeleton lines={2} />
+            </p>
             <span>
-              Explore Pro <ArrowRight size={11} />
+              Upgrade <ArrowRight size={11} />
             </span>
           </div>
           <div className={styles.profile}>
-            <span className={styles.avatar}>JD</span>
+            <span className={styles.avatar}>U</span>
             <div>
-              <strong>Jamie Davis</strong>
-              <small>Personal workspace</small>
+              <strong>User</strong>
+              <small>
+                <Skeleton width="70px" />
+              </small>
             </div>
             <ChevronDown size={11} />
           </div>
@@ -102,7 +108,7 @@ export default function DashboardPreview({ design, selectedElementId, onElementS
               </kbd>
             </span>
             <Bell size={14} />
-            <span className={styles.smallAvatar}>JD</span>
+            <span className={styles.smallAvatar}>U</span>
           </div>
         </SelectableElement>
 
@@ -110,7 +116,9 @@ export default function DashboardPreview({ design, selectedElementId, onElementS
           <div className={styles.intro}>
             <SelectableElement element={title} {...selection} className={styles.pageTitle}>
               <h1>{title.text.heading}</h1>
-              <p>{title.text.description}</p>
+              <p>
+                <PreviewText text={title.text.description} width="160px" />
+              </p>
             </SelectableElement>
             <SelectableElement element={button} {...selection} className={styles.primaryButton}>
               <Plus size={12} />
@@ -129,8 +137,7 @@ export default function DashboardPreview({ design, selectedElementId, onElementS
                   <strong className={styles.metricValue}>{value}</strong>
                   <div className={styles.metricBottom}>
                     <span>
-                      <ArrowUpRight size={9} />
-                      {change}
+                      <PreviewText text={change} width="35px" />
                     </span>
                     <span className={styles.sparkBars}>
                       {bars.map((height, index) => (
@@ -145,7 +152,9 @@ export default function DashboardPreview({ design, selectedElementId, onElementS
               <div className={styles.chartHeader}>
                 <div>
                   <h2>{metrics.text.heading}</h2>
-                  <p>Weekly activity trend</p>
+                  <p>
+                    <Skeleton width="90px" />
+                  </p>
                 </div>
                 <span>
                   Last 7 days <ChevronDown size={10} />
@@ -221,7 +230,9 @@ export default function DashboardPreview({ design, selectedElementId, onElementS
                           </span>
                           <span>
                             <strong>{project.name}</strong>
-                            <small>{project.detail}</small>
+                            <small>
+                              <PreviewText text={project.detail} width="70px" />
+                            </small>
                           </span>
                         </div>
                       </td>
@@ -258,10 +269,8 @@ export default function DashboardPreview({ design, selectedElementId, onElementS
             </div>
           </SelectableElement>
           <div className={styles.pageFooter}>
-            Workspace overview
-            <span>
-              All systems operational <i />
-            </span>
+            <Skeleton width="80px" />
+            <Skeleton width="100px" />
           </div>
         </main>
       </div>

@@ -1,19 +1,17 @@
 /** Renders a fixed mobile screen with editable greeting, summary, activity list, action, and bottom navigation. */
 import {
   ArrowRight,
-  BookOpen,
-  Check,
   ChevronRight,
   Compass,
-  Flame,
-  Headphones,
   Home,
   Leaf,
-  Moon,
+  Square,
   TrendingUp,
   User,
 } from 'lucide-react';
 import SelectableElement from '../../preview/SelectableElement';
+import Skeleton from '../../preview/Skeleton';
+import PreviewText from '../../preview/PreviewText';
 import styles from './MobilePreview.module.css';
 
 export default function MobilePreview({ design, selectedElementId, onElementSelect }) {
@@ -26,12 +24,12 @@ export default function MobilePreview({ design, selectedElementId, onElementSele
   const selection = { selectedElementId, onElementSelect };
   const activities = [
     {
-      icon: BookOpen,
+      icon: Square,
       detail: design.template.sampleContent.activityDetails[0],
       style: 'reflection',
     },
-    { icon: Headphones, detail: design.template.sampleContent.activityDetails[1], style: 'focus' },
-    { icon: Moon, detail: design.template.sampleContent.activityDetails[2], style: 'unwind' },
+    { icon: Square, detail: design.template.sampleContent.activityDetails[1], style: 'focus' },
+    { icon: Square, detail: design.template.sampleContent.activityDetails[2], style: 'unwind' },
   ];
   const navigationIcons = [Home, Compass, TrendingUp, User];
 
@@ -40,11 +38,15 @@ export default function MobilePreview({ design, selectedElementId, onElementSele
       <main className={styles.main}>
         <SelectableElement element={header} {...selection} className={styles.header}>
           <div className={styles.greeting}>
-            <small>{header.text.greeting}</small>
-            <span className={styles.avatar}>J</span>
+            <small>
+              <PreviewText text={header.text.greeting} width="75px" />
+            </small>
+            <span className={styles.avatar}>U</span>
           </div>
           <h1>{header.text.heading}</h1>
-          <p>{header.text.description}</p>
+          <p>
+            <PreviewText text={header.text.description} width="70%" />
+          </p>
         </SelectableElement>
 
         <SelectableElement element={summary} {...selection} className={styles.summary}>
@@ -54,10 +56,12 @@ export default function MobilePreview({ design, selectedElementId, onElementSele
               {summary.text.heading}
             </span>
             <span>
-              <Flame size={12} />7 days
+              <PreviewText text={design.template.sampleContent.streak} width="25px" />
             </span>
           </div>
-          <p>{summary.text.description}</p>
+          <p>
+            <PreviewText text={summary.text.description} width="70%" />
+          </p>
           <div className={styles.progressArea}>
             <div className={styles.progressRing}>
               <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -66,15 +70,20 @@ export default function MobilePreview({ design, selectedElementId, onElementSele
               </svg>
               <span>
                 <strong>{summary.text.value}</strong>
-                <small>completed</small>
+                <small>
+                  <Skeleton width="24px" />
+                </small>
               </span>
             </div>
             <div className={styles.progressDetails}>
-              <strong>{summary.text.caption}</strong>
-              <p>2 goals remaining</p>
+              <strong>
+                <PreviewText text={summary.text.caption} width="75px" />
+              </strong>
+              <p>
+                <Skeleton width="65px" />
+              </p>
               <span>
-                <Check size={9} />
-                Progress saved
+                <Skeleton width="50px" />
               </span>
             </div>
           </div>
@@ -96,15 +105,16 @@ export default function MobilePreview({ design, selectedElementId, onElementSele
               </span>
               <div>
                 <strong>{list.text[`item${index + 1}`]}</strong>
-                <small>{detail}</small>
+                <small>
+                  <PreviewText text={detail} width="80px" />
+                </small>
               </div>
               <ChevronRight size={13} />
             </div>
           ))}
         </SelectableElement>
         <div className={styles.dailyNote}>
-          {design.template.sampleContent.dailyNote}
-          <span>DAILY SUMMARY</span>
+          <PreviewText text={design.template.sampleContent.dailyNote} width="90px" />
         </div>
       </main>
 

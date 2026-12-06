@@ -432,7 +432,7 @@ test('applies element surface overrides to the metric cards themselves', async (
   await page.getByLabel('Element surface hex', { exact: true }).fill('#ddeeff');
   await page.getByLabel('Element surface hex', { exact: true }).press('Tab');
   const cardColor = await page
-    .getByText('Total revenue', { exact: true })
+    .getByText('Metric 1', { exact: true })
     .evaluate((element) => getComputedStyle(element.parentElement).backgroundColor);
   expect(cardColor).toBe('rgb(221, 238, 255)');
 });

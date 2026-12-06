@@ -31,7 +31,9 @@ On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script.
 
 Desktop templates use macOS-style window frames. The mobile template uses an iOS-style device frame. Decorative operating-system chrome is not part of the exported website component hierarchy.
 
-The full frame automatically fits the available preview area. It scales down uniformly when needed and refits after resizing, content edits, or font loading. This viewing scale does not change design tokens or exported values. The workspace stays within the screen, including narrow layouts; design controls scroll independently while the preview stays visible.
+The full frame starts in Fit mode and refits after resizing, content edits, or font loading. The zoom controls share a fixed row with Live preview. Use the dropdown or minus/plus buttons to inspect it at 10–200%; these manual changes return to the frame's top instead of keeping a previously scrolled position. Hold Ctrl/Command and scroll over the canvas for smooth zoom around the pointer. Ordinary scrolling moves enlarged views inside the canvas using the mouse, touch, or keyboard, with space to reach both frame ends. Fit returns to the complete frame, and switching layouts starts in Fit again. Zoom is temporary view state and does not change design tokens, saved content, or exported values. The workspace stays within the screen, including narrow layouts; design controls scroll independently.
+
+Desktop and phone frames share a subtle outer shadow with up to 32px of margin so its edges remain visible. Very short screens use a smaller margin to keep the fitted frame clickable. A quiet repeating cross pattern sits behind the preview in either interface mode. Frame shadows, canvas pattern, and zoom controls belong to the editor and are excluded from the generated website brief.
 
 The layout dropdown and palette browser start collapsed and show the current choice. The layout dropdown supports native radio-key navigation, Escape, and outside-click dismissal. All palettes share a bounded scrolling list without categories. Applying a palette changes all six system colors together while preserving typography, spacing, guidance, and element overrides. Editing any color updates the palette selection indicator.
 
@@ -39,7 +41,7 @@ Selected-element controls always occupy section 03 after system styles. Every pr
 
 Nine webfonts are bundled through [Fontsource](https://fontsource.org/docs/getting-started/install): Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Merriweather, Playfair Display, and JetBrains Mono. Font requests stay on the static site's own origin. Eight system-font choices use installed fonts with fallback stacks; availability varies by device. Markdown includes the selected readable font name and stack. Font license notices ship in `public/font-licenses` and are copied into the build.
 
-Sections stay present and in their original order. Templates provide visual references with illustrative content; navigation and sample controls select elements rather than performing real application actions.
+Sections stay present and in their original order. Templates use generic labels such as Item 1–3, neutral image placeholders, and static skeletons for secondary details. Entering secondary text replaces its skeleton, and clearing it restores the placeholder. Saved authored text remains intact. The skeletons do not indicate a real request or run a loading animation; Markdown explains how to reproduce them. Navigation and sample controls select elements rather than performing real application actions. Reset sits at the far right of the Design/Guidance tab row and resets the current design.
 
 ## Source map
 
@@ -51,7 +53,9 @@ Sections stay present and in their original order. Templates provide visual refe
 | `src/design` | Zustand state, Zod validation, browser storage, shared style choices, and design resolution. |
 | `src/editor` | Template selection, system-style controls, selected-element controls, and guidance selection. |
 | `src/preview` | Frame selection, macOS/iOS presentation, and pointer/keyboard element selection. |
-| `src/preview/FitPreview.jsx` | Measures available space and natural frame height, then centers the full preview at a fitting scale. |
+| `src/preview/FitPreview.jsx` | Measures the frame, reserves shadow space, and manages temporary fit/zoom controls and scrolling. |
+| `src/preview/usePreviewWheelZoom.js` | Handles Ctrl/Command-wheel zoom and preserves the point under the pointer without blocking ordinary scrolling. |
+| `src/preview/Skeleton.jsx`, `src/preview/PreviewText.jsx` | Draw neutral placeholders and show authored secondary text in their place. |
 | `src/templates` | Explicit React layouts and their fixed metadata and sample records. |
 | `src/guidance` | Development instructions and pinned source/attribution metadata for adapted community guidance. |
 | `third-party/guidance`, `public/guidance-licenses` | Unchanged guidance snapshots and full licenses included with static distribution. |

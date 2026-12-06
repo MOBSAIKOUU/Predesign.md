@@ -43,6 +43,32 @@ export default function DesignPanel() {
           <span className={styles.eyebrow}>DESIGN AREA</span>
           <h1>Page settings</h1>
         </div>
+      </div>
+      <div className={styles.tabRow}>
+        <div className={styles.tabs} role="tablist" aria-label="Editor panels">
+          <button
+            type="button"
+            role="tab"
+            id="design-tab"
+            aria-controls="design-controls"
+            aria-selected={activeTab === 'design'}
+            onClick={() => setEditorTab('design')}
+          >
+            <SlidersHorizontal size={13} />
+            Design
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="guidance-tab"
+            aria-controls="guidance-controls"
+            aria-selected={activeTab === 'guidance'}
+            onClick={() => setEditorTab('guidance')}
+          >
+            <Sparkles size={13} />
+            Guidance<span>{document.selectedGuidancePackIds.length}</span>
+          </button>
+        </div>
         <button
           className={styles.iconButton}
           type="button"
@@ -51,30 +77,6 @@ export default function DesignPanel() {
           onClick={restoreDefaults}
         >
           <RotateCcw size={14} />
-        </button>
-      </div>
-      <div className={styles.tabs} role="tablist" aria-label="Editor panels">
-        <button
-          type="button"
-          role="tab"
-          id="design-tab"
-          aria-controls="design-controls"
-          aria-selected={activeTab === 'design'}
-          onClick={() => setEditorTab('design')}
-        >
-          <SlidersHorizontal size={13} />
-          Design
-        </button>
-        <button
-          type="button"
-          role="tab"
-          id="guidance-tab"
-          aria-controls="guidance-controls"
-          aria-selected={activeTab === 'guidance'}
-          onClick={() => setEditorTab('guidance')}
-        >
-          <Sparkles size={13} />
-          Guidance<span>{document.selectedGuidancePackIds.length}</span>
         </button>
       </div>
       <div className={styles.panelScroll}>

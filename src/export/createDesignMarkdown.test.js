@@ -69,8 +69,9 @@ describe('design Markdown export', () => {
   it('includes layout proportions and illustrative records needed to reproduce the preview', () => {
     const markdown = createDesignMarkdown(createDefaultDesign());
     expect(markdown).toContain('175px');
-    expect(markdown).toContain('Brand refresh');
-    expect(markdown).toContain('$24,580');
+    expect(markdown).toContain('Item 1');
+    expect(markdown).toContain('"value": "0"');
+    expect(markdown).toContain('static skeleton');
     expect(markdown).toContain('14px card padding');
   });
 

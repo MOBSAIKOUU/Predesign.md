@@ -1,18 +1,22 @@
 /** Renders four public-page layouts with shared editable regions and explicit CSS arrangements for their different content. */
 import { ArrowRight, ArrowUpRight, ShoppingBag } from 'lucide-react';
 import SelectableElement from '../../preview/SelectableElement';
+import Skeleton from '../../preview/Skeleton';
+import PreviewText from '../../preview/PreviewText';
 import styles from './PagePreview.module.css';
 
-function Artwork({ kind, index, product }) {
+function Artwork({ kind }) {
   return (
-    <div
-      className={`${styles.artwork} ${styles[kind]} ${product ? styles[product] : ''}`}
-      data-art-index={index}
-      aria-hidden="true"
-    >
-      <span />
-      <span />
-      <span />
+    <div className={`${styles.artwork} ${styles[kind] ?? ''}`} aria-hidden="true">
+      {kind === 'productSkeleton' ? (
+        <>
+          <span />
+          <span />
+          <span />
+        </>
+      ) : (
+        <Skeleton image />
+      )}
     </div>
   );
 }
@@ -43,28 +47,34 @@ export default function PagePreview({ design, selectedElementId, onElementSelect
           <div className={styles.introduction}>
             <SelectableElement element={heading} {...selection} className={styles.heading}>
               <h1>{heading.text.heading}</h1>
-              <p>{heading.text.description}</p>
+              <p>
+                <PreviewText text={heading.text.description} width="75%" />
+              </p>
             </SelectableElement>
             <SelectableElement element={button} {...selection} className={styles.primaryButton}>
               <span>{button.text.label}</span>
               <ArrowRight size={14} />
             </SelectableElement>
           </div>
-          {id === 'landing' && <Artwork kind="productSkeleton" index={0} />}
+          {id === 'landing' && <Artwork kind="productSkeleton" />}
         </div>
         <SelectableElement element={content} {...selection} className={styles.content}>
           <h2>{content.text.heading}</h2>
           <div className={styles.cardGrid}>
             {sampleContent.items.map((item, index) => (
               <article className={styles.card} key={index}>
-                {id !== 'landing' && <Artwork kind={id} index={index} product={item.artwork} />}
+                {id !== 'landing' && <Artwork kind={id} />}
                 <div className={styles.cardBody}>
-                  <small>{item.caption}</small>
+                  <small>
+                    <PreviewText text={item.caption} width="28%" />
+                  </small>
                   <h3>
                     {content.text[`item${index + 1}`]}
                     {id === 'portfolio' && <ArrowUpRight size={15} />}
                   </h3>
-                  <p>{item.detail}</p>
+                  <p>
+                    <PreviewText text={item.detail} width="70%" />
+                  </p>
                 </div>
               </article>
             ))}
@@ -73,7 +83,9 @@ export default function PagePreview({ design, selectedElementId, onElementSelect
       </main>
       <SelectableElement element={footer} {...selection} className={styles.footer}>
         <strong>{footer.text.brand}</strong>
-        <span>{footer.text.caption}</span>
+        <span>
+          <PreviewText text={footer.text.caption} width="100px" />
+        </span>
       </SelectableElement>
     </div>
   );

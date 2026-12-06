@@ -1,0 +1,27 @@
+/* Keeps template placeholders neutral, visible at any preview scale, and free of loading animations. */
+.text {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 6px;
+  vertical-align: middle;
+  max-width: 100%;
+  min-width: 12px;
+}
+.text > .bar {
+  display: block;
+  width: 100%;
+  height: 0.55em;
+  min-height: 4px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--preview-muted) 20%, var(--preview-surface));
+}
+.text > .bar:last-child:not(:first-child) {
+  width: 70%;
+}
+.image {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: color-mix(in srgb, var(--preview-muted) 45%, var(--preview-surface));
+  background: color-mix(in srgb, var(--preview-muted) 8%, var(--preview-surface));
+}

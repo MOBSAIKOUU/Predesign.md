@@ -157,7 +157,7 @@
   height: 160px;
   background: color-mix(in srgb, var(--preview-accent) 12%, var(--preview-surface));
 }
-.artwork > span {
+.productSkeleton > span {
   position: absolute;
   display: block;
 }
@@ -204,64 +204,6 @@
 .storefront .artwork {
   height: 190px;
 }
-.tote > span:first-child {
-  width: 76px;
-  height: 86px;
-  background: var(--preview-accent);
-  border-radius: 5px 5px 14px 14px;
-  left: calc(50% - 38px);
-  top: 65px;
-  opacity: 0.8;
-}
-.tote > span:nth-child(2) {
-  width: 40px;
-  height: 45px;
-  border: 8px solid var(--preview-accent);
-  border-radius: 25px 25px 0 0;
-  left: calc(50% - 20px);
-  top: 37px;
-}
-.cup > span:first-child {
-  width: 74px;
-  height: 78px;
-  background: var(--preview-accent);
-  border-radius: 4px 4px 30px 30px;
-  left: calc(50% - 37px);
-  top: 65px;
-  opacity: 0.6;
-}
-.cup > span:nth-child(2) {
-  width: 35px;
-  height: 40px;
-  border: 8px solid var(--preview-accent);
-  border-radius: 50%;
-  left: calc(50% + 20px);
-  top: 76px;
-  opacity: 0.6;
-}
-.lamp > span:first-child {
-  width: 92px;
-  height: 55px;
-  background: var(--preview-accent);
-  border-radius: 50px 50px 4px 4px;
-  left: calc(50% - 46px);
-  top: 40px;
-}
-.lamp > span:nth-child(2) {
-  width: 7px;
-  height: 70px;
-  background: var(--preview-text);
-  left: calc(50% - 3px);
-  top: 94px;
-}
-.lamp > span:last-child {
-  width: 65px;
-  height: 8px;
-  background: var(--preview-text);
-  border-radius: 50%;
-  left: calc(50% - 32px);
-  top: 155px;
-}
 .portfolio .heading h1 {
   font-size: 3.4em;
 }
@@ -277,24 +219,6 @@
 .portfolio .artwork {
   height: 180px;
 }
-.portfolio .artwork > span:first-child {
-  width: 115px;
-  height: 115px;
-  border: 22px solid var(--preview-accent);
-  border-radius: 50%;
-  top: 32px;
-  left: calc(50% - 58px);
-}
-.portfolio .artwork[data-art-index='1'] > span:first-child {
-  border-radius: 12px;
-  transform: rotate(-18deg);
-}
-.portfolio .artwork[data-art-index='2'] > span:first-child {
-  border-radius: 0;
-  width: 130px;
-  height: 90px;
-  transform: rotate(12deg);
-}
 .editorial .cardGrid {
   grid-template-columns: 1.6fr 1fr;
 }
@@ -306,24 +230,6 @@
 }
 .editorial .card:not(:first-child) .artwork {
   height: 70px;
-}
-.editorial .artwork > span:first-child {
-  width: 90px;
-  height: 130%;
-  top: -15%;
-  left: 30%;
-  background: var(--preview-accent);
-  transform: rotate(30deg);
-  opacity: 0.7;
-}
-.editorial .artwork > span:nth-child(2) {
-  width: 70px;
-  height: 110%;
-  top: 0;
-  left: 65%;
-  background: var(--preview-muted);
-  transform: rotate(30deg);
-  opacity: 0.3;
 }
 @container (max-width: 600px) {
   .navigation,

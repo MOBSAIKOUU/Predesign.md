@@ -1,25 +1,35 @@
-/** Measures the available canvas and unscaled frame, then centers a uniformly scaled preview without changing design values. */
+/** Fits the frame with room for its shadow and provides independent zoom controls with native scrolling for enlarged views. */
 import { useLayoutEffect, useRef, useState } from 'react';
+import { Minus, Plus } from 'lucide-react';
+import usePreviewWheelZoom from './usePreviewWheelZoom';
 import styles from './FitPreview.module.css';
 
-export default function FitPreview({ children }) {
+const maximumShadowSpace = 32;
+const zoomLevels = [0.1, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
+
+export default function FitPreview({ children, maxWidth = 1060, toolbarStart, toolbarEnd }) {
   const viewportRef = useRef(null);
   const contentRef = useRef(null);
-  const [fit, setFit] = useState({ scale: 1, top: 0 });
+  const [measurements, setMeasurements] = useState({ width: 0, height: 0, contentHeight: 0 });
+  const [zoom, setZoom] = useState(null);
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
     const content = contentRef.current;
 
     function measure() {
-      const availableHeight = viewport.clientHeight;
-      const naturalHeight = content.offsetHeight;
-      if (!availableHeight || !naturalHeight) return;
-
-      const scale = Math.min(1, availableHeight / naturalHeight);
-      const top = (availableHeight - naturalHeight * scale) / 2;
-      setFit((previous) =>
-        previous.scale === scale && previous.top === top ? previous : { scale, top },
+      const next = {
+        width: viewport.clientWidth,
+        height: viewport.clientHeight,
+        // Offset height excludes the view transform, preventing scale feedback.
+        contentHeight: content.offsetHeight,
+      };
+      setMeasurements((previous) =>
+        previous.width === next.width &&
+        previous.height === next.height &&
+        previous.contentHeight === next.contentHeight
+          ? previous
+          : next,
       );
     }
 
@@ -28,22 +38,113 @@ export default function FitPreview({ children }) {
       window.addEventListener('resize', measure);
       return () => window.removeEventListener('resize', measure);
     }
-
-    // Offset height ignores transforms, so fitting cannot feed its own scale back into measurement.
     const observer = new ResizeObserver(measure);
     observer.observe(viewport);
     observer.observe(content);
     return () => observer.disconnect();
   }, []);
 
+  // Very short viewports need more space for a clickable frame than for its scaled-down shadow.
+  const shadowSpace = Math.min(maximumShadowSpace, Math.floor(measurements.height / 6));
+  const contentWidth = Math.min(maxWidth, Math.max(1, measurements.width - shadowSpace * 2));
+  const availableHeight = Math.max(1, measurements.height - shadowSpace * 2);
+  const fitScale = measurements.contentHeight
+    ? Math.min(1, availableHeight / measurements.contentHeight)
+    : 1;
+  const scale = zoom ?? fitScale;
+  const scaledWidth = contentWidth * scale;
+  const scaledHeight = measurements.contentHeight * scale;
+  const stageWidth = Math.max(measurements.width, scaledWidth + shadowSpace * 2);
+  const stageHeight = Math.max(measurements.height, scaledHeight + shadowSpace * 2);
+  const smallerZoom = zoomLevels.findLast((level) => level < scale - 0.001);
+  const largerZoom = zoomLevels.find((level) => level > scale + 0.001);
+  const customZoom = zoom !== null && !zoomLevels.includes(zoom);
+
+  usePreviewWheelZoom(viewportRef, contentRef, scale, setZoom);
+
+  function changeZoom(nextZoom) {
+    setZoom(nextZoom);
+    // Manual changes start at the frame's top rather than retaining a cropped scroll position.
+    viewportRef.current.scrollTop = 0;
+    viewportRef.current.scrollLeft = 0;
+  }
+
+  function fitPreview() {
+    changeZoom(null);
+  }
+
   return (
-    <div ref={viewportRef} className={styles.viewport} role="group" aria-label="Preview canvas">
+    <div className={styles.viewer}>
+      <div className={styles.toolbar}>
+        <div className={styles.toolbarStart}>{toolbarStart}</div>
+        <div className={styles.controls} role="group" aria-label="Preview view controls">
+          <button
+            type="button"
+            aria-label="Zoom out"
+            title="Zoom out"
+            disabled={smallerZoom === undefined}
+            onClick={() => changeZoom(smallerZoom)}
+          >
+            <Minus size={13} />
+          </button>
+          <select
+            aria-label="Preview zoom"
+            title="Ctrl/⌘ + scroll to zoom"
+            value={zoom ?? 'fit'}
+            onChange={(event) =>
+              event.target.value === 'fit' ? fitPreview() : changeZoom(Number(event.target.value))
+            }
+          >
+            <option value="fit">Fit ({Math.round(fitScale * 100)}%)</option>
+            {customZoom && <option value={zoom}>{Math.round(zoom * 100)}%</option>}
+            {zoomLevels.map((level) => (
+              <option key={level} value={level}>
+                {level * 100}%
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            aria-label="Zoom in"
+            title="Zoom in"
+            disabled={largerZoom === undefined}
+            onClick={() => changeZoom(largerZoom)}
+          >
+            <Plus size={13} />
+          </button>
+          <button
+            type="button"
+            aria-label="Fit preview"
+            aria-pressed={zoom === null}
+            onClick={fitPreview}
+          >
+            Fit
+          </button>
+        </div>
+        <div className={styles.toolbarEnd}>{toolbarEnd}</div>
+      </div>
       <div
-        ref={contentRef}
-        className={styles.content}
-        style={{ top: fit.top, transform: `scale(${fit.scale})` }}
+        ref={viewportRef}
+        className={styles.viewport}
+        role="group"
+        aria-label="Preview canvas"
+        aria-description="Scroll to move. Hold Ctrl or Command while scrolling to zoom."
+        tabIndex={0}
       >
-        {children}
+        <div className={styles.stage} style={{ width: stageWidth, height: stageHeight }}>
+          <div
+            ref={contentRef}
+            className={styles.content}
+            style={{
+              width: contentWidth,
+              left: (stageWidth - scaledWidth) / 2,
+              top: (stageHeight - scaledHeight) / 2,
+              transform: `scale(${scale})`,
+            }}
+          >
+            {children}
+          </div>
+        </div>
       </div>
     </div>
   );

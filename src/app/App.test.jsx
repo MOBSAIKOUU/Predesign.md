@@ -29,10 +29,10 @@ async function chooseLayout(user, label) {
 
 describe('the design workspace', () => {
   it.each([
-    ['Landing page', 'landing', 'Build your next project', 'Product launch'],
-    ['Storefront', 'storefront', 'Everyday essentials', 'Summer collection'],
-    ['Portfolio', 'portfolio', 'Alex Morgan', 'Sam Rivera'],
-    ['Editorial', 'editorial', 'The Journal', 'Weekly notes'],
+    ['Landing page', 'landing', 'Website', 'Product launch'],
+    ['Storefront', 'storefront', 'Shop', 'Summer collection'],
+    ['Portfolio', 'portfolio', 'Portfolio', 'Sam Rivera'],
+    ['Editorial', 'editorial', 'Blog', 'Weekly notes'],
   ])(
     'reveals and edits the %s layout without leaving all layouts expanded',
     async (label, id, initialHeading, editedHeading) => {
