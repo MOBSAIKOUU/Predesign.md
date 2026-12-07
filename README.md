@@ -2,7 +2,7 @@
 
 # Predesign.md
 
-A visual starting point for your next website. Choose a fixed layout, customize its design, and download a self-contained Markdown brief for your preferred AI coding tool.
+A visual starting point for your next website. Choose a layout family and structural design, customize its appearance, and download a self-contained Markdown brief for your preferred AI coding tool.
 
 Predesign.md runs entirely in the browser. It has no accounts, backend, or generative AI connection. It remembers the current design and your interface color-mode preference on the current browser.
 
@@ -21,11 +21,12 @@ On Windows, use `npm.cmd` in place of `npm` if PowerShell blocks the npm script.
 
 ## What you can do
 
-- Choose one of seven fixed layouts from a compact dropdown with radio options.
+- Choose one of seven layout families, then browse ten structural designs for each (70 designs total). Navigation placement, content geometry, and materials vary across Minimalism, Flat Design, Glassmorphism, Neumorphism, Bento Grid, Neubrutalism, Editorial, Technical, Rounded, and Studio Contrast.
 - Start in dark mode, or use the sun/moon button in the header to switch the editor to light mode. Your choice is remembered locally and does not change the preview's colors or exported design.
 - Browse 24 complete palettes together in one list, or edit individual colors manually.
 - Choose from 17 named typefaces and adjust type size, corner radius, density, and shadows.
-- Click a preview element to focus and scroll to its settings in section 03, below Look & feel. Edit supported text, appearance variants, and element colors there.
+- Choose optional Off, Fade, Slide, or Stagger motion. Replay and pause/resume affect only the preview; reduced-motion preferences stop animation.
+- Click a preview element to focus and scroll to its settings in section 03, below Look & feel. Edit text and element colors there. Component variants remain available for default layouts; structural designs own their composition.
 - Select practical development guidance, including credited adaptations of Unslop and Awesome DESIGN.md.
 - Download Markdown containing the current design, system defaults, layout proportions, sample content, responsive rules, and selected guidance.
 
@@ -35,13 +36,23 @@ The full frame starts in Fit mode and refits after resizing, content edits, or f
 
 Desktop and phone frames share a subtle outer shadow with up to 32px of margin so its edges remain visible. Very short screens use a smaller margin to keep the fitted frame clickable. A quiet repeating cross pattern sits behind the preview in either interface mode. Frame shadows, canvas pattern, and zoom controls belong to the editor and are excluded from the generated website brief.
 
+Editor controls use consistent spacing, readable labels, and neutral dark/light states. Brief fades mark tab changes, dropdowns, help, and notices; hover and focus feedback uses short surface transitions. Reduced-motion preferences make these changes immediate. Motion and shared icon styles are scoped to editor chrome, leaving layout templates and exported design choices independent. On narrow phones the header uses the supplied logo mark to leave room for its actions.
+
 The layout dropdown and palette browser start collapsed and show the current choice. The layout dropdown supports native radio-key navigation, Escape, and outside-click dismissal. All palettes share a bounded scrolling list without categories. Applying a palette changes all six system colors together while preserving typography, spacing, guidance, and element overrides. Editing any color updates the palette selection indicator.
+
+Each family has a bounded design browser with geometric miniatures and material labels. Selecting a design changes its structure and applies its appearance defaults while keeping authored text, compatible selection, guidance, and motion. Previous element presentation overrides are cleared for the new design. Global colors, typeface, size, corners, density, shadow, and motion edits retain its structural identity. Changing families retains global appearance and motion, starts with the default family geometry, and resets family-specific edits. Reset restores the selected design's defaults, clears authored edits, and turns motion Off.
+
+Saved custom designs retain default family geometry and their appearance. Older preset saves adopt the corresponding structural recipe while preserving authored appearance and text. Recognized legacy motion maps to Fade, Slide, or Stagger; invalid saves remain protected. The Markdown brief describes the selected recipe, material, responsive rules, effective tokens, and optional motion without conflicting default-layout instructions.
+
+Generated briefs use revision 2 independently of the saved document format. They establish instruction priority, describe only the selected design, resolve authored titles into sample records, distinguish hidden reference text from visible content, and require readable implementation code and concrete acceptance checks. Material values include current customizations; default layouts retain their own radius caps, fixed paddings, variants, and breakpoints. Region IDs are content references, not instructions to recreate the editor's selection behavior.
+
+Motion effects animate editable content regions once when their settings change or Replay is pressed; frames stay static. Fade changes opacity together; Slide adds 8px vertical travel; Stagger sequences opacity without movement. Skeleton bars share their region's entrance and have no independent shimmer or loading animation. Nested regions share their ancestor's entrance. Effects release their transforms after finishing, and replay preserves the current frame and zoom. Pause is temporary; keyboard focus reveals its containing region immediately. The exported brief includes configured timing, travel, stagger, easing, immediate hover/focus feedback, and reduced-motion rules. Saved designs retain motion settings, while the system preference and playback state stay local to the current view.
 
 Selected-element controls always occupy section 03 after system styles. Every preview selection request reveals and focuses that section, including repeated clicks on the same element or returning from Guidance. Reduced-motion preferences disable smooth scrolling.
 
 Nine webfonts are bundled through [Fontsource](https://fontsource.org/docs/getting-started/install): Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Merriweather, Playfair Display, and JetBrains Mono. Font requests stay on the static site's own origin. Eight system-font choices use installed fonts with fallback stacks; availability varies by device. Markdown includes the selected readable font name and stack. Font license notices ship in `public/font-licenses` and are copied into the build.
 
-Sections stay present and in their original order. Templates use generic labels such as Item 1–3, neutral image placeholders, and static skeletons for secondary details. Entering secondary text replaces its skeleton, and clearing it restores the placeholder. Saved authored text remains intact. The skeletons do not indicate a real request or run a loading animation; Markdown explains how to reproduce them. Navigation and sample controls select elements rather than performing real application actions. Reset sits at the far right of the Design/Guidance tab row and resets the current design.
+Content regions stay present within the selected composition. Templates use generic labels such as Item 1–3, neutral image placeholders, and static skeletons for secondary details. Entering secondary text replaces its skeleton, and clearing it restores the placeholder. Saved authored text remains intact. The skeletons do not indicate a real request or run a loading animation; Markdown explains how to reproduce them. Navigation and sample controls select elements rather than performing real application actions. Reset sits at the far right of the Design/Guidance tab row and resets the current design.
 
 ## Source map
 
@@ -62,6 +73,18 @@ Sections stay present and in their original order. Templates use generic labels 
 | `src/export` | Pure Markdown generation and a separate browser download utility. |
 | `src/styles` | Global dark and light neutral application palettes and intentional base styles. |
 | `src/design/colorPalettes.js`, `src/design/fontOptions.js` | Complete color presets and named typeface choices shared by controls, validation, and export. |
+| `src/design/presets` | Seven explicit lists of ten stable preset identities, palettes/typefaces, and integrity/contrast checks. |
+| `src/design/layouts` | Explicit family recipes, navigation/composition metadata, responsive rules, and shared material defaults. |
+| `src/preview/DesignMaterials.module.css`, `src/design/materialTokens.js` | Shared content materials and configurable shadows used by preview and export. |
+| `src/motion`, `src/preview/usePreviewMotion.js` | Readable motion profiles, effective timing resolution, system preference handling, and finite preview playback. |
+| `src/editor/StylePresetPicker.jsx`, `src/editor/MotionControls.jsx` | Bounded family-style browser and independent motion/playback controls. |
+| `src/export/createDesignMarkdown.js`, `src/export/markdownFormatting.js` | Ordered brief assembly, Markdown primitives, and literal-text escaping. |
+| `src/export/formatBriefContext.js` | Agent task, instruction priority, code-readability requirements, acceptance checks, and brief metadata. |
+| `src/export/formatStylePresetMarkdown.js`, `src/export/formatLayoutMarkdown.js` | Selected design identity, structure, and responsive instructions. |
+| `src/export/formatAppearanceMarkdown.js`, `src/export/formatMaterialMarkdown.js`, `src/design/appearanceTokens.js` | Effective appearance and material instructions with derived preview values shared at their source. |
+| `src/export/formatDefaultPresentation.js` | Explicit presentation exceptions for original family layouts. |
+| `src/export/formatContentMarkdown.js`, `src/export/contentRegions.js` | Position-neutral region labels, literal content, resolved sample records, hidden fields, and entrance grouping. |
+| `src/export/formatMotionMarkdown.js`, `src/export/formatGuidanceMarkdown.js` | Configured motion, selected advice, original source attribution, and license notices. |
 | `src/templates/pages` | Four public-page definitions, shared editable metadata, and their distinct preview arrangements. |
 | `e2e` | Real-browser checks against the production static build. |
 

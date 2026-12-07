@@ -8,18 +8,20 @@
   gap: 8px;
   background: var(--app-action-background);
   border: 1px solid var(--app-action-background);
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--app-action-text);
-  padding: 9px 13px;
-  font-size: 10px;
-  font-weight: 600;
-  box-shadow: inset 0 -1px 0 var(--app-shadow);
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+  min-height: 36px;
 }
 .button:hover {
   background: var(--app-action-hover);
 }
 .extension {
   font-family: var(--app-font-mono);
+  font-size: 12px;
 }
 .feedback {
   position: absolute;
@@ -29,4 +31,14 @@
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+@media (max-width: 760px) {
+  .button {
+    padding-inline: 12px;
+    font-size: 12px;
+  }
 }

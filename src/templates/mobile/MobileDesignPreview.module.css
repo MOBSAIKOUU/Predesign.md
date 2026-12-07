@@ -1,0 +1,630 @@
+/* These phone layouts use the available content width and leave device chrome untouched. */
+.mobile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 570px;
+  color: var(--preview-text);
+  background: var(--preview-background);
+  font-family: var(--preview-font-family);
+  font-size: var(--preview-font-size);
+  line-height: 1.4;
+}
+.mobile * {
+  box-sizing: border-box;
+}
+.mobile h1,
+.mobile h2,
+.mobile p {
+  margin: 0;
+}
+.mobile h1 {
+  font-size: 2em;
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+.mobile h2 {
+  font-size: 0.9em;
+  font-weight: 650;
+}
+.navigation {
+  min-width: 0;
+  padding: calc(12px + var(--preview-density-offset, 0px))
+    calc(16px + var(--preview-density-offset, 0px));
+}
+.navigationItems {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+.navigationItems > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--preview-muted);
+}
+.navigationItems small {
+  font-size: 0.55em;
+  overflow-wrap: anywhere;
+}
+.navigationItems .active {
+  color: var(--preview-accent);
+  font-weight: 700;
+}
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 22px;
+  min-width: 0;
+  padding: calc(20px + var(--preview-density-offset, 0px));
+}
+.header {
+  min-width: 0;
+}
+.greeting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.greeting > small {
+  font-size: 0.6em;
+  color: var(--preview-muted);
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  color: var(--preview-accent);
+  background: var(--preview-surface);
+  border-radius: 50%;
+  font-size: 0.7em;
+}
+.header > p {
+  margin-top: 9px;
+  font-size: 0.7em;
+  color: var(--preview-muted);
+}
+.summary {
+  padding: var(--preview-card-padding);
+  min-width: 0;
+}
+.summaryHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.summaryHeading small {
+  color: var(--preview-muted);
+  font-size: 0.6em;
+}
+.summaryDescription {
+  font-size: 0.65em;
+  color: var(--preview-muted);
+  margin-top: 9px !important;
+}
+.progressArea {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 20px 0;
+}
+.progressRing {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  position: relative;
+}
+.progressRing svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.progressRing circle {
+  fill: none;
+  stroke: var(--preview-border);
+  stroke-width: 6;
+}
+.progressRing circle + circle {
+  stroke: var(--preview-accent);
+  stroke-dasharray: 180 264;
+  stroke-linecap: round;
+}
+.progressRing > strong {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.1em;
+  letter-spacing: -0.06em;
+}
+.progressDetails {
+  min-width: 0;
+  color: var(--preview-muted);
+  font-size: 0.7em;
+}
+.progressDetails > strong {
+  color: var(--preview-text);
+  font-weight: 600;
+}
+.progressDetails p {
+  margin: 9px 0;
+}
+.primaryAction {
+  padding: calc(11px + var(--preview-density-offset, 0px))
+    calc(12px + var(--preview-density-offset, 0px));
+}
+.primaryAction > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75em;
+  font-weight: 650;
+}
+.list {
+  min-width: 0;
+}
+.listHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.listHeading > span {
+  font-size: 0.6em;
+  color: var(--preview-muted);
+}
+.activities {
+  display: grid;
+  gap: 9px;
+}
+.activity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: calc(12px + var(--preview-density-offset, 0px))
+    calc(10px + var(--preview-density-offset, 0px));
+  min-width: 0;
+}
+.activityIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  color: var(--preview-accent);
+}
+.activityIcon small {
+  display: none;
+  font-size: 0.7em;
+}
+.activity > div {
+  min-width: 0;
+}
+.activity strong {
+  font-size: 0.75em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.activity p {
+  font-size: 0.6em;
+  color: var(--preview-muted);
+  margin-top: 6px;
+}
+.activityArrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--preview-muted);
+}
+.dailyNote {
+  color: var(--preview-muted);
+  font-size: 0.65em;
+}
+
+.minimalism .navigation {
+  border-bottom: 1px solid var(--preview-border);
+  padding-block: calc(15px + var(--preview-density-offset, 0px));
+}
+.minimalism .navigationItems svg {
+  display: none;
+}
+.minimalism .navigationItems small {
+  font-size: 0.7em;
+}
+.minimalism .progressArea {
+  margin-block: 15px;
+}
+.minimalism .progressRing {
+  width: 65px;
+  height: 65px;
+}
+.minimalism .activities {
+  gap: 0;
+}
+.minimalism .activity {
+  padding: calc(11px + var(--preview-density-offset, 0px)) 0;
+}
+.flat .navigation {
+  grid-row: 2;
+}
+.flat .main {
+  grid-row: 1;
+  gap: 0;
+  padding: 0;
+}
+.flat .header {
+  padding: calc(24px + var(--preview-density-offset, 0px))
+    calc(20px + var(--preview-density-offset, 0px));
+}
+.flat .summary {
+  padding: calc(24px + var(--preview-density-offset, 0px))
+    calc(20px + var(--preview-density-offset, 0px));
+}
+.flat .list {
+  padding: calc(25px + var(--preview-density-offset, 0px))
+    calc(20px + var(--preview-density-offset, 0px));
+}
+.flat .activity {
+  padding: calc(12px + var(--preview-density-offset, 0px)) 0;
+}
+.flat .dailyNote {
+  margin: 0 20px 20px;
+}
+.flat .navigationItems > span {
+  flex-direction: column;
+}
+.glass .navigation {
+  grid-row: 2;
+  margin: 0 22px 18px;
+  padding: calc(12px + var(--preview-density-offset, 0px));
+}
+.glass .main {
+  grid-row: 1;
+  gap: 18px;
+  padding: calc(24px + var(--preview-density-offset, 0px))
+    calc(18px + var(--preview-density-offset, 0px)) calc(20px + var(--preview-density-offset, 0px));
+}
+.glass .navigationItems > span {
+  flex-direction: column;
+}
+.glass .summary {
+  margin-right: 12px;
+}
+.glass .list {
+  margin-left: 12px;
+}
+.glass .activity {
+  padding: calc(16px + var(--preview-density-offset, 0px))
+    calc(12px + var(--preview-density-offset, 0px));
+}
+.neumorphism .navigation {
+  margin: 15px 20px 0;
+  padding: calc(12px + var(--preview-density-offset, 0px));
+}
+.neumorphism .navigationItems svg {
+  display: none;
+}
+.neumorphism .navigationItems small {
+  font-size: 0.65em;
+}
+.neumorphism .main {
+  padding-top: calc(25px + var(--preview-density-offset, 0px));
+  gap: 24px;
+}
+.neumorphism .progressArea {
+  flex-direction: column;
+  gap: 14px;
+  text-align: center;
+}
+.neumorphism .progressRing {
+  width: 100px;
+  height: 100px;
+}
+.neumorphism .activity {
+  padding: calc(16px + var(--preview-density-offset, 0px));
+}
+.bento .main {
+  padding: calc(16px + var(--preview-density-offset, 0px));
+  gap: 15px;
+}
+.bento .navigation {
+  padding: calc(10px + var(--preview-density-offset, 0px))
+    calc(16px + var(--preview-density-offset, 0px));
+}
+.bento .navigationItems svg {
+  display: none;
+}
+.bento .navigationItems small {
+  font-size: 0.65em;
+}
+.bento .progressArea {
+  justify-content: space-between;
+  margin-block: 14px;
+}
+.bento .progressRing {
+  width: 76px;
+  height: 76px;
+}
+.bento .activities {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.bento .activity:first-child {
+  grid-column: 1 / -1;
+}
+.bento .activity:not(:first-child) {
+  min-height: 112px;
+  flex-direction: column;
+  align-items: start;
+  gap: 8px;
+}
+.bento .activity:not(:first-child) .activityArrow {
+  display: none;
+}
+.brutalism .navigation {
+  padding: calc(17px + var(--preview-density-offset, 0px))
+    calc(12px + var(--preview-density-offset, 0px));
+}
+.brutalism .navigationItems svg {
+  display: none;
+}
+.brutalism .navigationItems small {
+  font-size: 0.7em;
+}
+.brutalism .main {
+  padding: calc(24px + var(--preview-density-offset, 0px))
+    calc(22px + var(--preview-density-offset, 0px));
+  gap: 28px;
+}
+.brutalism h1 {
+  font-size: 2.8em;
+}
+.brutalism .summary {
+  margin-right: 6px;
+  transform: translateX(-5px);
+}
+.brutalism .progressRing {
+  width: 70px;
+  height: 70px;
+}
+.brutalism .activity:nth-child(even) {
+  margin-left: 7px;
+}
+.editorial .navigationItems svg {
+  display: none;
+}
+.editorial .navigationItems small {
+  font-size: 0.65em;
+}
+.editorial .main {
+  padding: calc(28px + var(--preview-density-offset, 0px))
+    calc(24px + var(--preview-density-offset, 0px));
+  gap: 26px;
+}
+.editorial h1 {
+  font-size: 2.5em;
+}
+.editorial .summary {
+  padding-inline: 0;
+}
+.editorial .progressArea {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+.editorial .progressRing {
+  width: 62px;
+  height: 62px;
+}
+.editorial .progressRing svg {
+  display: none;
+}
+.editorial .progressRing strong {
+  font-size: 3.2em;
+}
+.editorial .activityIcon svg {
+  display: none;
+}
+.editorial .activityIcon small {
+  display: block;
+}
+.editorial .activity {
+  padding: calc(15px + var(--preview-density-offset, 0px)) 0;
+  align-items: start;
+}
+.editorial .activityArrow {
+  display: none;
+}
+.technical .navigation {
+  padding: calc(10px + var(--preview-density-offset, 0px));
+}
+.technical .navigationItems > span {
+  gap: 4px;
+}
+.technical .navigationItems svg {
+  width: 12px;
+}
+.technical .main {
+  padding: calc(15px + var(--preview-density-offset, 0px));
+  gap: 16px;
+}
+.technical .greeting {
+  margin-bottom: 8px;
+}
+.technical h1 {
+  font-size: 1.6em;
+}
+.technical .summary {
+  padding: calc(13px + var(--preview-density-offset, 0px));
+}
+.technical .progressArea {
+  margin: 12px 0;
+  gap: 13px;
+}
+.technical .progressRing {
+  width: 52px;
+  height: 52px;
+}
+.technical .progressRing strong {
+  font-size: 1.65em;
+}
+.technical .primaryAction {
+  padding: calc(8px + var(--preview-density-offset, 0px))
+    calc(10px + var(--preview-density-offset, 0px));
+}
+.technical .activities {
+  gap: 0;
+}
+.technical .activity {
+  padding: calc(9px + var(--preview-density-offset, 0px))
+    calc(7px + var(--preview-density-offset, 0px));
+}
+.technical .activityIcon {
+  width: 20px;
+  height: 20px;
+}
+.rounded .navigation {
+  grid-row: 2;
+  margin: 0 20px 18px;
+  padding: calc(15px + var(--preview-density-offset, 0px));
+}
+.rounded .main {
+  grid-row: 1;
+  gap: 25px;
+  padding: calc(24px + var(--preview-density-offset, 0px))
+    calc(20px + var(--preview-density-offset, 0px));
+}
+.rounded .navigationItems > span {
+  flex-direction: column;
+  gap: 7px;
+}
+.rounded .summary {
+  padding: calc(24px + var(--preview-density-offset, 0px))
+    calc(20px + var(--preview-density-offset, 0px));
+}
+.rounded .progressRing {
+  width: 96px;
+  height: 96px;
+}
+.rounded .activities {
+  gap: 14px;
+}
+.rounded .activity {
+  padding: calc(17px + var(--preview-density-offset, 0px))
+    calc(13px + var(--preview-density-offset, 0px));
+}
+.studio .navigation {
+  grid-row: 2;
+  padding: calc(18px + var(--preview-density-offset, 0px))
+    calc(14px + var(--preview-density-offset, 0px));
+}
+.studio .navigationItems > span {
+  flex-direction: column;
+  gap: 7px;
+}
+.studio .main {
+  grid-row: 1;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  padding: calc(24px + var(--preview-density-offset, 0px))
+    calc(16px + var(--preview-density-offset, 0px));
+  gap: 16px;
+}
+.studio .header,
+.studio .dailyNote {
+  grid-column: 1 / -1;
+}
+.studio .summary {
+  padding: calc(15px + var(--preview-density-offset, 0px))
+    calc(12px + var(--preview-density-offset, 0px));
+  align-self: stretch;
+}
+.studio .summaryHeading {
+  flex-direction: column;
+  align-items: start;
+}
+.studio .progressArea {
+  flex-direction: column;
+  align-items: start;
+  gap: 18px;
+  margin: 28px 0;
+}
+.studio .progressRing {
+  width: 90px;
+  height: 90px;
+}
+.studio .primaryAction {
+  padding: calc(9px + var(--preview-density-offset, 0px))
+    calc(8px + var(--preview-density-offset, 0px));
+}
+.studio .primaryAction > div {
+  font-size: 0.65em;
+  gap: 4px;
+}
+.studio .listHeading {
+  display: block;
+}
+.studio .listHeading > span {
+  display: block;
+  margin-top: 5px;
+}
+.studio .activity {
+  flex-direction: column;
+  align-items: start;
+  gap: 5px;
+  padding: calc(12px + var(--preview-density-offset, 0px))
+    calc(9px + var(--preview-density-offset, 0px));
+}
+.studio .activity p {
+  max-width: 100%;
+  overflow: hidden;
+}
+.studio .activityArrow {
+  display: none;
+}
+.studio .activityIcon {
+  width: 22px;
+  height: 22px;
+}
+
+@container (max-width: 300px) {
+  .mobile .main {
+    padding: calc(15px + var(--preview-density-offset, 0px))
+      calc(12px + var(--preview-density-offset, 0px));
+  }
+  .mobile .navigation {
+    padding-inline: calc(10px + var(--preview-density-offset, 0px));
+    margin-inline: 10px;
+  }
+  .mobile .navigationItems > span {
+    flex-direction: column;
+  }
+  .mobile .progressArea {
+    gap: 10px;
+  }
+  .mobile .progressRing {
+    width: 64px;
+    height: 64px;
+  }
+  .studio .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio .header,
+  .studio .dailyNote {
+    grid-column: auto;
+  }
+  .studio .progressArea {
+    flex-direction: row;
+    align-items: center;
+  }
+  .studio .activity {
+    flex-direction: row;
+    align-items: center;
+  }
+}

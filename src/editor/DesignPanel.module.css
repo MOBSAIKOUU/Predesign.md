@@ -12,19 +12,19 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 27px 23px 22px;
+  padding: 24px 24px 20px;
 }
 .eyebrow {
-  font-size: 8px;
-  letter-spacing: 1.6px;
+  font-size: 12px;
+  letter-spacing: 0;
   color: var(--app-text-muted);
-  font-weight: 550;
+  font-weight: 400;
 }
 .panelHeader h1 {
-  margin: 9px 0 0;
-  font-size: 21px;
-  letter-spacing: -0.75px;
-  font-weight: 520;
+  margin: 8px 0 0;
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  font-weight: 500;
   line-height: 1.2;
 }
 .panelHeader h1 > span {
@@ -35,10 +35,12 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  padding: 5px;
+  padding: 8px;
   background: transparent;
   color: var(--app-text-muted);
-  border-radius: 4px;
+  border-radius: 8px;
+  min-width: 32px;
+  min-height: 32px;
 }
 .iconButton:hover {
   background: var(--app-hover);
@@ -48,8 +50,8 @@
   display: flex;
   align-items: stretch;
   justify-content: space-between;
-  gap: 15px;
-  padding: 0 23px;
+  gap: 12px;
+  padding: 0 24px;
   border-bottom: 1px solid var(--app-border);
 }
 .tabRow > button {
@@ -57,18 +59,19 @@
 }
 .tabs {
   display: flex;
-  gap: 25px;
+  gap: 20px;
 }
 .tabs button {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   background: transparent;
   border: 0;
-  padding: 0 0 13px;
+  padding: 8px 0 12px;
   position: relative;
   color: var(--app-text-muted);
-  font-size: 11px;
+  font-size: 13px;
+  line-height: 20px;
 }
 .tabs button[aria-selected='true'] {
   color: var(--app-text);
@@ -83,12 +86,14 @@
   background: var(--app-selection-indicator);
 }
 .tabs button > span {
-  font-size: 8px;
-  border: 1px solid var(--app-border);
-  padding: 1px 4px;
-  line-height: 1.2;
-  border-radius: 3px;
+  font-size: 11px;
+  border: 0;
+  padding: 0;
+  line-height: 16px;
+  border-radius: 0;
   color: var(--app-text-secondary);
+  font-family: var(--app-font-mono);
+  font-variant-numeric: tabular-nums;
 }
 .panelScroll {
   overflow-y: auto;
@@ -98,7 +103,7 @@
   scrollbar-gutter: stable;
 }
 .section {
-  padding: 23px 22px;
+  padding: 24px;
   border-bottom: 1px solid var(--app-border);
 }
 .sectionTitle {
@@ -109,41 +114,42 @@
 }
 .sectionTitle h2 {
   margin: 0;
-  font-size: 11px;
-  font-weight: 550;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--app-text);
-  letter-spacing: 0.1px;
+  letter-spacing: 0;
 }
 .sectionTitle > span {
   font-family: var(--app-font-mono);
-  font-size: 8px;
+  font-size: 11px;
   color: var(--app-text-subtle);
+  font-variant-numeric: tabular-nums;
 }
 .sectionTitle > svg {
   color: var(--app-text-subtle);
 }
 .sectionDescription {
-  font-size: 10px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--app-text-muted);
-  margin: 7px 0 16px;
+  margin: 8px 0 16px;
 }
 .smallNote {
-  color: var(--app-text-subtle);
-  font-size: 9px;
-  line-height: 1.65;
-  margin: 11px 0 0;
+  color: var(--app-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 12px 0 0;
 }
 .fieldLabel {
   display: block;
   color: var(--app-text-secondary);
-  font-size: 9px;
-  line-height: 1.4;
+  font-size: 12px;
+  line-height: 16px;
 }
 .colorGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 10px;
+  gap: 16px 12px;
 }
 .colorControl {
   min-width: 0;
@@ -151,13 +157,13 @@
 .colorValue {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 7px;
+  gap: 8px;
+  padding: 8px;
   border: 1px solid var(--app-border);
   background: var(--app-control);
-  border-radius: 5px;
-  margin-top: 6px;
-  height: 31px;
+  border-radius: 8px;
+  margin-top: 8px;
+  height: 36px;
 }
 .colorValue input[type='color'] {
   width: 16px;
@@ -167,7 +173,7 @@
   background: transparent;
   cursor: pointer;
   flex-shrink: 0;
-  border-radius: 3px;
+  border-radius: 4px;
   overflow: hidden;
 }
 .colorValue input[type='color']::-webkit-color-swatch-wrapper {
@@ -175,7 +181,7 @@
 }
 .colorValue input[type='color']::-webkit-color-swatch {
   border: 1px solid var(--app-border);
-  border-radius: 3px;
+  border-radius: 4px;
 }
 .colorValue input[type='text'] {
   min-width: 0;
@@ -185,31 +191,32 @@
   background: transparent;
   color: var(--app-text-secondary);
   font-family: var(--app-font-mono);
-  font-size: 9px;
+  font-size: 11px;
   text-transform: uppercase;
 }
 .controlDivider {
   height: 1px;
   background: var(--app-border);
-  margin: 18px 0;
+  margin: 24px 0;
 }
 .field {
   display: block;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .field > input,
 .field > select,
 .field > textarea {
   display: block;
   width: 100%;
-  margin-top: 7px;
-  padding: 8px 9px;
+  margin-top: 8px;
+  padding: 8px 12px;
   border: 1px solid var(--app-border);
-  border-radius: 5px;
+  border-radius: 8px;
   background: var(--app-control);
   color: var(--app-text-secondary);
-  font-size: 10px;
-  min-height: 33px;
+  font-size: 13px;
+  min-height: 36px;
+  line-height: 1.5;
 }
 .field > textarea {
   resize: vertical;
@@ -217,11 +224,11 @@
 }
 .field > select {
   appearance: auto;
-  padding-right: 5px;
+  padding-right: 8px;
 }
 .rangeField {
   display: block;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 .rangeField > span {
   display: flex;
@@ -230,43 +237,44 @@
 }
 .rangeField output {
   color: var(--app-text-muted);
-  font-size: 9px;
+  font-size: 12px;
   font-family: var(--app-font-mono);
+  font-variant-numeric: tabular-nums;
 }
 .rangeField input {
   display: block;
   width: 100%;
-  height: 3px;
+  height: 4px;
   accent-color: var(--app-selection-indicator);
-  margin: 13px 0 0;
+  margin: 16px 0 0;
   cursor: pointer;
 }
 .twoColumns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 6px;
+  gap: 12px;
+  margin-top: 4px;
 }
 .emptyElement {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 25px 16px 12px;
+  padding: 24px 8px 8px;
   text-align: center;
   color: var(--app-text-subtle);
 }
 .emptyElement strong {
   color: var(--app-text-secondary);
-  font-size: 10px;
-  font-weight: 450;
-  margin-top: 11px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 12px;
 }
 .emptyElement p {
   color: var(--app-text-subtle);
-  font-size: 9px;
-  line-height: 1.7;
-  margin: 7px 0 0;
-  max-width: 190px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 8px 0 0;
+  max-width: 216px;
 }
 .selectedSection {
   background: var(--app-selected);
@@ -275,79 +283,86 @@
 .selectedElementName {
   display: flex;
   align-items: center;
-  gap: 7px;
-  font-size: 12px;
+  gap: 8px;
+  font-size: 14px;
   font-weight: 500;
   margin-top: 16px;
+  flex-wrap: wrap;
 }
 .selectionDot {
-  width: 5px;
-  height: 5px;
+  width: 4px;
+  height: 4px;
   background: var(--app-text-secondary);
   border-radius: 50%;
 }
 .selectedElementName > small {
-  font-size: 8px;
+  font-size: 11px;
   color: var(--app-text-muted);
   margin-left: auto;
-  border: 1px solid var(--app-border-strong);
+  border: 0;
   border-radius: 3px;
-  padding: 2px 5px;
+  padding: 0;
   font-weight: 400;
 }
 .guidanceIntro {
   color: var(--app-text-muted);
-  font-size: 11px;
-  line-height: 1.8;
-  margin: 12px 0 23px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 8px 0 20px;
 }
 .corePack {
-  display: flex;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  position: relative;
   align-items: start;
-  gap: 9px;
-  padding: 15px 12px;
+  gap: 8px;
+  padding: 16px 12px;
   border: 1px solid var(--app-border);
-  border-radius: 7px;
+  border-radius: 12px;
   background: var(--app-surface);
 }
 .corePack > svg {
   color: var(--app-text-secondary);
-  margin-top: 1px;
+  margin-top: 2px;
 }
 .corePack strong {
   display: block;
-  font-size: 10px;
-  font-weight: 550;
+  font-size: 13px;
+  font-weight: 500;
+  padding-right: 52px;
 }
 .corePack p {
-  font-size: 9px;
-  line-height: 1.6;
+  font-size: 12px;
+  line-height: 1.5;
   color: var(--app-text-muted);
-  margin: 5px 0 0;
+  margin: 4px 0 0;
 }
 .corePack > span {
-  font-size: 7px;
+  font-size: 11px;
   color: var(--app-text-secondary);
-  border: 1px solid var(--app-border-strong);
-  padding: 2px 4px;
+  border: 0;
+  padding: 0;
   border-radius: 3px;
+  position: absolute;
+  top: 18px;
+  right: 12px;
 }
 .packList {
-  margin-top: 17px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 12px;
 }
 .pack {
   display: flex;
   align-items: start;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   text-align: left;
   background: var(--app-control);
   border: 1px solid var(--app-border);
-  border-radius: 7px;
-  padding: 14px 12px;
+  border-radius: 12px;
+  padding: 16px 12px;
   color: var(--app-text);
 }
 .pack:hover {
@@ -366,6 +381,10 @@
   border-radius: 4px;
   color: var(--app-text-secondary);
   flex-shrink: 0;
+  margin-top: 2px;
+  transition:
+    background-color var(--app-feedback-duration) var(--app-ease),
+    color var(--app-feedback-duration) var(--app-ease);
 }
 .packSelected .packCheckbox {
   background: var(--app-action-background);
@@ -373,59 +392,60 @@
   border-color: var(--app-action-background);
 }
 .pack strong {
-  font-size: 10px;
+  font-size: 13px;
   display: block;
   font-weight: 500;
+  line-height: 20px;
 }
 .pack small {
-  font-size: 9px;
+  font-size: 12px;
   display: block;
   color: var(--app-text-muted);
-  line-height: 1.7;
-  margin-top: 5px;
+  line-height: 1.5;
+  margin-top: 4px;
 }
 .guidanceNote {
   display: flex;
   align-items: start;
-  gap: 11px;
+  gap: 12px;
   border-top: 1px solid var(--app-border);
-  margin-top: 26px;
+  margin-top: 24px;
   padding-top: 20px;
 }
 .noteSymbol {
   border: 1px solid var(--app-border);
-  border-radius: 5px;
-  padding: 6px 4px;
+  border-radius: 6px;
+  padding: 4px;
   color: var(--app-text-secondary);
   font-family: var(--app-font-mono);
-  font-size: 9px;
+  font-size: 12px;
 }
 .guidanceNote p {
   color: var(--app-text-muted);
-  font-size: 9px;
-  line-height: 1.8;
+  font-size: 12px;
+  line-height: 1.5;
   margin: 0;
 }
 .panelFooter {
   border-top: 1px solid var(--app-border);
-  padding: 15px 22px;
+  padding: 16px 24px;
   background: var(--app-panel);
 }
 .panelFooter > span {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--app-text-secondary);
-  font-size: 9px;
+  font-size: 12px;
 }
 .panelFooter small {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   color: var(--app-text-subtle);
-  font-size: 8px;
-  margin-top: 7px;
-  padding-left: 17px;
+  font-size: 11px;
+  margin-top: 8px;
+  padding-left: 24px;
 }
 @media (max-width: 760px) {
   .panel {
@@ -460,15 +480,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
   padding: 12px;
-  border: 1px solid var(--app-border-strong);
-  border-radius: 6px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
   background: var(--app-surface);
   color: var(--app-text);
   text-align: left;
-  font-size: 11px;
+  font-size: 13px;
+  line-height: 20px;
 }
 .layoutTrigger > svg {
   flex-shrink: 0;
@@ -479,27 +500,28 @@
 .layoutOptions {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
   max-height: 260px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  margin: 7px 0 0;
-  padding: 5px;
+  margin: 8px 0 0;
+  padding: 4px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--app-control);
   min-width: 0;
+  animation: var(--app-reveal-animation);
 }
 .layoutOptions[hidden] {
   display: none;
 }
 .layoutOption {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: start;
-  padding: 10px 7px;
+  padding: 8px;
   border: 1px solid transparent;
-  border-radius: 4px;
+  border-radius: 8px;
   cursor: pointer;
 }
 .layoutOption:hover {
@@ -520,26 +542,43 @@
 .layoutOption strong {
   display: block;
   color: var(--app-text);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 500;
 }
 .layoutOption small {
   display: block;
   margin-top: 4px;
   color: var(--app-text-muted);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.5;
 }
 .packItem {
   min-width: 0;
 }
 .packSource {
-  margin: 6px 4px 0 34px;
-  font-size: 9px;
-  line-height: 1.6;
+  margin: 8px 0 0 0;
+  font-size: 11px;
+  line-height: 1.5;
   color: var(--app-text-muted);
 }
 .packSource a {
   color: var(--app-text-secondary);
   text-underline-offset: 3px;
+}
+
+.tabContent {
+  animation: var(--app-fade-animation);
+}
+.colorValue:focus-within {
+  border-color: var(--app-focus);
+}
+.corePack > div {
+  min-width: 0;
+}
+.layoutTrigger:hover {
+  background: var(--app-hover);
+  border-color: var(--app-border-strong);
+}
+.layoutTrigger > svg {
+  transition: transform var(--app-feedback-duration) var(--app-ease);
 }

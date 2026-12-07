@@ -1,10 +1,10 @@
-/** Shows every fixed layout in a compact radio dropdown, with keyboard selection and predictable focus when it closes. */
+/** Shows every layout family in a compact radio dropdown, with keyboard selection and predictable focus when it closes. */
 import { useEffect, useId, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { templateCatalog, getTemplate } from '../templates/templateCatalog';
 import styles from './DesignPanel.module.css';
 
-export default function TemplatePicker({ templateId, onTemplateChange }) {
+export default function TemplatePicker({ templateId, onTemplateChange, children }) {
   const [expanded, setExpanded] = useState(false);
   const pickerRef = useRef(null);
   const triggerRef = useRef(null);
@@ -46,7 +46,7 @@ export default function TemplatePicker({ templateId, onTemplateChange }) {
         <h2 id="layout-heading">Starting layout</h2>
         <span>01</span>
       </div>
-      <p className={styles.sectionDescription}>Choose a fixed page structure.</p>
+      <p className={styles.sectionDescription}>Choose a layout family</p>
       <div ref={pickerRef} className={styles.layoutPicker} onKeyDown={handleKeyDown}>
         <button
           ref={triggerRef}
@@ -92,7 +92,8 @@ export default function TemplatePicker({ templateId, onTemplateChange }) {
           })}
         </fieldset>
       </div>
-      <p className={styles.smallNote}>Switching keeps system styles and resets element edits.</p>
+      <p className={styles.smallNote}>Keeps system styles · resets element edits</p>
+      {children}
     </section>
   );
 }

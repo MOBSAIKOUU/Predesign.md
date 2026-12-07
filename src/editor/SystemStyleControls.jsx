@@ -5,14 +5,19 @@ import { colorFields } from '../design/systemStyleOptions';
 import { fontOptions } from '../design/fontOptions';
 import styles from './DesignPanel.module.css';
 
-export default function SystemStyleControls({ systemStyles, onStyleChange, onPaletteChange }) {
+export default function SystemStyleControls({
+  systemStyles,
+  onStyleChange,
+  onPaletteChange,
+  children,
+}) {
   return (
     <section className={styles.section} aria-labelledby="system-heading">
       <div className={styles.sectionTitle}>
         <h2 id="system-heading">Look & feel</h2>
         <span>02</span>
       </div>
-      <p className={styles.sectionDescription}>System-wide colors and typography.</p>
+      <p className={styles.sectionDescription}>Colors and typography across your page</p>
       <PalettePicker systemStyles={systemStyles} onPaletteChange={onPaletteChange} />
       <div className={styles.colorGrid}>
         {colorFields.map(({ key, label }) => (
@@ -98,6 +103,7 @@ export default function SystemStyleControls({ systemStyles, onStyleChange, onPal
           </select>
         </label>
       </div>
+      {children}
     </section>
   );
 }

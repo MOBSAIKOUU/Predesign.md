@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, ShoppingBag } from 'lucide-react';
 import SelectableElement from '../../preview/SelectableElement';
 import Skeleton from '../../preview/Skeleton';
 import PreviewText from '../../preview/PreviewText';
+import PageDesignPreview from './PageDesignPreview';
 import styles from './PagePreview.module.css';
 
 function Artwork({ kind }) {
@@ -22,6 +23,9 @@ function Artwork({ kind }) {
 }
 
 export default function PagePreview({ design, selectedElementId, onElementSelect }) {
+  if (design.layout) {
+    return <PageDesignPreview {...{ design, selectedElementId, onElementSelect }} />;
+  }
   const { template, elements } = design;
   const { id, sampleContent } = template;
   const navigation = elements[`${id}-navigation`];

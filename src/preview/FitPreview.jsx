@@ -75,7 +75,7 @@ export default function FitPreview({ children, maxWidth = 1060, toolbarStart, to
 
   return (
     <div className={styles.viewer}>
-      <div className={styles.toolbar}>
+      <div className={styles.toolbar} data-editor-chrome>
         <div className={styles.toolbarStart}>{toolbarStart}</div>
         <div className={styles.controls} role="group" aria-label="Preview view controls">
           <button

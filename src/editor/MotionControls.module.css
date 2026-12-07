@@ -1,0 +1,53 @@
+﻿/* Groups motion settings and temporary playback controls within the existing look-and-feel section. */
+.controls {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--app-border);
+}
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.heading h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.heading > span {
+  font: 11px/16px var(--app-font-mono);
+  color: var(--app-text-muted);
+}
+.description {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--app-text-muted);
+}
+.playback {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.playback button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  min-height: 36px;
+  padding: 8px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-control);
+  color: var(--app-text-secondary);
+  font-size: 12px;
+}
+.playback button:hover:not(:disabled) {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+.playback button:disabled {
+  opacity: 0.45;
+}

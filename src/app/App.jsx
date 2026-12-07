@@ -44,7 +44,7 @@ export default function App() {
 
   return (
     <div className={styles.app}>
-      <header className={styles.header}>
+      <header className={styles.header} data-editor-chrome>
         <div className={styles.brand}>
           <img
             className={styles.brandMark}
@@ -53,10 +53,9 @@ export default function App() {
             width="38"
             height="36"
           />
-          <span>
+          <span className={styles.wordmark}>
             predesign<span className={styles.brandExtension}>.md</span>
           </span>
-          <small>BETA</small>
         </div>
         <div className={styles.breadcrumb}>
           <span>Workspace</span>
@@ -99,7 +98,7 @@ export default function App() {
         <PreviewPanel />
       </div>
       {notice && (
-        <div className={styles.notice} role="status">
+        <div className={styles.notice} role="status" data-editor-chrome>
           <span>{notice}</span>
           <button type="button" aria-label="Dismiss message" onClick={clearNotice}>
             <X size={13} />

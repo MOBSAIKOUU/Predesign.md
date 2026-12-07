@@ -13,10 +13,20 @@ import SelectableElement from '../../preview/SelectableElement';
 import Skeleton from '../../preview/Skeleton';
 import PreviewText from '../../preview/PreviewText';
 import styles from './PlatformPreview.module.css';
+import PlatformDesignPreview from './PlatformDesignPreview';
 
 const collectionKeys = ['card1', 'card2', 'card3'];
 
 export default function PlatformPreview({ design, selectedElementId, onElementSelect }) {
+  if (design.layout) {
+    return (
+      <PlatformDesignPreview
+        design={design}
+        selectedElementId={selectedElementId}
+        onElementSelect={onElementSelect}
+      />
+    );
+  }
   const { elements } = design;
   const navigation = elements['platform-navigation'];
   const header = elements['platform-header'];

@@ -9,10 +9,10 @@
 .header {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 24px;
   height: 64px;
   min-height: 64px;
-  padding: 0 25px;
+  padding: 0 24px;
   border-bottom: 1px solid var(--app-border);
   background: var(--app-header);
   position: relative;
@@ -21,15 +21,15 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 12px;
   flex-shrink: 0;
   font-size: 18px;
-  font-weight: 650;
-  letter-spacing: -0.7px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
 }
 .brandMark {
   display: block;
-  width: 38px;
+  width: 36px;
   height: 36px;
   object-fit: contain;
   flex-shrink: 0;
@@ -38,46 +38,34 @@
   color: var(--app-text-muted);
   font-weight: 450;
 }
-.brand small {
-  font-family: var(--app-font-mono);
-  font-size: 6px;
-  line-height: 1.4;
-  font-weight: 400;
-  border: 1px solid var(--app-border-strong);
-  border-radius: 3px;
-  letter-spacing: 0.7px;
-  padding: 2px 4px;
-  margin: 3px 0 0 1px;
-  color: var(--app-text-muted);
-}
 .breadcrumb {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 9px;
+  gap: 8px;
+  font-size: 12px;
   color: var(--app-text-subtle);
-  padding-left: 22px;
+  padding-left: 24px;
   border-left: 1px solid var(--app-border);
 }
 .breadcrumb strong {
-  font-weight: 450;
+  font-weight: 400;
   color: var(--app-text-secondary);
 }
 .headerActions {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 12px;
   margin-left: auto;
 }
 .themeToggle {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   flex-shrink: 0;
   border: 1px solid var(--app-border);
-  border-radius: 6px;
+  border-radius: 8px;
   background: transparent;
   color: var(--app-text-secondary);
 }
@@ -88,9 +76,9 @@
 .saveStatus {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   color: var(--app-text-muted);
-  font-size: 8px;
+  font-size: 12px;
 }
 .saveStatus svg {
   color: var(--app-text-secondary);
@@ -98,7 +86,7 @@
 .actionDivider {
   height: 20px;
   width: 1px;
-  background: var(--app-border-strong);
+  background: var(--app-border);
 }
 .workspace {
   display: flex;
@@ -113,67 +101,74 @@
   list-style: none;
   display: flex;
   cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
 }
 .help > summary::-webkit-details-marker {
   display: none;
 }
 .help > div {
   position: absolute;
-  top: 33px;
-  right: -40px;
-  width: 275px;
-  border: 1px solid var(--app-border-strong);
+  top: 44px;
+  right: 0;
+  width: 288px;
+  border: 1px solid var(--app-border);
   background: var(--app-surface);
   color: var(--app-text);
-  padding: 19px;
-  border-radius: 8px;
-  box-shadow: 0 10px 35px var(--app-shadow);
-  font-size: 11px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px var(--app-shadow);
+  font-size: 13px;
+  animation: var(--app-reveal-animation);
 }
 .help strong {
-  font-weight: 550;
+  font-weight: 500;
 }
 .help p {
   color: var(--app-text-secondary);
-  line-height: 1.8;
-  margin: 9px 0 12px;
+  line-height: 1.6;
+  margin: 8px 0 16px;
 }
 .help small {
   color: var(--app-text-muted);
-  font-size: 9px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.5;
   display: block;
-  border-top: 1px solid var(--app-border-strong);
-  padding-top: 10px;
+  border-top: 1px solid var(--app-border);
+  padding-top: 12px;
 }
 .notice {
   display: flex;
   align-items: start;
-  gap: 14px;
+  gap: 12px;
   position: fixed;
   left: 50%;
-  bottom: 26px;
+  bottom: 24px;
   transform: translateX(-50%);
-  padding: 11px 17px;
+  padding: 12px 16px;
   background: var(--app-surface);
   border: 1px solid var(--app-border-strong);
-  border-radius: 7px;
+  border-radius: 12px;
   box-shadow: 0 7px 28px var(--app-shadow);
   color: var(--app-text);
-  font-size: 10px;
-  line-height: 1.7;
+  font-size: 13px;
+  line-height: 1.5;
   max-width: min(500px, 85vw);
   z-index: 20;
   pointer-events: auto;
+  animation: var(--app-fade-animation);
 }
 .notice > button {
   display: grid;
   place-items: center;
-  padding: 2px;
+  padding: 4px;
   border: 0;
   background: transparent;
   color: var(--app-text-secondary);
-  border-radius: 3px;
+  border-radius: 6px;
 }
 .notice > button:hover {
   background: var(--app-hover);
@@ -189,18 +184,15 @@
 }
 @media (max-width: 760px) {
   .header {
-    gap: 10px;
+    gap: 12px;
     padding-inline: 16px;
   }
   .brand {
     font-size: 16px;
-    gap: 5px;
-  }
-  .brand small {
-    display: none;
+    gap: 8px;
   }
   .headerActions {
-    gap: 9px;
+    gap: 8px;
   }
   .saveStatus {
     display: none;
@@ -212,24 +204,29 @@
     display: none;
   }
   .help > div {
-    right: -110px;
+    position: fixed;
+    top: 72px;
+    right: 16px;
+    width: min(288px, calc(100vw - 32px));
   }
   .notice {
-    bottom: 15px;
+    bottom: 16px;
   }
 }
-@media (max-width: 360px) {
+.help > summary:hover,
+.help[open] > summary {
+  background: var(--app-hover);
+  color: var(--app-text);
+}
+@media (max-width: 420px) {
   .header {
-    padding-inline: 10px;
+    padding-inline: 12px;
   }
-  .brand {
-    font-size: 14px;
+  .wordmark {
+    display: none;
   }
   .brandMark {
-    width: 30px;
-    height: 30px;
-  }
-  .headerActions {
-    gap: 6px;
+    width: 32px;
+    height: 32px;
   }
 }

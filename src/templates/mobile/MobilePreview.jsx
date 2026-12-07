@@ -13,8 +13,18 @@ import SelectableElement from '../../preview/SelectableElement';
 import Skeleton from '../../preview/Skeleton';
 import PreviewText from '../../preview/PreviewText';
 import styles from './MobilePreview.module.css';
+import MobileDesignPreview from './MobileDesignPreview';
 
 export default function MobilePreview({ design, selectedElementId, onElementSelect }) {
+  if (design.layout) {
+    return (
+      <MobileDesignPreview
+        design={design}
+        selectedElementId={selectedElementId}
+        onElementSelect={onElementSelect}
+      />
+    );
+  }
   const { elements } = design;
   const header = elements['mobile-header'];
   const summary = elements['mobile-summary'];

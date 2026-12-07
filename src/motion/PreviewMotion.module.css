@@ -1,0 +1,6 @@
+/* Entrance effects never add button movement; ordinary color and focus feedback stays immediate. */
+.container [data-preview-kind='button'],
+.container.enabled [data-preview-kind='button']:is(:hover, :focus-visible) {
+  translate: none;
+  scale: none;
+}

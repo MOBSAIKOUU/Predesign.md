@@ -21,10 +21,20 @@ import SelectableElement from '../../preview/SelectableElement';
 import Skeleton from '../../preview/Skeleton';
 import PreviewText from '../../preview/PreviewText';
 import styles from './DashboardPreview.module.css';
+import DashboardDesignPreview from './DashboardDesignPreview';
 
 const metricIcons = [TrendingUp, Folder, Users, LayoutDashboard];
 
 export default function DashboardPreview({ design, selectedElementId, onElementSelect }) {
+  if (design.layout) {
+    return (
+      <DashboardDesignPreview
+        design={design}
+        selectedElementId={selectedElementId}
+        onElementSelect={onElementSelect}
+      />
+    );
+  }
   const { elements } = design;
   const metricCards = design.template.sampleContent.metrics.map((metric, index) => ({
     ...metric,

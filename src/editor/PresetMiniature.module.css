@@ -1,0 +1,58 @@
+/* Compact geometry samples use each preset's real colors and characteristic material. */
+.miniature {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+.canvas {
+  fill: var(--mini-background);
+}
+.navigation {
+  fill: var(--mini-accent);
+  rx: 2px;
+}
+.blocks rect {
+  fill: var(--mini-surface);
+  stroke: var(--mini-text);
+  stroke-opacity: 0.16;
+  stroke-width: 0.7;
+  rx: 2px;
+}
+.minimalism .blocks rect,
+.editorial .blocks rect {
+  fill: var(--mini-text);
+  fill-opacity: 0.12;
+  stroke: none;
+}
+.glass .blocks rect {
+  fill-opacity: 0.55;
+  stroke-opacity: 0.3;
+  rx: 7px;
+}
+.glass .canvas {
+  fill: color-mix(in srgb, var(--mini-accent) 15%, var(--mini-background));
+}
+.neumorphism .blocks rect {
+  filter: drop-shadow(2px 2px 2px color-mix(in srgb, var(--mini-text) 25%, transparent));
+  rx: 7px;
+}
+.bento .blocks rect {
+  rx: 7px;
+}
+.brutalism .blocks rect {
+  stroke-opacity: 1;
+  stroke-width: 2px;
+  rx: 0;
+  filter: drop-shadow(2px 2px 0 var(--mini-text));
+}
+.technical .blocks rect {
+  rx: 0;
+}
+.rounded .blocks rect,
+.rounded .navigation {
+  rx: 10px;
+}
+.studio .navigation {
+  fill: var(--mini-text);
+}

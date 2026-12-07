@@ -10,6 +10,7 @@ export default [
       'dist/**',
       'node_modules/**',
       '.superpowers/**',
+      '.agents/**',
       'test-results/**',
       'playwright-report/**',
     ],

@@ -1,16 +1,20 @@
 /** Connects the current document to its template and frame while applying preview-only design variables. */
-import { Circle, Code2, Monitor, MousePointer2, Smartphone } from 'lucide-react';
+import { useRef } from 'react';
+import { Code2, Monitor, MousePointer2, Smartphone } from 'lucide-react';
 import { useDesignStore } from '../design/useDesignStore';
 import { resolveDesign } from '../design/resolveDesign';
-import { fontFamilies } from '../design/fontOptions';
 import PreviewFrame from './PreviewFrame';
 import FitPreview from './FitPreview';
-import { getContrastingText } from './previewTheme';
 import DashboardPreview from '../templates/dashboard/DashboardPreview';
 import PlatformPreview from '../templates/platform/PlatformPreview';
 import MobilePreview from '../templates/mobile/MobilePreview';
 import PagePreview from '../templates/pages/PagePreview';
 import styles from './PreviewPanel.module.css';
+import { resolveMotion } from '../motion/motionProfiles';
+import usePreviewMotion from './usePreviewMotion';
+import motionStyles from '../motion/PreviewMotion.module.css';
+import materialStyles from './DesignMaterials.module.css';
+import { getAppearanceTokens } from '../design/appearanceTokens';
 
 const previewComponents = {
   dashboard: DashboardPreview,
@@ -21,29 +25,50 @@ const previewComponents = {
   portfolio: PagePreview,
   editorial: PagePreview,
 };
-const shadows = { none: 'none', soft: '0 1px 3px #00000003', elevated: '0 5px 15px #00000012' };
 
 export default function PreviewPanel() {
   const document = useDesignStore((state) => state.design);
   const selectedElementId = useDesignStore((state) => state.selectedElementId);
   const selectElement = useDesignStore((state) => state.selectElement);
+  const replayCount = useDesignStore((state) => state.previewMotionReplayCount);
+  const paused = useDesignStore((state) => state.previewMotionPaused);
+  const containerRef = useRef(null);
   const design = resolveDesign(document);
-  const { systemStyles: theme, template } = design;
+  const { systemStyles: theme, template, motion } = design;
+  const motionTokens = resolveMotion(motion);
+  const appearance = getAppearanceTokens(theme);
+  const materialTokens = appearance.shadows;
+  const { reducedMotion } = usePreviewMotion({
+    containerRef,
+    motion,
+    templateId: template.id,
+    replayCount,
+    paused,
+  });
+  const motionEnabled = motionTokens.enabled && !paused && !reducedMotion;
   const TemplatePreview = previewComponents[template.id];
   const FrameIcon = template.previewFrame === 'ios' ? Smartphone : Monitor;
   const variables = {
     '--preview-accent': theme.primaryColor,
-    '--preview-accent-text': getContrastingText(theme.primaryColor),
+    '--preview-accent-text': appearance.accentForeground,
     '--preview-background': theme.backgroundColor,
     '--preview-surface': theme.surfaceColor,
     '--preview-text': theme.textColor,
     '--preview-muted': theme.mutedColor,
     '--preview-border': theme.borderColor,
-    '--preview-font-family': fontFamilies[theme.fontFamily],
+    '--preview-font-family': appearance.fontFamily,
     '--preview-font-size': `${theme.baseFontSize}px`,
     '--preview-radius': `${theme.cornerRadius}px`,
-    '--preview-card-padding': theme.density === 'compact' ? '10px' : '14px',
-    '--preview-shadow': shadows[theme.shadow],
+    '--preview-card-padding': `${appearance.cardPadding}px`,
+    '--preview-density-offset': `${appearance.recipePaddingAdjustment}px`,
+    '--preview-shadow': materialTokens.surfaceShadow,
+    '--preview-raised-shadow': materialTokens.raisedShadow,
+    '--preview-inset-shadow': materialTokens.insetShadow,
+    '--preview-hard-shadow': materialTokens.hardShadow,
+    '--preview-hover-y': `${motionTokens.hoverTranslateY}px`,
+    '--preview-hover-scale': motionTokens.hoverScale,
+    '--preview-hover-duration': `${motionTokens.hoverDuration}ms`,
+    '--preview-hover-easing': motionTokens.easing,
   };
 
   return (
@@ -65,7 +90,15 @@ export default function PreviewPanel() {
           </span>
         }
       >
-        <div className={styles.frameArea} style={variables}>
+        <div
+          ref={containerRef}
+          className={`${styles.frameArea} ${materialStyles.materials} ${motionStyles.container} ${motionEnabled ? motionStyles.enabled : ''}`}
+          style={variables}
+          data-style-preset={document.presetId ?? 'custom'}
+          data-design-style={design.layout?.designStyleId ?? 'default'}
+          data-motion-profile={motion.profileId}
+          data-motion-intensity={motion.intensity}
+        >
           <PreviewFrame frameType={template.previewFrame}>
             <TemplatePreview
               design={design}
@@ -75,18 +108,15 @@ export default function PreviewPanel() {
           </PreviewFrame>
         </div>
       </FitPreview>
-      <div className={styles.canvasFooter}>
+      <div className={styles.canvasFooter} data-editor-chrome>
         <span>
           <MousePointer2 size={11} />
           Click an element to edit its details
         </span>
-        <span>
-          <Circle size={7} />
-          Fixed section order
-        </span>
+        <span>{design.material?.label ?? 'Default layout'}</span>
       </div>
-      <div className={styles.workspaceFooter}>
-        <span>SINGLE PAGE PREVIEW</span>
+      <div className={styles.workspaceFooter} data-editor-chrome>
+        <span>Single page preview</span>
         <span>
           <Code2 size={11} />
           Export as Markdown

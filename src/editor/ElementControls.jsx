@@ -13,6 +13,7 @@ export default function ElementControls({
   onSettingsChange,
   onClearSelection,
   controlsRef,
+  layoutLabel,
 }) {
   return (
     <section
@@ -29,7 +30,7 @@ export default function ElementControls({
         <div className={styles.emptyElement}>
           <MousePointer2 size={19} strokeWidth={1.3} />
           <strong>Select a preview element</strong>
-          <p>Click an element in the preview to find its settings here.</p>
+          <p>Click an element in the preview to find its settings here</p>
         </div>
       ) : (
         <>
@@ -69,22 +70,28 @@ export default function ElementControls({
               )}
             </label>
           ))}
-          <label className={styles.field}>
-            <span className={styles.fieldLabel}>Component variant</span>
-            <select
-              value={element.variant}
-              onChange={(event) => onSettingsChange({ variant: event.target.value })}
-            >
-              {element.supportedVariants.map((variant) => (
-                <option value={variant} key={variant}>
-                  {fieldLabel(variant)}
-                </option>
-              ))}
-            </select>
-          </label>
+          {layoutLabel ? (
+            <p className={styles.smallNote}>
+              Composition follows the {layoutLabel} design. Edit its text and colors here.
+            </p>
+          ) : (
+            <label className={styles.field}>
+              <span className={styles.fieldLabel}>Component variant</span>
+              <select
+                value={element.variant}
+                onChange={(event) => onSettingsChange({ variant: event.target.value })}
+              >
+                {element.supportedVariants.map((variant) => (
+                  <option value={variant} key={variant}>
+                    {fieldLabel(variant)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <div className={styles.controlDivider} />
           <span className={styles.fieldLabel}>Element color overrides</span>
-          <p className={styles.smallNote}>Override system colors for this element.</p>
+          <p className={styles.smallNote}>Override system colors for this element</p>
           <div className={styles.colorGrid}>
             <ColorControl
               label="Element surface"

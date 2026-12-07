@@ -1,0 +1,92 @@
+/* Materials apply only to website content. Device chrome and editor controls stay independent. */
+.materials [data-design-root] {
+  isolation: isolate;
+  overflow-wrap: anywhere;
+}
+.materials [data-design-surface],
+.materials [data-design-navigation] {
+  background: var(--preview-surface);
+  border: 1px solid var(--preview-border);
+  border-radius: var(--preview-radius);
+  box-shadow: var(--preview-shadow);
+}
+.materials [data-design-action] {
+  background: var(--preview-accent);
+  color: var(--preview-accent-text);
+  border: 1px solid transparent;
+  border-radius: var(--preview-radius);
+  box-shadow: var(--preview-shadow);
+}
+.materials[data-design-style='minimalism'] [data-design-navigation],
+.materials[data-design-style='minimalism'] [data-design-surface] {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-color: var(--preview-border);
+}
+.materials[data-design-style='flat'] [data-design-navigation] {
+  background: color-mix(in srgb, var(--preview-accent) 8%, var(--preview-surface));
+}
+.materials[data-design-style='glass'] [data-design-root] {
+  background:
+    radial-gradient(
+      ellipse at 15% 0%,
+      color-mix(in srgb, var(--preview-accent) 22%, transparent),
+      transparent 65%
+    ),
+    var(--preview-background);
+}
+.materials[data-design-style='glass'] [data-design-surface],
+.materials[data-design-style='glass'] [data-design-navigation] {
+  background: color-mix(in srgb, var(--preview-surface) 82%, transparent);
+  border-color: color-mix(in srgb, var(--preview-text) 18%, transparent);
+  backdrop-filter: blur(12px);
+}
+.materials[data-design-style='neumorphism'] [data-design-surface],
+.materials[data-design-style='neumorphism'] [data-design-navigation] {
+  background: color-mix(in srgb, var(--preview-background) 75%, var(--preview-surface));
+  box-shadow: var(--preview-raised-shadow);
+}
+.materials[data-design-style='neumorphism'] [data-design-navigation] {
+  box-shadow: var(--preview-inset-shadow);
+}
+.materials[data-design-style='neumorphism'] [data-family='dashboard'] [data-design-metric] {
+  box-shadow: var(--preview-inset-shadow);
+}
+.materials[data-design-style='bento'] [data-design-surface]:first-child {
+  background: color-mix(in srgb, var(--preview-accent) 9%, var(--preview-surface));
+}
+.materials[data-design-style='brutalism'] [data-design-surface],
+.materials[data-design-style='brutalism'] [data-design-navigation],
+.materials[data-design-style='brutalism'] [data-design-action] {
+  border: 2px solid var(--preview-text);
+  box-shadow: var(--preview-hard-shadow);
+}
+.materials[data-design-style='brutalism'] [data-design-root] h1 {
+  font-weight: 900;
+}
+.materials[data-design-style='editorial'] [data-design-navigation],
+.materials[data-design-style='editorial'] [data-design-surface] {
+  background: transparent;
+  border-width: 1px 0 0;
+}
+.materials[data-design-style='editorial'] [data-design-root] h1 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+.materials[data-design-style='technical'] [data-design-navigation],
+.materials[data-design-style='technical'] [data-design-surface] {
+  border-color: color-mix(in srgb, var(--preview-text) 28%, var(--preview-border));
+}
+.materials[data-design-style='rounded'] [data-design-navigation] {
+  border-radius: calc(var(--preview-radius) * 1.5);
+}
+.materials[data-design-style='studio'] [data-design-navigation] {
+  background: var(--preview-text);
+  color: var(--preview-background);
+  --preview-muted: var(--preview-background);
+  --preview-accent: var(--preview-background);
+}
+.materials[data-design-style='studio'] [data-design-surface] {
+  border-width: 0 0 3px;
+  border-bottom-color: var(--preview-text);
+}

@@ -1,5 +1,5 @@
 /** Lists development guidance with upstream credit and license links for adapted community packs. */
-import { Check, Plus, ShieldCheck, Sparkles } from 'lucide-react';
+import { Check, Plus, ShieldCheck } from 'lucide-react';
 import { guidancePacks } from '../guidance/guidancePacks';
 import styles from './DesignPanel.module.css';
 
@@ -11,14 +11,13 @@ export default function GuidancePackPicker({ templateId, selectedPackIds, onTogg
     <section className={styles.section} aria-labelledby="guidance-heading">
       <div className={styles.sectionTitle}>
         <h2 id="guidance-heading">Guidance packs</h2>
-        <Sparkles size={13} />
       </div>
-      <p className={styles.guidanceIntro}>Add instructions to your Markdown brief.</p>
+      <p className={styles.guidanceIntro}>Add instructions to your Markdown brief</p>
       <div className={styles.corePack}>
         <ShieldCheck size={17} />
         <div>
           <strong>Core guidance</strong>
-          <p>Consistency, accessibility, and your exact design choices.</p>
+          <p>Consistency, accessibility, and your exact design choices</p>
         </div>
         <span>Included</span>
       </div>

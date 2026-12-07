@@ -30,6 +30,8 @@ export default function SelectableElement({
       aria-label={`Edit ${element.label}`}
       aria-pressed={selected}
       data-element-id={element.id}
+      data-preview-element
+      data-preview-kind={element.kind}
       data-variant={element.variant}
       className={`${styles.element} ${selected ? styles.selected : ''} ${className}`}
       style={{

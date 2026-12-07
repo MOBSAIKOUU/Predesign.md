@@ -22,6 +22,12 @@
   --app-shadow: #00000044;
   --app-canvas-dot: #ffffff13;
   --app-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --app-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --app-feedback-duration: 160ms;
+  --app-reveal-duration: 200ms;
+  /* Keep shared keyframe names outside CSS Modules' local animation-name rewriting. */
+  --app-reveal-animation: app-reveal var(--app-reveal-duration) var(--app-ease);
+  --app-fade-animation: app-fade var(--app-reveal-duration) var(--app-ease);
   font-family:
     Inter,
     ui-sans-serif,
@@ -99,7 +105,40 @@ svg {
   scrollbar-width: thin;
   scrollbar-color: var(--preview-scrollbar, var(--app-border-strong)) transparent;
 }
+/* Scope shared feedback to editor chrome so the authored preview stays independent. */
+[data-editor-chrome] :where(button, summary, input, select, textarea, a) {
+  transition-property: color, background-color, border-color, box-shadow, opacity;
+  transition-duration: var(--app-feedback-duration);
+  transition-timing-function: var(--app-ease);
+}
+[data-editor-chrome] .lucide {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+@keyframes app-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes app-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --app-feedback-duration: 0ms;
+    --app-reveal-duration: 0ms;
+  }
   *,
   *::before,
   *::after {

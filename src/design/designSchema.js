@@ -3,6 +3,16 @@ import { z } from 'zod';
 import { templateCatalog } from '../templates/templateCatalog';
 import { guidancePacks } from '../guidance/guidancePacks';
 import { fontOptions } from './fontOptions';
+import { getStylePreset } from './presets/presetCatalog';
+import { defaultMotion, motionProfiles, normalizeMotion } from '../motion/motionProfiles';
+
+const motionSchema = z
+  .object({
+    profileId: z.enum(Object.keys(motionProfiles)),
+    intensity: z.enum(['off', 'subtle']),
+    speed: z.literal('standard'),
+  })
+  .strict();
 
 const color = z.string().regex(/^#[0-9a-f]{6}$/i, 'Use a six-digit hex color.');
 const elementSettingsSchema = z
@@ -24,6 +34,9 @@ export const designSchema = z
   .object({
     schemaVersion: z.literal(1),
     templateId: z.string(),
+    // Additive defaults preserve format-1 saves made before presets and motion existed.
+    presetId: z.string().nullable().default(null),
+    motion: z.preprocess(normalizeMotion, motionSchema).default(defaultMotion),
     systemStyles: z
       .object({
         primaryColor: color,
@@ -48,6 +61,17 @@ export const designSchema = z
     if (!template) {
       context.addIssue({ code: 'custom', message: 'Unknown template.', path: ['templateId'] });
       return;
+    }
+
+    if (document.presetId !== null) {
+      const preset = getStylePreset(document.presetId);
+      if (!preset || preset.templateId !== document.templateId) {
+        context.addIssue({
+          code: 'custom',
+          message: 'Choose a preset from the current layout family.',
+          path: ['presetId'],
+        });
+      }
     }
 
     for (const [elementId, settings] of Object.entries(document.elementSettings)) {
