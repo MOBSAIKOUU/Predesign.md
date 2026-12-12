@@ -1,4 +1,4 @@
-/* Styles the independent desktop window chrome and lets its content respond to the available canvas width. */
+/* Styles desktop window chrome around the fixed preview content. */
 .window {
   width: 100%;
   max-width: 1060px;
@@ -58,12 +58,4 @@
   border-radius: 0 0 11px 11px;
   overflow: hidden;
   container-type: inline-size;
-}
-@media (max-width: 650px) {
-  .address {
-    width: 160px;
-  }
-  .windowIcon {
-    margin-left: 0;
-  }
 }

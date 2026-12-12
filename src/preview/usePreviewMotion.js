@@ -1,12 +1,13 @@
-/** Plays finite entrance effects on editable roots without touching frame size, zoom, or DOM identity. */
+/** Plays finite entrance effects on content regions without touching frame size, zoom, or DOM identity. */
 import { useEffect, useRef } from 'react';
 import { resolveMotion } from '../motion/motionProfiles';
 import useReducedMotion from '../motion/useReducedMotion';
 
-function getEditableRoots(container) {
-  return [...container.querySelectorAll('[data-preview-element]')].filter((element) => {
-    const editableAncestor = element.parentElement?.closest('[data-preview-element]');
-    return !editableAncestor || !container.contains(editableAncestor);
+function getMotionRoots(container) {
+  const region = '[data-motion-region]';
+  return [...container.querySelectorAll(region)].filter((element) => {
+    const ancestor = element.parentElement?.closest(region);
+    return !ancestor || !container.contains(ancestor);
   });
 }
 
@@ -45,7 +46,7 @@ export default function usePreviewMotion({
         : [{ opacity: 0 }, { opacity: 1 }];
 
     const regionAnimations = new Map();
-    const animations = getEditableRoots(container)
+    const animations = getMotionRoots(container)
       .filter((element) => typeof element.animate === 'function')
       .filter((element) => !element.contains(container.ownerDocument.activeElement))
       .map((element, index) => {

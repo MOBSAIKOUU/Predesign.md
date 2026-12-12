@@ -1,6 +1,6 @@
 /** Composes the workspace header, design panel, and live preview. Registers browser lifecycle saving without owning design-update logic. */
 import { useEffect } from 'react';
-import { Check, ChevronRight, CircleHelp, Moon, Sun, X } from 'lucide-react';
+import { Check, CircleHelp, Moon, Sun, X } from 'lucide-react';
 import { useInterfaceTheme } from './useInterfaceTheme';
 import darkLogo from '../assets/md-logo-dark.svg';
 import lightLogo from '../assets/md-logo-light.svg';
@@ -57,11 +57,6 @@ export default function App() {
             predesign<span className={styles.brandExtension}>.md</span>
           </span>
         </div>
-        <div className={styles.breadcrumb}>
-          <span>Workspace</span>
-          <ChevronRight size={10} />
-          <strong>Untitled design</strong>
-        </div>
         <div className={styles.headerActions}>
           <span className={styles.saveStatus} role="status">
             <Check size={10} />
@@ -83,8 +78,8 @@ export default function App() {
             <div>
               <strong>How to use</strong>
               <p>
-                Choose a layout. Click preview elements to edit them. Set system styles, select
-                guidance, and download the Markdown brief.
+                Choose a style, try it on different layouts, and download a Markdown brief for your
+                coding tool.
               </p>
               <small>Your current design is saved in this browser.</small>
             </div>

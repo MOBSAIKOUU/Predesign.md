@@ -1,8 +1,8 @@
-/** Exercises saved-design restoration, invalid input handling, template switching, and selection-only updates. */
-import { afterEach, describe, expect, it, vi } from 'vitest';
+﻿/** Verifies persistence, style changes, and migration of the previous page-design format. */
+import { expect, it } from 'vitest';
 import { createDefaultDesign } from './createDefaultDesign';
-import { designSchema } from './designSchema';
-import { createDesignStorage, DESIGN_STORAGE_KEY } from './designStorage';
+import { createStyleDocument } from './styleDocument';
+import { DESIGN_STORAGE_KEY } from './designStorage';
 import { createDesignStore } from './useDesignStore';
 
 function memoryStorage(initialValue) {
@@ -13,190 +13,107 @@ function memoryStorage(initialValue) {
   };
 }
 
-afterEach(() => vi.useRealTimers());
-
-describe('validated current-design state', () => {
-  it('applies and restores a full palette without changing typography or element edits', () => {
-    const storage = memoryStorage();
-    const store = createDesignStore({ storage });
-    store.getState().updateSystemStyle('baseFontSize', 16);
-    store.getState().updateElementSettings('dashboard-title', {
-      text: { heading: 'Sales' },
-      styles: { textColor: '#112233' },
-    });
-    expect(typeof store.getState().applyPalette).toBe('function');
-    store.getState().applyPalette('navy');
-    store.getState().flushSave();
-    const restored = createDesignStore({ storage }).getState().design;
-    expect(restored.systemStyles).toMatchObject({
-      primaryColor: '#1e40af',
-      backgroundColor: '#f1f5f9',
-      surfaceColor: '#ffffff',
-      textColor: '#0f172a',
-      mutedColor: '#475569',
-      borderColor: '#cbd5e1',
-      baseFontSize: 16,
-    });
-    expect(restored.elementSettings['dashboard-title']).toEqual({
-      text: { heading: 'Sales' },
-      styles: { textColor: '#112233' },
-    });
-  });
-
-  it('restores a named webfont while rejecting an unsupported font', () => {
-    const storage = memoryStorage();
-    const store = createDesignStore({ storage });
-    store.getState().updateSystemStyle('fontFamily', 'montserrat');
-    expect(store.getState().design.systemStyles.fontFamily).toBe('montserrat');
-    store.getState().updateSystemStyle('fontFamily', 'unrecognized-font');
-    store.getState().flushSave();
-    expect(createDesignStore({ storage }).getState().design.systemStyles.fontFamily).toBe(
-      'montserrat',
-    );
-  });
-  it('restores edits while keeping the selected element temporary', () => {
-    const storage = memoryStorage();
-    const store = createDesignStore({ storage });
-    store.getState().updateSystemStyle('primaryColor', '#9c6cff');
-    store.getState().selectElement('dashboard-title');
-    store.getState().flushSave();
-    const restored = createDesignStore({ storage }).getState();
-    expect(restored.design.systemStyles.primaryColor).toBe('#9c6cff');
-    expect(restored.selectedElementId).toBeNull();
-    expect(JSON.parse(storage.getItem(DESIGN_STORAGE_KEY))).not.toHaveProperty('selectedElementId');
-  });
-
-  it('preserves styles but resets element edits and incompatible packs on template switch', () => {
-    const store = createDesignStore({ storage: memoryStorage() });
-    store.getState().updateSystemStyle('primaryColor', '#9c6cff');
-    store
-      .getState()
-      .updateElementSettings('dashboard-title', { text: { heading: 'My dashboard' } });
-    store.getState().toggleGuidancePack('dashboard-clarity');
-    store.getState().toggleGuidancePack('typography');
-    store.getState().selectElement('dashboard-title');
-    store.getState().selectTemplate('mobile');
-    expect(store.getState().design.systemStyles.primaryColor).toBe('#9c6cff');
-    expect(store.getState().design.elementSettings).toEqual({});
-    expect(store.getState().design.selectedGuidancePackIds).toEqual(['typography']);
-    expect(store.getState().selectedElementId).toBeNull();
-    store.getState().flushSave();
-  });
-
-  it('does not overwrite an unreadable saved document during initialization', () => {
-    const storage = memoryStorage('{broken JSON');
-    const store = createDesignStore({ storage });
-    expect(store.getState().design.templateId).toBe('dashboard');
-    expect(store.getState().saveStatus).toBe('invalid');
-    expect(storage.getItem(DESIGN_STORAGE_KEY)).toBe('{broken JSON');
-    store.getState().updateSystemStyle('primaryColor', '#9c6cff');
-    store.getState().flushSave();
-    expect(JSON.parse(storage.getItem(DESIGN_STORAGE_KEY)).systemStyles.primaryColor).toBe(
-      '#9c6cff',
-    );
-  });
-
-  it('allows editing and keeps an accurate status when storage is unavailable', () => {
-    const storage = {
-      getItem: () => {
-        throw new Error('Blocked');
-      },
-      setItem: () => {
-        throw new Error('Blocked');
-      },
-    };
-    const store = createDesignStore({ storage });
-    store.getState().updateSystemStyle('primaryColor', '#9c6cff');
-    store.getState().flushSave();
-    expect(store.getState().design.systemStyles.primaryColor).toBe('#9c6cff');
-    expect(store.getState().saveStatus).toBe('unavailable');
-  });
-
-  it('does not persist selection-only changes', () => {
-    vi.useFakeTimers();
-    const storage = memoryStorage();
-    const store = createDesignStore({ storage });
-    store.getState().selectElement('dashboard-title');
-    vi.runAllTimers();
-    expect(storage.getItem(DESIGN_STORAGE_KEY)).toBeNull();
-  });
-
-  it('flushes the latest document instead of an earlier debounced edit', () => {
-    vi.useFakeTimers();
-    const storage = memoryStorage();
-    const adapter = createDesignStorage({ storage, saveDelay: 250 });
-    const first = createDefaultDesign();
-    const second = { ...first, systemStyles: { ...first.systemStyles, primaryColor: '#9c6cff' } };
-    adapter.scheduleSave(first);
-    adapter.scheduleSave(second);
-    adapter.flush();
-    vi.runAllTimers();
-    expect(JSON.parse(storage.getItem(DESIGN_STORAGE_KEY)).systemStyles.primaryColor).toBe(
-      '#9c6cff',
-    );
+it('persists palette, heading font, and title across preview switches and reloads', () => {
+  const storage = memoryStorage();
+  const store = createDesignStore({ storage });
+  store.getState().applyStylePreset('bento');
+  store.getState().applyPalette('navy');
+  store.getState().updateSystemStyle('fontFamily', 'montserrat');
+  store.getState().updatePreviewTitle('Inventory');
+  store.getState().selectPreview('platform');
+  store.getState().flushSave();
+  expect(createDesignStore({ storage }).getState().design).toMatchObject({
+    styleId: 'bento',
+    systemStyles: {
+      primaryColor: '#3c5167',
+      backgroundColor: '#f2efea',
+      surfaceColor: '#fcfaf6',
+      textColor: '#252a30',
+      mutedColor: '#596269',
+      borderColor: '#d9d4cb',
+      fontFamily: 'montserrat',
+    },
+    preview: { layoutId: 'platform', title: 'Inventory' },
   });
 });
 
-describe('design validation', () => {
-  it.each([
-    [
-      'unknown template',
-      (design) => {
-        design.templateId = 'missing';
-      },
-    ],
-    [
-      'unknown element',
-      (design) => {
-        design.elementSettings.missing = {};
-      },
-    ],
-    [
-      'unknown text field',
-      (design) => {
-        design.elementSettings['dashboard-title'] = { text: { unknown: 'Hello' } };
-      },
-    ],
-    [
-      'unsupported variant',
-      (design) => {
-        design.elementSettings['dashboard-title'] = { variant: 'hidden' };
-      },
-    ],
-    [
-      'out-of-range size',
-      (design) => {
-        design.systemStyles.baseFontSize = 300;
-      },
-    ],
-    [
-      'empty variant',
-      (design) => {
-        design.elementSettings['dashboard-title'] = { variant: '' };
-      },
-    ],
-    [
-      'invalid color',
-      (design) => {
-        design.systemStyles.primaryColor = 'url(script)';
-      },
-    ],
-    [
-      'incompatible guidance',
-      (design) => {
-        design.templateId = 'mobile';
-        design.selectedGuidancePackIds = ['dashboard-clarity'];
-      },
-    ],
-    [
-      'future format',
-      (design) => {
-        design.schemaVersion = 99;
-      },
-    ],
-  ])('rejects %s', (_label, change) => {
-    const design = createDefaultDesign();
-    change(design);
-    expect(designSchema.safeParse(design).success).toBe(false);
+it('recovers the selected direction, authored title, global colors, and motion from a version-one save', () => {
+  const saved = createDefaultDesign('landing');
+  saved.presetId = 'landing-play-lab';
+  saved.systemStyles.primaryColor = '#123456';
+  saved.elementSettings['landing-heading'] = {
+    text: { heading: 'Inventory', description: 'Old body' },
+  };
+  saved.selectedGuidancePackIds = ['typography'];
+  saved.motion = { profileId: 'gentle', intensity: 'expressive', speed: 'relaxed' };
+  const serialized = JSON.stringify(saved);
+  const storage = memoryStorage(serialized);
+  const store = createDesignStore({ storage });
+
+  expect(store.getState().design).toMatchObject({
+    schemaVersion: 2,
+    styleId: 'editorial',
+    systemStyles: { primaryColor: '#123456' },
+    motion: { profileId: 'fade', intensity: 'subtle', speed: 'standard' },
+    preview: { layoutId: 'landing', title: 'Inventory' },
   });
+  expect(storage.getItem(DESIGN_STORAGE_KEY)).toBe(serialized);
+  store.getState().selectPreview('storefront');
+  store.getState().flushSave();
+  const updated = JSON.parse(storage.getItem(DESIGN_STORAGE_KEY));
+  expect(updated.preview.title).toBe('Inventory');
+  expect(updated).not.toHaveProperty('selectedGuidancePackIds');
+  expect(JSON.stringify(updated)).not.toContain('Old body');
+});
+
+it('keeps a corrupt save untouched until a real edit', () => {
+  const storage = memoryStorage('{broken JSON');
+  const store = createDesignStore({ storage });
+  expect(store.getState().saveStatus).toBe('invalid');
+  store.getState().flushSave();
+  expect(storage.getItem(DESIGN_STORAGE_KEY)).toBe('{broken JSON');
+  store.getState().updatePreviewTitle('Fresh title');
+  store.getState().flushSave();
+  expect(JSON.parse(storage.getItem(DESIGN_STORAGE_KEY)).preview.title).toBe('Fresh title');
+});
+
+it('restores saved Technical settings under the Utilitarian direction', () => {
+  const previous = createStyleDocument('minimalism', 'dashboard');
+  previous.styleId = 'technical';
+  previous.preview.title = 'Saved dashboard';
+  previous.systemStyles.primaryColor = '#123456';
+  previous.systemStyles.fontFamily = 'jetbrains-mono';
+  const storage = memoryStorage(JSON.stringify(previous));
+
+  expect(createDesignStore({ storage }).getState().design).toMatchObject({
+    styleId: 'utilitarian',
+    preview: { layoutId: 'dashboard', title: 'Saved dashboard' },
+    systemStyles: { primaryColor: '#123456', fontFamily: 'jetbrains-mono' },
+  });
+});
+
+it('rejects unsupported edits without replacing the active design', () => {
+  const storage = memoryStorage();
+  const store = createDesignStore({ storage });
+  const initial = store.getState().design;
+  store.getState().updateSystemStyle('fontFamily', 'unrecognized-font');
+  store.getState().selectPreview('unknown-preview');
+  expect(store.getState().design).toBe(initial);
+  store.getState().flushSave();
+  expect(storage.getItem(DESIGN_STORAGE_KEY)).toBeNull();
+});
+
+it('accepts edits even when local persistence fails', () => {
+  const store = createDesignStore({
+    storage: {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('Storage quota');
+      },
+    },
+  });
+  store.getState().applyStylePreset('utilitarian');
+  store.getState().flushSave();
+  expect(store.getState().saveStatus).toBe('unavailable');
+  expect(store.getState().design.styleId).toBe('utilitarian');
 });

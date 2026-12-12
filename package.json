@@ -1,5 +1,5 @@
 {
-  "description": "Predesign.md is a static, account-free visual website design configurator and Markdown brief generator.",
+  "description": "Predesign.md is a browser-based workspace for visual styles and reusable Markdown briefs.",
   "name": "predesign-md",
   "private": true,
   "version": "0.1.0",

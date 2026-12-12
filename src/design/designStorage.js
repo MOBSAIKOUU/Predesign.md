@@ -1,5 +1,5 @@
 /** Loads and validates one local design, debounces saves, and reports storage failures without blocking the editor. */
-import { designSchema } from './designSchema';
+import { styleDocumentSchema } from './styleDocument';
 
 export const DESIGN_STORAGE_KEY = 'predesign.current-design';
 
@@ -24,7 +24,7 @@ export function createDesignStorage({
       if (!storage) return { document: null, status: 'unavailable' };
       const savedText = storage.getItem(DESIGN_STORAGE_KEY);
       if (savedText === null) return { document: null, status: 'empty' };
-      const result = designSchema.safeParse(JSON.parse(savedText));
+      const result = styleDocumentSchema.safeParse(JSON.parse(savedText));
       return result.success
         ? { document: result.data, status: 'saved' }
         : { document: null, status: 'invalid' };
@@ -41,7 +41,7 @@ export function createDesignStorage({
     pendingDocument = null;
     try {
       if (!storage) throw new Error('Browser storage is unavailable.');
-      const document = designSchema.parse(documentToSave);
+      const document = styleDocumentSchema.parse(documentToSave);
       storage.setItem(DESIGN_STORAGE_KEY, JSON.stringify(document));
       onStatusChange('saved');
     } catch {

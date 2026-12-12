@@ -1,4 +1,4 @@
-/* Arranges the live canvas around the preview frames while keeping editor colors and preview design tokens independent. */
+﻿/* Holds the fixed frame in a neutral workspace and scopes preview appearance to the framed content. */
 .panel {
   display: flex;
   flex-direction: column;
@@ -7,121 +7,24 @@
   min-height: 0;
   background: var(--app-background);
 }
-.previewLabel {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--app-text-muted);
-  font-size: 12px;
+.layoutName {
+  display: block;
+  overflow: hidden;
+  color: var(--app-text);
+  font-weight: 500;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-.layoutName {
-  font-weight: 400;
-  color: var(--app-text);
-}
-.liveDot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--app-selection-indicator);
-  box-shadow: none;
-  margin-right: 0;
-}
-.divider {
-  color: var(--app-border-strong);
-  padding: 0 4px;
-}
-.frameLabel {
-  display: flex;
-  gap: 8px;
-  align-items: center;
+.dimensions {
   color: var(--app-text-muted);
-  font-size: 12px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  border-radius: 0;
+  font-family: var(--app-font-mono);
+  font-size: 11px;
+  white-space: nowrap;
 }
 .frameArea {
-  container-type: inline-size;
-  /* Keep native controls and scrollbars stable when the surrounding editor changes mode. */
+  width: 100%;
   color: var(--preview-text);
   color-scheme: dark;
   --preview-scrollbar: #454545;
   --preview-frame-shadow: 0 8px 20px #00000024, 0 1px 3px #00000018;
-  width: 100%;
-  display: flex;
-  align-items: start;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.canvasFooter {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 32px;
-  color: var(--app-text-subtle);
-  font-size: 12px;
-}
-.canvasFooter > span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.canvasFooter > span:last-child {
-  font-size: 11px;
-  color: var(--app-text-muted);
-}
-.workspaceFooter {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 24px;
-  border-top: 1px solid var(--app-border);
-  color: var(--app-text-subtle);
-  font-size: 11px;
-}
-.workspaceFooter > span:first-child {
-  font-size: 11px;
-  letter-spacing: 0;
-}
-.workspaceFooter > span:last-child {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-@media (max-width: 1100px) {
-  .canvasFooter {
-    padding-inline: 24px;
-  }
-  .canvasFooter > span:last-child {
-    display: none;
-  }
-}
-@media (max-width: 760px) {
-  .canvasFooter {
-    padding: 12px 16px;
-  }
-  .workspaceFooter {
-    padding-inline: 16px;
-  }
-  .workspaceFooter > span:last-child {
-    font-size: 11px;
-  }
-}
-@media (max-height: 600px) {
-  .canvasFooter,
-  .workspaceFooter {
-    display: none;
-  }
-}
-@container (max-width: 700px) {
-  .layoutName,
-  .divider {
-    display: none;
-  }
 }

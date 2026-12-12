@@ -1,12 +1,11 @@
 /** Validates saved design values and checks that every element, text field, variant, and guidance pack belongs to the selected template. */
 import { z } from 'zod';
 import { templateCatalog } from '../templates/templateCatalog';
-import { guidancePacks } from '../guidance/guidancePacks';
 import { fontOptions } from './fontOptions';
 import { getStylePreset } from './presets/presetCatalog';
 import { defaultMotion, motionProfiles, normalizeMotion } from '../motion/motionProfiles';
 
-const motionSchema = z
+export const motionSchema = z
   .object({
     profileId: z.enum(Object.keys(motionProfiles)),
     intensity: z.enum(['off', 'subtle']),
@@ -15,6 +14,32 @@ const motionSchema = z
   .strict();
 
 const color = z.string().regex(/^#[0-9a-f]{6}$/i, 'Use a six-digit hex color.');
+const legacyPackIds = [
+  'avoid-generic',
+  'design-system',
+  'typography',
+  'accessibility',
+  'responsive-layouts',
+  'component-architecture',
+  'ui-states',
+  'dashboard-clarity',
+  'motion',
+];
+export const systemStylesSchema = z
+  .object({
+    primaryColor: color,
+    backgroundColor: color,
+    surfaceColor: color,
+    textColor: color,
+    mutedColor: color,
+    borderColor: color,
+    fontFamily: z.enum(Object.keys(fontOptions)),
+    baseFontSize: z.number().int().min(12).max(18),
+    cornerRadius: z.number().int().min(0).max(24),
+    density: z.enum(['comfortable', 'compact']),
+    shadow: z.enum(['none', 'soft', 'elevated']),
+  })
+  .strict();
 const elementSettingsSchema = z
   .object({
     text: z.record(z.string(), z.string().max(500)).optional(),
@@ -37,23 +62,9 @@ export const designSchema = z
     // Additive defaults preserve format-1 saves made before presets and motion existed.
     presetId: z.string().nullable().default(null),
     motion: z.preprocess(normalizeMotion, motionSchema).default(defaultMotion),
-    systemStyles: z
-      .object({
-        primaryColor: color,
-        backgroundColor: color,
-        surfaceColor: color,
-        textColor: color,
-        mutedColor: color,
-        borderColor: color,
-        fontFamily: z.enum(Object.keys(fontOptions)),
-        baseFontSize: z.number().int().min(12).max(18),
-        cornerRadius: z.number().int().min(0).max(24),
-        density: z.enum(['comfortable', 'compact']),
-        shadow: z.enum(['none', 'soft', 'elevated']),
-      })
-      .strict(),
+    systemStyles: systemStylesSchema,
     elementSettings: z.record(z.string(), elementSettingsSchema),
-    selectedGuidancePackIds: z.array(z.string()).max(guidancePacks.length),
+    selectedGuidancePackIds: z.array(z.enum(legacyPackIds)).max(legacyPackIds.length),
   })
   .strict()
   .superRefine((document, context) => {
@@ -110,14 +121,11 @@ export const designSchema = z
         path: ['selectedGuidancePackIds'],
       });
     }
-    for (const packId of document.selectedGuidancePackIds) {
-      const pack = guidancePacks.find((entry) => entry.id === packId);
-      if (!pack?.compatibleTemplateIds.includes(template.id)) {
-        context.addIssue({
-          code: 'custom',
-          message: 'Guidance does not apply to this template.',
-          path: ['selectedGuidancePackIds'],
-        });
-      }
+    if (uniqueIds.has('dashboard-clarity') && !['dashboard', 'platform'].includes(template.id)) {
+      context.addIssue({
+        code: 'custom',
+        message: 'Guidance does not apply to this template.',
+        path: ['selectedGuidancePackIds'],
+      });
     }
   });

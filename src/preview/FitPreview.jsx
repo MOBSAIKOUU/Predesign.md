@@ -7,7 +7,7 @@ import styles from './FitPreview.module.css';
 const maximumShadowSpace = 32;
 const zoomLevels = [0.1, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
 
-export default function FitPreview({ children, maxWidth = 1060, toolbarStart, toolbarEnd }) {
+export default function FitPreview({ children, width, toolbarStart, toolbarEnd }) {
   const viewportRef = useRef(null);
   const contentRef = useRef(null);
   const [measurements, setMeasurements] = useState({ width: 0, height: 0, contentHeight: 0 });
@@ -46,13 +46,13 @@ export default function FitPreview({ children, maxWidth = 1060, toolbarStart, to
 
   // Very short viewports need more space for a clickable frame than for its scaled-down shadow.
   const shadowSpace = Math.min(maximumShadowSpace, Math.floor(measurements.height / 6));
-  const contentWidth = Math.min(maxWidth, Math.max(1, measurements.width - shadowSpace * 2));
+  const availableWidth = Math.max(1, measurements.width - shadowSpace * 2);
   const availableHeight = Math.max(1, measurements.height - shadowSpace * 2);
   const fitScale = measurements.contentHeight
-    ? Math.min(1, availableHeight / measurements.contentHeight)
+    ? Math.min(1, availableWidth / width, availableHeight / measurements.contentHeight)
     : 1;
   const scale = zoom ?? fitScale;
-  const scaledWidth = contentWidth * scale;
+  const scaledWidth = width * scale;
   const scaledHeight = measurements.contentHeight * scale;
   const stageWidth = Math.max(measurements.width, scaledWidth + shadowSpace * 2);
   const stageHeight = Math.max(measurements.height, scaledHeight + shadowSpace * 2);
@@ -136,7 +136,7 @@ export default function FitPreview({ children, maxWidth = 1060, toolbarStart, to
             ref={contentRef}
             className={styles.content}
             style={{
-              width: contentWidth,
+              width,
               left: (stageWidth - scaledWidth) / 2,
               top: (stageHeight - scaledHeight) / 2,
               transform: `scale(${scale})`,

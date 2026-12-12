@@ -1,13 +1,10 @@
-/** Owns the current design and temporary editor selection. Named actions validate edits; the storage adapter handles persistence. */
+﻿/** Owns the selected style, preview preferences, playback, and safe local persistence. */
 import { createStore } from 'zustand/vanilla';
 import { useStore } from 'zustand';
-import { createDefaultDesign } from './createDefaultDesign';
-import { designSchema } from './designSchema';
-import { createDesignStorage } from './designStorage';
-import { getTemplate } from '../templates/templateCatalog';
-import { guidancePacks } from '../guidance/guidancePacks';
 import { colorPalettes } from './colorPalettes';
-import { getStylePreset, getPresetSystemStyles } from './presets/presetCatalog';
+import { createDesignStorage } from './designStorage';
+import { getStyleDefaults, styleIds } from './styleDirections';
+import { createStyleDocument, styleDocumentSchema } from './styleDocument';
 
 export function createDesignStore({ storage } = {}) {
   let store;
@@ -18,107 +15,57 @@ export function createDesignStore({ storage } = {}) {
   const restored = persistence.load();
 
   function updateDocument(nextDesign, notice = '') {
-    const result = designSchema.safeParse(nextDesign);
+    const result = styleDocumentSchema.safeParse(nextDesign);
     if (!result.success) {
-      store.setState({
-        notice: 'That setting could not be applied. Please use a supported value.',
-      });
+      store.setState({ notice: 'Please use a supported value for that setting.' });
       return;
     }
     store.setState({ design: result.data, notice });
   }
 
   store = createStore((set, get) => ({
-    design: restored.document ?? createDefaultDesign(),
-    selectedElementId: null,
-    // A repeat click on the same element still needs to reveal its controls.
-    selectionRequestCount: 0,
-    activeEditorTab: 'design',
-    // Playback is a temporary viewing preference, separate from exported motion settings.
+    design: restored.document ?? createStyleDocument(),
     previewMotionReplayCount: 0,
     previewMotionPaused: false,
     saveStatus: restored.status,
     notice:
       restored.status === 'invalid'
-        ? 'Your saved design could not be restored. You can start fresh; the old save stays untouched until you edit.'
+        ? 'Your saved design could not be restored. The previous save is kept until you edit.'
         : '',
-
-    selectElement(elementId) {
-      const exists = getTemplate(get().design.templateId).elements.some(
-        (element) => element.id === elementId,
-      );
-      if (elementId === null || exists)
-        set({
-          selectedElementId: elementId,
-          activeEditorTab: 'design',
-          selectionRequestCount: get().selectionRequestCount + 1,
-        });
-    },
-
-    setEditorTab(tab) {
-      if (tab === 'design' || tab === 'guidance') set({ activeEditorTab: tab });
-    },
 
     clearNotice() {
       set({ notice: '' });
     },
 
-    selectTemplate(templateId) {
-      const previous = get().design;
-      if (previous.templateId === templateId) return;
-      const next = createDefaultDesign(templateId);
-      next.systemStyles = { ...previous.systemStyles };
-      next.motion = { ...previous.motion };
-      next.selectedGuidancePackIds = previous.selectedGuidancePackIds.filter((packId) =>
-        guidancePacks
-          .find((pack) => pack.id === packId)
-          ?.compatibleTemplateIds.includes(templateId),
-      );
-      const removedPacks =
-        next.selectedGuidancePackIds.length !== previous.selectedGuidancePackIds.length;
-      set({ selectedElementId: null, previewMotionPaused: false });
-      updateDocument(
-        next,
-        removedPacks
-          ? 'Template changed. Guidance that does not apply to this layout was deselected.'
-          : 'Template changed. System styles are preserved; element settings start fresh.',
-      );
+    selectPreview(layoutId) {
+      const current = get().design;
+      if (current.preview.layoutId === layoutId) return;
+      updateDocument({ ...current, preview: { ...current.preview, layoutId } });
+      set({ previewMotionPaused: false });
+    },
+
+    updatePreviewTitle(title) {
+      const current = get().design;
+      updateDocument({ ...current, preview: { ...current.preview, title } });
     },
 
     applyPalette(paletteId) {
       const palette = colorPalettes.find((entry) => entry.id === paletteId);
       if (!palette) return;
       const current = get().design;
-      updateDocument({
-        ...current,
-        systemStyles: { ...current.systemStyles, ...palette.colors },
-      });
+      updateDocument({ ...current, systemStyles: { ...current.systemStyles, ...palette.colors } });
     },
 
-    applyStylePreset(presetId) {
-      const preset = getStylePreset(presetId);
+    applyStylePreset(styleId) {
       const current = get().design;
-      if (!preset || preset.templateId !== current.templateId) return;
-      updateDocument({
-        ...current,
-        presetId: preset.id,
-        systemStyles: getPresetSystemStyles(preset),
-        // Keep authored copy, but let the new design establish its own presentation.
-        elementSettings: Object.fromEntries(
-          Object.entries(current.elementSettings)
-            .filter(([, settings]) => settings.text)
-            .map(([id, settings]) => [id, { text: { ...settings.text } }]),
-        ),
-      });
+      if (!styleIds.includes(styleId) || current.styleId === styleId) return;
+      updateDocument({ ...current, styleId, systemStyles: getStyleDefaults(styleId) });
       get().replayPreviewMotion();
     },
 
     updateSystemStyle(key, value) {
       const current = get().design;
-      updateDocument({
-        ...current,
-        systemStyles: { ...current.systemStyles, [key]: value },
-      });
+      updateDocument({ ...current, systemStyles: { ...current.systemStyles, [key]: value } });
     },
 
     updateMotion(key, value) {
@@ -144,39 +91,13 @@ export function createDesignStore({ storage } = {}) {
       set({ previewMotionPaused: !get().previewMotionPaused });
     },
 
-    updateElementSettings(elementId, changes) {
-      const current = get().design;
-      const previous = current.elementSettings[elementId] ?? {};
-      const next = { ...previous, ...changes };
-      if (changes.text) next.text = { ...previous.text, ...changes.text };
-      if (changes.styles) next.styles = { ...previous.styles, ...changes.styles };
-      updateDocument({
-        ...current,
-        elementSettings: { ...current.elementSettings, [elementId]: next },
-      });
-    },
-
-    toggleGuidancePack(packId) {
-      const current = get().design;
-      const selected = current.selectedGuidancePackIds;
-      updateDocument({
-        ...current,
-        selectedGuidancePackIds: selected.includes(packId)
-          ? selected.filter((id) => id !== packId)
-          : [...selected, packId],
-      });
-    },
-
     restoreDefaults() {
       const current = get().design;
-      const preset = getStylePreset(current.presetId);
-      const next = createDefaultDesign(current.templateId);
-      if (preset) {
-        next.presetId = preset.id;
-        next.systemStyles = getPresetSystemStyles(preset);
-      }
-      set({ selectedElementId: null, previewMotionPaused: false });
-      updateDocument(next, 'The current design has been reset to its defaults.');
+      set({ previewMotionPaused: false });
+      updateDocument(
+        createStyleDocument(current.styleId, current.preview.layoutId),
+        'The current style and preview title have been reset.',
+      );
     },
 
     flushSave: () => persistence.flush(),

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+﻿import { useRef } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import usePreviewMotion from './usePreviewMotion';
@@ -25,15 +25,15 @@ function Preview({
   return (
     <>
       <output>{reducedMotion ? 'reduced' : 'full'}</output>
-      <div data-preview-element="outside">Outside</div>
+      <div data-motion-region="outside">Outside</div>
       <div ref={containerRef}>
         <div data-testid="frame">
-          <div data-preview-element="heading">{text}</div>
-          <div data-preview-element="section">
-            <div data-preview-element="nested">Nested</div>
+          <div data-motion-region="heading">{text}</div>
+          <div data-motion-region="section">
+            <div data-motion-region="nested">Nested</div>
           </div>
           <div data-testid="skeleton" />
-          <div data-preview-element="button" data-preview-kind="button">
+          <div data-motion-region="button" data-preview-kind="button">
             Action
           </div>
         </div>
@@ -88,9 +88,9 @@ describe('preview motion lifecycle', () => {
     }
   });
 
-  it('animates only editable roots within the container with finite effects and no persistent fill', () => {
+  it('animates only root regions within the container with finite effects and no persistent fill', () => {
     render(<Preview />);
-    expect(animations.map(({ target }) => target.dataset.previewElement)).toEqual([
+    expect(animations.map(({ target }) => target.dataset.motionRegion)).toEqual([
       'heading',
       'section',
       'button',

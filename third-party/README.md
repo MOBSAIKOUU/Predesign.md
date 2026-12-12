@@ -1,7 +1,7 @@
 <!-- Documents the pinned guidance source snapshots, their licenses, and the changes made for Predesign.md's embedded packs. -->
 # Third-party guidance
 
-These are source snapshots for attribution and review, not installed agent skills. Predesign.md embeds concise adaptations from src/guidance/guidancePacks.js. It does not run upstream scripts, install plugins, call image services, or require referenced upstream files at runtime. Unchanged upstream documents and licenses retain their original contents and formats.
+These snapshots document the guidance packs from the original page editor. Predesign.md retains the adaptations in `src/guidance/guidancePacks.js` for a later release. Upstream documents and licenses retain their original contents and formats.
 
 | Source | Author | Revision | License |
 | --- | --- | --- | --- |
@@ -12,4 +12,4 @@ Retrieved on 2026-12-06. Awesome DESIGN.md is a collection of design-system refe
 
 The UI design review pack condenses Unslop's screen audit and ordered review passes. Installation, scripts, paid generation, video, and tool-specific steps are excluded; explicit user choices take precedence. Credit Damir Sokolovsky, link the source and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and retain the adaptation notice when sharing this guidance.
 
-Full, unchanged licenses are retained beside the snapshots and copied to public/guidance-licenses for static distribution. Selected guidance carries author, pinned source, license link, and modification notes into exported Markdown. The MIT pack also includes the complete copyright and permission notice in its export. These notices license the adapted guidance; they do not assert ownership of user-authored page content or determine its implementation license.
+Full licenses are retained beside the snapshots and in `public/guidance-licenses` for static distribution. The notices record the authors, source revisions, license terms, and changes made for each adaptation.

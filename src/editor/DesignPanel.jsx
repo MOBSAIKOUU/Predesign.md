@@ -1,81 +1,100 @@
-/** Connects design controls to named store actions and reveals the correct controls when a preview element is selected. */
-import { useEffect, useRef } from 'react';
-import { Check, FileText, LockKeyhole, RotateCcw, SlidersHorizontal } from 'lucide-react';
+﻿/** Presents global style choices before preview controls and reusable appearance settings. */
+import { RotateCcw } from 'lucide-react';
 import { useDesignStore } from '../design/useDesignStore';
-import { resolveDesign } from '../design/resolveDesign';
-import TemplatePicker from './TemplatePicker';
+import { styleDirections } from '../design/styleDirections';
+import { defaultPreviewTitle, previewTitleLimit } from '../design/styleDocument';
+import { previewLayouts } from '../preview/previewLayouts';
 import SystemStyleControls from './SystemStyleControls';
-import ElementControls from './ElementControls';
-import GuidancePackPicker from './GuidancePackPicker';
-import StylePresetPicker from './StylePresetPicker';
 import MotionControls from './MotionControls';
 import styles from './DesignPanel.module.css';
 
+function StyleChoices({ styleId, onChange }) {
+  return (
+    <fieldset className={styles.styleChoices}>
+      <legend>UI style</legend>
+      {Object.entries(styleDirections).map(([id, direction]) => (
+        <label key={id} className={styles.styleChoice}>
+          <input
+            type="radio"
+            name="ui-style"
+            aria-label={direction.label}
+            value={id}
+            checked={styleId === id}
+            onChange={() => onChange(id)}
+          />
+          <span
+            className={styles.styleSample}
+            data-direction={id}
+            style={{
+              '--sample-accent': direction.colors.primaryColor,
+              '--sample-paper': direction.colors.backgroundColor,
+              '--sample-ink': direction.colors.textColor,
+            }}
+            aria-hidden="true"
+          >
+            Aa
+          </span>
+          <span className={styles.choiceCaption}>
+            <strong>{direction.label}</strong>
+            <small>{direction.description}</small>
+          </span>
+        </label>
+      ))}
+    </fieldset>
+  );
+}
+
+function PreviewSettings({ preview, onLayoutChange, onTitleChange }) {
+  return (
+    <section className={styles.section} aria-labelledby="preview-settings-heading">
+      <div className={styles.sectionTitle}>
+        <h2 id="preview-settings-heading">Preview</h2>
+      </div>
+      <label className={styles.field}>
+        <span className={styles.fieldLabel}>Preview layout</span>
+        <select value={preview.layoutId} onChange={(event) => onLayoutChange(event.target.value)}>
+          {Object.entries(previewLayouts).map(([id, layout]) => (
+            <option key={id} value={id}>
+              {layout.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className={styles.field}>
+        <span className={styles.fieldLabel}>Preview title</span>
+        <input
+          type="text"
+          maxLength={previewTitleLimit}
+          placeholder={defaultPreviewTitle}
+          value={preview.title}
+          onChange={(event) => onTitleChange(event.target.value)}
+          aria-describedby="preview-title-note"
+        />
+      </label>
+      <p id="preview-title-note" className={styles.smallNote}>
+        Visible in the preview only.
+      </p>
+    </section>
+  );
+}
+
 export default function DesignPanel() {
   const document = useDesignStore((state) => state.design);
-  const selectedElementId = useDesignStore((state) => state.selectedElementId);
-  const selectionRequestCount = useDesignStore((state) => state.selectionRequestCount);
-  const activeTab = useDesignStore((state) => state.activeEditorTab);
-  const selectTemplate = useDesignStore((state) => state.selectTemplate);
+  const applyStylePreset = useDesignStore((state) => state.applyStylePreset);
+  const selectPreview = useDesignStore((state) => state.selectPreview);
+  const updatePreviewTitle = useDesignStore((state) => state.updatePreviewTitle);
   const updateSystemStyle = useDesignStore((state) => state.updateSystemStyle);
   const applyPalette = useDesignStore((state) => state.applyPalette);
-  const updateElementSettings = useDesignStore((state) => state.updateElementSettings);
-  const selectElement = useDesignStore((state) => state.selectElement);
-  const toggleGuidancePack = useDesignStore((state) => state.toggleGuidancePack);
-  const setEditorTab = useDesignStore((state) => state.setEditorTab);
   const restoreDefaults = useDesignStore((state) => state.restoreDefaults);
-  const applyStylePreset = useDesignStore((state) => state.applyStylePreset);
   const updateMotion = useDesignStore((state) => state.updateMotion);
   const replayPreviewMotion = useDesignStore((state) => state.replayPreviewMotion);
   const togglePreviewMotionPaused = useDesignStore((state) => state.togglePreviewMotionPaused);
   const previewMotionPaused = useDesignStore((state) => state.previewMotionPaused);
-  const selectedControlsRef = useRef(null);
-  const design = resolveDesign(document);
-  const selectedElement = design.elements[selectedElementId];
-
-  useEffect(() => {
-    if (!selectedElementId || activeTab !== 'design') return;
-    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-    selectedControlsRef.current?.focus({ preventScroll: true });
-    selectedControlsRef.current?.scrollIntoView?.({
-      behavior: reduceMotion ? 'auto' : 'smooth',
-      block: 'start',
-    });
-  }, [selectedElementId, selectionRequestCount, activeTab]);
 
   return (
     <aside className={styles.panel} aria-label="Design controls" data-editor-chrome>
       <div className={styles.panelHeader}>
-        <div>
-          <span className={styles.eyebrow}>Design workspace</span>
-          <h1>Page settings</h1>
-        </div>
-      </div>
-      <div className={styles.tabRow}>
-        <div className={styles.tabs} role="tablist" aria-label="Editor panels">
-          <button
-            type="button"
-            role="tab"
-            id="design-tab"
-            aria-controls="design-controls"
-            aria-selected={activeTab === 'design'}
-            onClick={() => setEditorTab('design')}
-          >
-            <SlidersHorizontal size={13} />
-            Design
-          </button>
-          <button
-            type="button"
-            role="tab"
-            id="guidance-tab"
-            aria-controls="guidance-controls"
-            aria-selected={activeTab === 'guidance'}
-            onClick={() => setEditorTab('guidance')}
-          >
-            <FileText size={16} />
-            Guidance<span>{document.selectedGuidancePackIds.length}</span>
-          </button>
-        </div>
+        <h1>Visual direction</h1>
         <button
           className={styles.iconButton}
           type="button"
@@ -83,73 +102,29 @@ export default function DesignPanel() {
           title="Reset current design"
           onClick={restoreDefaults}
         >
-          <RotateCcw size={14} />
+          <RotateCcw size={16} />
         </button>
       </div>
       <div className={styles.panelScroll}>
-        {activeTab === 'design' ? (
-          <div
-            key="design"
-            className={styles.tabContent}
-            role="tabpanel"
-            id="design-controls"
-            aria-labelledby="design-tab"
-          >
-            <TemplatePicker templateId={document.templateId} onTemplateChange={selectTemplate}>
-              <StylePresetPicker
-                key={document.templateId}
-                templateId={document.templateId}
-                presetId={document.presetId}
-                onPresetChange={applyStylePreset}
-              />
-            </TemplatePicker>
-            <SystemStyleControls
-              systemStyles={document.systemStyles}
-              onStyleChange={updateSystemStyle}
-              onPaletteChange={applyPalette}
-            >
-              <MotionControls
-                motion={design.motion}
-                paused={previewMotionPaused}
-                onMotionChange={updateMotion}
-                onReplay={replayPreviewMotion}
-                onTogglePaused={togglePreviewMotionPaused}
-              />
-            </SystemStyleControls>
-            <ElementControls
-              controlsRef={selectedControlsRef}
-              element={selectedElement ?? null}
-              systemStyles={design.systemStyles}
-              layoutLabel={design.material?.label}
-              onSettingsChange={(changes) => updateElementSettings(selectedElementId, changes)}
-              onClearSelection={() => selectElement(null)}
-            />
-          </div>
-        ) : (
-          <div
-            key="guidance"
-            className={styles.tabContent}
-            role="tabpanel"
-            id="guidance-controls"
-            aria-labelledby="guidance-tab"
-          >
-            <GuidancePackPicker
-              templateId={document.templateId}
-              selectedPackIds={document.selectedGuidancePackIds}
-              onTogglePack={toggleGuidancePack}
-            />
-          </div>
-        )}
-      </div>
-      <div className={styles.panelFooter}>
-        <span>
-          <LockKeyhole size={11} />
-          Stored in this browser
-        </span>
-        <small>
-          <Check size={10} />
-          No account needed
-        </small>
+        <StyleChoices styleId={document.styleId} onChange={applyStylePreset} />
+        <PreviewSettings
+          preview={document.preview}
+          onLayoutChange={selectPreview}
+          onTitleChange={updatePreviewTitle}
+        />
+        <SystemStyleControls
+          systemStyles={document.systemStyles}
+          onStyleChange={updateSystemStyle}
+          onPaletteChange={applyPalette}
+        >
+          <MotionControls
+            motion={document.motion}
+            paused={previewMotionPaused}
+            onMotionChange={updateMotion}
+            onReplay={replayPreviewMotion}
+            onTogglePaused={togglePreviewMotionPaused}
+          />
+        </SystemStyleControls>
       </div>
     </aside>
   );

@@ -1,6 +1,8 @@
 /** Protects the seven family catalogs from missing choices, invalid references, and unreadable palettes. */
 import { describe, expect, it } from 'vitest';
 import { fontOptions } from '../fontOptions';
+import { colorPalettes } from '../colorPalettes';
+import { styleDirections } from '../styleDirections';
 import { getContrastingText } from '../../preview/previewTheme';
 import { getPresetsForTemplate, getStylePreset, stylePresets } from './presetCatalog';
 
@@ -49,6 +51,29 @@ function contrast(firstColor, secondColor) {
   const values = [luminance(firstColor), luminance(secondColor)].sort((a, b) => b - a);
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
+
+describe('current workspace colors', () => {
+  it('offers all 24 palettes with readable accent links on page and card surfaces', () => {
+    expect(new Set(colorPalettes.map(({ id }) => id)).size).toBe(24);
+    for (const { name, colors } of colorPalettes) {
+      for (const background of [colors.backgroundColor, colors.surfaceColor]) {
+        expect(contrast(colors.primaryColor, background), name).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it.each([
+    ...colorPalettes.map(({ name, colors }) => [name, colors]),
+    ...Object.values(styleDirections).map(({ label, colors }) => [label, colors]),
+  ])('keeps text readable in %s', (_, colors) => {
+    const { primaryColor, textColor, mutedColor, backgroundColor, surfaceColor } = colors;
+    for (const background of [backgroundColor, surfaceColor]) {
+      expect(contrast(textColor, background)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(mutedColor, background)).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrast(getContrastingText(primaryColor), primaryColor)).toBeGreaterThanOrEqual(4.5);
+  });
+});
 
 describe('style preset catalog', () => {
   it('offers 70 uniquely addressable choices across the seven supported families', () => {

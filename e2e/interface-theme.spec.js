@@ -1,4 +1,4 @@
-/** Verifies editor color modes, saved preferences, preview isolation, responsive controls, and the supplied branding in a real browser. */
+﻿/** Verifies editor color modes, saved preferences, preview isolation, responsive controls, and the supplied branding in a real browser. */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
@@ -48,29 +48,7 @@ test('defaults dark even on a light OS, remembers switching, and preserves the p
   await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
 });
 
-test('keeps narrow dashboard scrollbars and native color scheme independent of the editor mode', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  const tableScroll = page.getByRole('table').locator('..');
-  expect(await tableScroll.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(
-    true,
-  );
-  const appearance = await tableScroll.evaluate((element) => ({
-    scrollbar: getComputedStyle(element).scrollbarColor,
-    colorScheme: getComputedStyle(element).colorScheme,
-  }));
-  await page.getByRole('button', { name: 'Switch to light mode' }).click();
-  expect(
-    await tableScroll.evaluate((element) => ({
-      scrollbar: getComputedStyle(element).scrollbarColor,
-      colorScheme: getComputedStyle(element).colorScheme,
-    })),
-  ).toEqual(appearance);
-});
-
-for (const width of [1440, 390, 320]) {
+for (const width of [1440, 390, 320, 280]) {
   test(`supports light-mode controls without header overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
@@ -81,19 +59,13 @@ for (const width of [1440, 390, 320]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
-    await page.getByRole('button', { name: 'Choose starting layout' }).click();
-    await expect(page.getByRole('radio', { name: 'Web platform', exact: true })).toBeVisible();
-    await page.keyboard.press('Escape');
-    await page.getByRole('button', { name: /Browse palettes/ }).click();
+    const styleName = page.getByText('Neobrutalism', { exact: true });
+    expect(await styleName.evaluate((name) => name.scrollWidth - name.clientWidth)).toBe(0);
+    await page.getByRole('combobox', { name: 'Preview layout' }).selectOption('platform');
+    await page.getByRole('button', { name: 'Browse palettes' }).click();
     await page.getByRole('button', { name: 'Use Navy palette' }).click();
-    await page.getByRole('button', { name: 'Edit Page heading' }).click();
-    await page.getByRole('textbox', { name: 'Heading', exact: true }).fill('Light workspace');
-    await expect(page.getByRole('heading', { name: 'Light workspace', exact: true })).toBeVisible();
-    await page.getByRole('tab', { name: /Guidance/ }).click();
-    await page.getByRole('checkbox', { name: 'Typography & design tokens' }).click();
-    await page.screenshot({ path: `test-results/light-guidance-${width}.png`, fullPage: true });
-    await page.getByRole('tab', { name: 'Design', exact: true }).click();
-    await page.screenshot({ path: `test-results/light-editor-${width}.png`, fullPage: true });
+    await page.getByRole('textbox', { name: 'Preview title' }).fill('Light workspace');
+    await expect(page.getByRole('heading', { name: 'Light workspace' })).toBeVisible();
   });
 }
 

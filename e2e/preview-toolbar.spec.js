@@ -1,11 +1,11 @@
-/** Checks the shared preview toolbar and verifies that zoom changes never leave either end of the frame unreachable. */
+﻿/** Checks the shared preview toolbar and verifies that zoom changes never leave either end of the frame unreachable. */
 import { expect, test } from '@playwright/test';
 
 for (const width of [1440, 1024, 844, 769, 390, 320]) {
-  test(`aligns zoom controls with Live preview at ${width}px`, async ({ page }) => {
+  test(`aligns zoom controls with the layout label at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    const label = page.getByText('Live preview', { exact: false });
+    const label = page.getByText('Landing page', { exact: true }).filter({ visible: true });
     const controls = page.getByRole('group', { name: 'Preview view controls', exact: true });
     const labelBounds = await label.boundingBox();
     const controlsBounds = await controls.boundingBox();
@@ -30,9 +30,6 @@ for (const width of [1440, 1024, 844, 769, 390, 320]) {
 test('keeps frame ends reachable and starts manual zoom changes at the top', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 760 });
   await page.goto('/');
-  await page.getByRole('button', { name: 'Choose starting layout' }).click();
-  await page.getByRole('radio', { name: 'Editorial', exact: true }).check();
-  await page.getByRole('button', { name: 'Dismiss message' }).click();
   const canvas = page.getByRole('group', { name: 'Preview canvas', exact: true });
   const zoom = page.getByRole('combobox', { name: 'Preview zoom', exact: true });
   await zoom.selectOption('1.5');

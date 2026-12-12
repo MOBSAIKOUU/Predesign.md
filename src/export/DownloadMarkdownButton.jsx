@@ -12,8 +12,8 @@ export default function DownloadMarkdownButton() {
 
   function handleDownload() {
     try {
-      downloadMarkdown(createDesignMarkdown(document), `predesign-${document.templateId}.md`);
-      setFeedback('Your design brief has been downloaded.');
+      downloadMarkdown(createDesignMarkdown(document), `predesign-${document.styleId}.md`);
+      setFeedback('Your style brief has been downloaded.');
     } catch {
       setFeedback(
         'The brief could not be downloaded. Please check your design settings and try again.',

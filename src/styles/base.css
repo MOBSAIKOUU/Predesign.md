@@ -1,4 +1,4 @@
-/* Defines dark-default and optional light editor colors, base styles, and accessible defaults. Preview designs have independent colors. */
+﻿/* Defines dark-default and optional light editor colors, base styles, and accessible defaults. Preview designs have independent colors. */
 :root {
   color-scheme: dark;
   --app-background: #141414;
@@ -20,7 +20,6 @@
   --app-action-hover: #ffffff;
   --app-focus: #aaaaaa;
   --app-shadow: #00000044;
-  --app-canvas-dot: #ffffff13;
   --app-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --app-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --app-feedback-duration: 160ms;
@@ -60,7 +59,6 @@
   --app-action-hover: #383838;
   --app-focus: #525252;
   --app-shadow: #0000001a;
-  --app-canvas-dot: #0000001a;
 }
 * {
   box-sizing: border-box;
