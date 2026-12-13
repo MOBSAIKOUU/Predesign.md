@@ -21,9 +21,13 @@ export const styleDirections = {
     border: 1,
     shadow: 'surfaceShadow',
     layout:
-      'Center a restrained reading column for introductions and text-led pages. Align navigation, headings, and supporting rows to its left edge. Allow project media and data to use a wider measure when their content needs it.',
+      'Lead with one left-aligned reading column. Use space and type size to separate groups, with a thin rule only where the boundary would otherwise be unclear.',
     components:
-      'Use modest sans-serif headings, generous space between sections, quiet link-style secondary actions, and flat neutral media surfaces. Use thin rules only where adjacent groups need separation.',
+      'Give the primary action a solid fill. Style secondary actions like text links while retaining their button or link semantics. Leave supporting rows unboxed. Let wide tables or media extend beyond the reading column when needed.',
+    responsive:
+      'Avoid nested panels and decorative backgrounds. On small screens, reduce the outer inset before shrinking the text.',
+    visualCheck:
+      'The heading, first paragraph and supporting rows share a starting edge. The main action is easy to find without a surrounding card.',
   },
   editorial: {
     label: 'Editorial',
@@ -43,9 +47,13 @@ export const styleDirections = {
     border: 1,
     shadow: 'surfaceShadow',
     layout:
-      'Organize long-form content around a dominant reading column and a narrower supporting column when space allows. Keep reading lines comfortable and use horizontal rules to establish the next section.',
+      'Give the lead headline the strongest change in scale. Pair a wide reading column with a narrower column for related context only when the content warrants it.',
     components:
-      'Set display headings apart from quiet body type. Use ruled sections and understated secondary controls. Place the accent on a short rule, selected state, or primary action.',
+      'Use a horizontal rule to introduce a section. Keep captions close to their media and secondary actions inline with the text they affect.',
+    responsive:
+      'Avoid a grid of equally prominent stories. On narrow screens, move supporting notes after their related passage and let headlines wrap.',
+    visualCheck:
+      'The lead is clear before you read the copy. Rules and type scale still separate sections when the columns stack.',
   },
   utilitarian: {
     label: 'Utilitarian',
@@ -70,9 +78,13 @@ export const styleDirections = {
     border: 1,
     shadow: 'surfaceShadow',
     layout:
-      'Align labels, values, and controls to predictable columns. Put the primary task first and group its supporting information next to it when space allows. Stack groups in task order on narrow screens.',
+      'Put the working controls next to the content they change. Align labels, values and actions in stable columns so users can compare rows at a glance.',
     components:
-      'Use a clear sans-serif with restrained weights, regular control heights, and visible rules between rows. Use neutral panel surfaces and reserve the accent for a primary action, selected state, or useful status.',
+      'Use consistent control heights, visible row separators and tabular figures for comparable numbers. Keep the current selection distinct from hover and keyboard focus.',
+    responsive:
+      'Avoid oversized introductions and separate cards for every field. When space runs out, stack each label with its value and keep its action nearby.',
+    visualCheck:
+      'A user can scan down one column, identify the selected item and act on it without losing the row context.',
   },
   brutalism: {
     label: 'Neobrutalism',
@@ -92,9 +104,13 @@ export const styleDirections = {
     border: 2,
     shadow: 'hardShadow',
     layout:
-      'Give the display heading room to lead, then group cards and controls in clearly bounded blocks. Let the most important block establish the scale, then stack supporting groups in priority order on narrow screens.',
+      'Anchor the composition with a bold heading and one dominant outlined block. Use smaller bounded groups for supporting content.',
     components:
-      'Pair pale surfaces with bold geometric headings and consistent dark outlines. Use a solid accent fill for the primary control and a light fill for its secondary variant. Where elevation is enabled, use a crisp, unblurred offset on the cards and controls.',
+      'Carry the same outline weight across panels and buttons. Fill the primary action with Accent and secondary actions with Surface. Keep pressed and focused controls visibly distinct.',
+    responsive:
+      'Avoid gradients, blurred elevation and decorative stickers. Stack blocks by priority on narrow screens and leave room for the outlines.',
+    visualCheck:
+      'The primary block and action stand out by weight and fill. Outlines stay visible at the edges and controls remain distinct without relying on shadows.',
   },
   bento: {
     label: 'Bento',
@@ -113,9 +129,13 @@ export const styleDirections = {
     border: 1,
     shadow: 'surfaceShadow',
     layout:
-      'Use a mixed-span grid in which each tile has a specific job. Give image-led or high-priority content a large footprint, pair it with a quieter reading tile, and give smaller actions and supporting details compact cells. Preserve reading order when the grid stacks.',
+      'Build a mixed-span grid around the most important task or content. Give it the largest tile. Group related supporting information into smaller tiles with shared edges.',
     components:
-      'Keep gutters, corner treatments, and inner padding consistent. Vary the balance of media and text between tiles. Reserve the accent for a key tile or action and keep nearby panels quieter.',
+      'Keep gutters consistent and align content to the same inner inset. Put each action in the tile it affects. Let a long form or table span the available width.',
+    responsive:
+      'Avoid equal-size card walls, tiles inside tiles and filler added to complete a row. Collapse to one column in reading order when a tile becomes too narrow for its content.',
+    visualCheck:
+      'Tile size reflects priority. Each tile has one clear purpose, and keyboard order follows the visible sequence after the grid stacks.',
   },
 };
 

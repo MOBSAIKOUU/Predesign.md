@@ -6,6 +6,12 @@ function relativeLuminance(hexColor) {
   return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
 }
 
+export function contrastRatio(first, second) {
+  const a = relativeLuminance(first);
+  const b = relativeLuminance(second);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
 export function getContrastingText(hexColor) {
   const luminance = relativeLuminance(hexColor);
   const darkGrayContrast = (luminance + 0.05) / (relativeLuminance('#171717') + 0.05);
