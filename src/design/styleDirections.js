@@ -6,7 +6,7 @@ import { getAppearanceTokens } from './appearanceTokens';
 export const styleDirections = {
   minimalism: {
     label: 'Minimalism',
-    description: 'Quiet type and a narrow reading column',
+    description: 'Quiet type, narrow columns',
     colors: {
       primaryColor: '#4e4941',
       backgroundColor: '#f5f2ed',
@@ -49,7 +49,7 @@ export const styleDirections = {
   },
   utilitarian: {
     label: 'Utilitarian',
-    description: 'Legible type and functional groups',
+    description: 'Compact groups, clear labels',
     colors: {
       primaryColor: '#4f6354',
       backgroundColor: '#eaeae2',
@@ -76,7 +76,7 @@ export const styleDirections = {
   },
   brutalism: {
     label: 'Neobrutalism',
-    description: 'Pastel fills, ink outlines, hard shadows',
+    description: 'Pastels, ink outlines, bold shadows',
     colors: {
       primaryColor: '#d4a580',
       backgroundColor: '#f5ece2',
@@ -98,7 +98,7 @@ export const styleDirections = {
   },
   bento: {
     label: 'Bento',
-    description: 'Mixed-span tiles with distinct roles',
+    description: 'Tiles in a mixed-size grid',
     colors: {
       primaryColor: '#566781',
       backgroundColor: '#edebe5',

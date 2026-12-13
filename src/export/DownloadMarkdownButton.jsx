@@ -8,14 +8,17 @@ import styles from './DownloadMarkdownButton.module.css';
 
 export default function DownloadMarkdownButton() {
   const document = useDesignStore((state) => state.design);
-  const [feedback, setFeedback] = useState('');
+  const [downloaded, setDownloaded] = useState(null);
+  const showNotice = useDesignStore((state) => state.showNotice);
 
   function handleDownload() {
     try {
       downloadMarkdown(createDesignMarkdown(document), `predesign-${document.styleId}.md`);
-      setFeedback('Your style brief has been downloaded.');
+      setDownloaded(document);
+      showNotice('Markdown download started');
     } catch {
-      setFeedback(
+      setDownloaded(null);
+      showNotice(
         'The brief could not be downloaded. Please check your design settings and try again.',
       );
     }
@@ -24,14 +27,11 @@ export default function DownloadMarkdownButton() {
   return (
     <div className={styles.container}>
       <button type="button" className={styles.button} onClick={handleDownload}>
-        {feedback.startsWith('Your') ? <Check size={13} /> : <ArrowDownToLine size={13} />}
+        {downloaded === document ? <Check size={13} /> : <ArrowDownToLine size={13} />}
         <span>
           Download <span className={styles.extension}>.md</span>
         </span>
       </button>
-      <span className={styles.feedback} role="status">
-        {feedback}
-      </span>
     </div>
   );
 }

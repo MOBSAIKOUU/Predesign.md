@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { designSchema, motionSchema, systemStylesSchema } from './designSchema';
 import { getStyleDefaults, styleIds } from './styleDirections';
-import { getStylePreset } from './presets/presetCatalog';
+import legacyCatalog from './legacyCatalog.json';
 import { defaultMotion } from '../motion/motionProfiles';
 import { previewLayouts } from '../preview/previewLayouts';
 
@@ -47,7 +47,8 @@ function migrateStyleDocument(value) {
   const result = designSchema.safeParse(value);
   if (!result.success) return value;
   const saved = result.data;
-  const oldStyle = getStylePreset(saved.presetId)?.designStyleId;
+  const template = legacyCatalog.find((entry) => entry.id === saved.templateId);
+  const oldStyle = template.presets[saved.presetId];
   const styleId = styleIds.includes(oldStyle)
     ? oldStyle
     : (legacyDirections[oldStyle] ?? 'minimalism');

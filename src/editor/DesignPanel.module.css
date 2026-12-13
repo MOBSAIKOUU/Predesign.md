@@ -1,4 +1,4 @@
-﻿/* Styles the style picker, preview controls, and shared appearance fields in the editor rail. */
+﻿/* Styles the editor rail, view controls and style picker. */
 .panel {
   width: 300px;
   flex-shrink: 0;
@@ -25,28 +25,12 @@
   color: var(--app-text);
 }
 .panelScroll {
+  container-type: inline-size;
   overflow-y: auto;
   overflow-x: hidden;
   min-height: 0;
   flex: 1;
   scrollbar-gutter: stable;
-}
-.section {
-  padding: 24px;
-  border-bottom: 1px solid var(--app-border);
-}
-.sectionTitle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.sectionTitle h2 {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--app-text);
-  letter-spacing: 0;
 }
 .smallNote {
   color: var(--app-text-muted);
@@ -54,157 +38,26 @@
   line-height: 1.5;
   margin: 12px 0 0;
 }
-.fieldLabel {
-  display: block;
-  color: var(--app-text-secondary);
-  font-size: 12px;
-  line-height: 16px;
-}
-.colorGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px 12px;
-}
-.colorControl {
-  min-width: 0;
-}
-.colorValue {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px;
-  border: 1px solid var(--app-border);
-  background: var(--app-control);
-  border-radius: 8px;
-  margin-top: 8px;
-  height: 36px;
-}
-.colorValue input[type='color'] {
-  width: 16px;
-  height: 16px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  flex-shrink: 0;
-  border-radius: 4px;
-  overflow: hidden;
-}
-.colorValue input[type='color']::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-.colorValue input[type='color']::-webkit-color-swatch {
-  border: 1px solid var(--app-border);
-  border-radius: 4px;
-}
-.colorValue input[type='text'] {
-  min-width: 0;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--app-text-secondary);
-  font-family: var(--app-font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-}
-.field {
-  display: block;
-  margin-top: 16px;
-}
-.field > input,
-.field > select,
-.field > textarea {
-  display: block;
-  width: 100%;
-  margin-top: 8px;
-  padding: 8px 12px;
-  border: 1px solid var(--app-border);
-  border-radius: 8px;
-  background: var(--app-control);
-  color: var(--app-text-secondary);
-  font-size: 13px;
-  min-height: 36px;
-  line-height: 1.5;
-}
-.field > textarea {
-  resize: vertical;
-  line-height: 1.6;
-}
-.field > select {
-  appearance: auto;
-  padding-right: 8px;
-}
-.rangeField {
-  display: block;
-  margin-top: 20px;
-}
-.rangeField > span {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.rangeField output {
-  color: var(--app-text-muted);
-  font-size: 12px;
-  font-family: var(--app-font-mono);
-  font-variant-numeric: tabular-nums;
-}
-.rangeField input {
-  display: block;
-  width: 100%;
-  height: 4px;
-  accent-color: var(--app-selection-indicator);
-  margin: 16px 0 0;
-  cursor: pointer;
-}
-.twoColumns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 4px;
-}
-@media (max-width: 760px) {
-  .panel {
-    width: 100%;
-    flex: 0 0 clamp(180px, 40%, 340px);
-    max-height: 340px;
-    border-right: 0;
-    border-bottom: 1px solid var(--app-border);
-  }
-  .section {
-    padding-block: 20px;
-  }
-  .colorGrid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (max-width: 420px) {
-  .colorGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.colorValue:focus-within {
-  border-color: var(--app-focus);
-}
 .panelHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 14px 20px;
+  padding: 16px 20px;
   border-bottom: 1px solid var(--app-border);
 }
 .panelHeader h1 {
   margin: 0;
+  margin-right: auto;
   font-size: 18px;
+  font-weight: 500;
 }
 .styleChoices {
   display: grid;
   gap: 4px;
   min-width: 0;
   margin: 0;
-  padding: 16px 16px 18px;
+  padding: 16px;
   border: 0;
   border-bottom: 1px solid var(--app-border);
 }
@@ -219,9 +72,9 @@
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   min-height: 48px;
-  padding: 5px 7px;
+  padding: 4px 8px;
   border: 1px solid transparent;
   border-radius: 8px;
   cursor: pointer;
@@ -249,7 +102,7 @@
   display: grid;
   place-items: center;
   width: 36px;
-  height: 34px;
+  height: 36px;
   border: 1px solid var(--sample-accent);
   border-radius: 3px;
   background: var(--sample-paper);
@@ -257,22 +110,17 @@
   font-size: 15px;
 }
 .styleSample[data-direction='editorial'] {
-  font:
-    600 20px Georgia,
-    serif;
+  font-size: 20px;
 }
 .styleSample[data-direction='utilitarian'] {
-  font-weight: 700;
   border-radius: 1px;
 }
 .styleSample[data-direction='brutalism'] {
   border: 2px solid var(--sample-ink);
   background: var(--sample-accent);
-  font-weight: 850;
 }
 .styleSample[data-direction='bento'] {
   border-radius: 10px;
-  font-weight: 650;
 }
 .choiceCaption {
   min-width: 0;
@@ -282,45 +130,89 @@
   display: block;
 }
 .choiceCaption strong {
-  font-weight: 550;
+  font-weight: 500;
 }
 .choiceCaption small {
   margin-top: 2px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--app-text-muted);
 }
-.advanced {
-  margin-top: 16px;
+.viewButton {
+  display: none;
 }
-.advanced summary {
-  cursor: pointer;
-  color: var(--app-text-secondary);
-}
-.advanced .colorGrid {
-  margin-top: 16px;
+@media (pointer: coarse), (max-width: 760px) {
+  .iconButton {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 @media (max-width: 760px) {
-  .panelHeader {
-    padding-block: 9px;
+  .panel {
+    width: 100%;
+    flex: 0 0 clamp(180px, 40%, 340px);
+    border-right: 0;
+    border-bottom: 1px solid var(--app-border);
   }
+  .panel[data-view='controls'] {
+    flex: 1;
+    width: 100%;
+  }
+  .panel[data-view='preview'] {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+  .panel[data-view='preview'] .panelScroll {
+    display: none;
+  }
+  .panelHeader h1 {
+    display: none;
+  }
+  .panelHeader {
+    gap: 4px;
+    padding: 4px 8px;
+  }
+  .viewButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 44px;
+    flex: 1;
+    border: 1px solid var(--app-border);
+    background: transparent;
+    color: var(--app-text-secondary);
+    border-radius: 8px;
+    font-size: 12px;
+  }
+  .viewButton[aria-pressed='true'] {
+    background: var(--app-selected);
+    color: var(--app-text);
+    border-color: var(--app-border-strong);
+  }
+
   .styleChoices {
-    padding-block: 10px;
+    padding-block: 8px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .styleChoices legend {
     grid-column: 1 / -1;
   }
   .styleChoice {
-    min-height: 40px;
+    min-height: 46px;
   }
   .styleSample {
     height: 28px;
   }
 }
+@media (min-width: 320px) and (max-width: 440px) and (min-height: 540px) {
+  .panel[data-view='split'] {
+    flex-basis: 244px;
+  }
+}
 @media (max-width: 440px) {
   .styleChoice {
     grid-template-columns: 32px minmax(0, 1fr);
-    gap: 7px;
+    gap: 4px;
     padding-inline: 4px;
   }
   .styleSample {
@@ -337,16 +229,53 @@
 }
 @media (min-width: 560px) and (max-width: 760px) and (max-height: 520px) {
   .panel {
-    width: 220px;
-    flex: 0 0 220px;
+    width: 246px;
+    flex: 0 0 246px;
     max-height: none;
     border-right: 1px solid var(--app-border);
     border-bottom: 0;
   }
+
+  .panel[data-view='preview'] {
+    width: 108px;
+    overflow-y: auto;
+  }
+  .panel[data-view='preview'] .panelHeader {
+    flex-wrap: wrap;
+    padding: 4px;
+    border-bottom: 0;
+  }
+  .viewButton svg {
+    transform: rotate(-90deg);
+  }
+  .panel[data-view='preview'] .viewButton {
+    flex-basis: 100%;
+    order: -1;
+  }
+  .panel[data-view='split'] .panelHeader {
+    gap: 2px;
+    .viewButton {
+      font-size: 12px;
+      padding: 0 4px;
+    }
+    .viewButton svg {
+      display: none;
+    }
+    padding-inline: 4px;
+  }
+
   .styleChoices {
     grid-template-columns: 1fr;
   }
   .choiceCaption small {
     display: none;
+  }
+}
+@media (max-width: 760px) {
+  .panel[data-view='controls'] .choiceCaption small {
+    display: block;
+  }
+  .panel[data-view='controls'] .styleChoices {
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   }
 }

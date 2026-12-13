@@ -17,6 +17,7 @@ export default function usePreviewMotion({
   templateId,
   replayCount,
   paused,
+  onActiveChange,
 }) {
   const reducedMotion = useReducedMotion();
   const animationsRef = useRef([]);
@@ -63,6 +64,15 @@ export default function usePreviewMotion({
         return animation;
       });
     animationsRef.current = animations;
+    onActiveChange?.(animations.length > 0);
+    let remaining = animations.length;
+    function finished() {
+      if (--remaining === 0) onActiveChange?.(false);
+    }
+    for (const animation of animations) {
+      animation.onfinish = finished;
+      animation.oncancel = finished;
+    }
 
     // Keyboard focus must remain visible even while a delayed entrance is paused.
     function revealFocusedRegion(event) {
@@ -76,10 +86,23 @@ export default function usePreviewMotion({
     container.addEventListener('focusin', revealFocusedRegion);
     return () => {
       container.removeEventListener('focusin', revealFocusedRegion);
-      animations.forEach((animation) => animation.cancel());
+      onActiveChange?.(false);
+      for (const animation of animations) {
+        animation.onfinish = animation.oncancel = null;
+        animation.cancel();
+      }
       animationsRef.current = [];
     };
-  }, [containerRef, profileId, intensity, speed, templateId, replayCount, reducedMotion]);
+  }, [
+    containerRef,
+    profileId,
+    intensity,
+    speed,
+    templateId,
+    replayCount,
+    reducedMotion,
+    onActiveChange,
+  ]);
 
   return { reducedMotion };
 }

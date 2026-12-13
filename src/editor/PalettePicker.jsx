@@ -14,13 +14,16 @@ function PaletteSwatches({ colors }) {
   );
 }
 
-export default function PalettePicker({ systemStyles, onPaletteChange }) {
+export default function PalettePicker({ direction, systemStyles, onPaletteChange }) {
   const [expanded, setExpanded] = useState(false);
   const listId = useId();
   const selected = colorPalettes.find((palette) =>
     Object.entries(palette.colors).every(
       ([key, color]) => systemStyles[key].toLowerCase() === color,
     ),
+  );
+  const isDefault = Object.entries(direction.colors).every(
+    ([key, color]) => systemStyles[key].toLowerCase() === color,
   );
   const currentColors = Object.fromEntries(
     Object.keys(colorPalettes[0].colors).map((key) => [key, systemStyles[key]]),
@@ -37,7 +40,9 @@ export default function PalettePicker({ systemStyles, onPaletteChange }) {
         onClick={() => setExpanded(!expanded)}
       >
         <PaletteSwatches colors={currentColors} />
-        <span>{selected?.name ?? 'Custom colors'}</span>
+        <span>
+          {isDefault ? direction.label + ' default' : (selected?.name ?? 'Custom colors')}
+        </span>
         <ChevronDown size={12} />
       </button>
       <div id={listId} hidden={!expanded} className={styles.grid} aria-label="Color palettes">

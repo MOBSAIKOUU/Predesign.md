@@ -3,11 +3,12 @@ import { Pause, Play, RotateCcw } from 'lucide-react';
 import { motionProfiles, resolveMotion } from '../motion/motionProfiles';
 import useReducedMotion from '../motion/useReducedMotion';
 import styles from './MotionControls.module.css';
-import fields from './DesignPanel.module.css';
+import fields from './EditorFields.module.css';
 
 export default function MotionControls({
   motion,
   paused,
+  active = true,
   onMotionChange,
   onReplay,
   onTogglePaused,
@@ -57,7 +58,7 @@ export default function MotionControls({
             type="button"
             aria-label={paused ? 'Resume preview motion' : 'Pause preview motion'}
             aria-pressed={paused}
-            disabled={reducedMotion}
+            disabled={reducedMotion || !active}
             onClick={onTogglePaused}
           >
             {paused ? <Play size={16} /> : <Pause size={16} />}

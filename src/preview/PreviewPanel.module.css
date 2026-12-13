@@ -18,7 +18,7 @@
 .dimensions {
   color: var(--app-text-muted);
   font-family: var(--app-font-mono);
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .frameArea {

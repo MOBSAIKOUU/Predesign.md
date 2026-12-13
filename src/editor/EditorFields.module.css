@@ -1,0 +1,182 @@
+/* Shared controls respond to the width of the editor rail. */
+.section {
+  padding: 24px;
+  border-bottom: 1px solid var(--app-border);
+}
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sectionTitle h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--app-text);
+  letter-spacing: 0;
+}
+.fieldLabel {
+  display: block;
+  color: var(--app-text-secondary);
+  font-size: 12px;
+  line-height: 16px;
+}
+.colorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--color-width, 108px), 100%), 1fr));
+  gap: 16px 12px;
+}
+.colorControl {
+  min-width: 0;
+}
+.colorValue {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 1px solid var(--app-border);
+  background: var(--app-control);
+  border-radius: 8px;
+  margin-top: 8px;
+  height: 36px;
+}
+.colorValue input[type='color'] {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.colorValue input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.colorValue input[type='color']::-webkit-color-swatch {
+  border: 1px solid var(--app-border);
+  border-radius: 4px;
+}
+.colorValue input[type='text'] {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--app-text-secondary);
+  font-family: var(--app-font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.field {
+  display: block;
+  margin-top: 16px;
+}
+.field > input,
+.field > select,
+.field > textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-control);
+  color: var(--app-text-secondary);
+  font-size: 13px;
+  min-height: 36px;
+  line-height: 1.5;
+}
+.field > textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.field > select {
+  appearance: auto;
+  padding-right: 8px;
+}
+.rangeField {
+  display: block;
+  margin-top: 20px;
+}
+.rangeField > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.rangeField output {
+  color: var(--app-text-muted);
+  font-size: 12px;
+  font-family: var(--app-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.rangeField input {
+  display: block;
+  width: 100%;
+  height: 4px;
+  accent-color: var(--app-selection-indicator);
+  margin: 16px 0 0;
+  cursor: pointer;
+}
+.twoColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+.colorValue:focus-within {
+  border-color: var(--app-focus);
+}
+.advanced {
+  margin-top: 16px;
+}
+.advanced summary {
+  cursor: pointer;
+  color: var(--app-text-secondary);
+}
+.advanced .colorGrid {
+  margin-top: 16px;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .advanced summary {
+    min-height: 44px;
+    line-height: 44px;
+  }
+  .field > input,
+  .field > select,
+  .rangeField input {
+    min-height: 44px;
+  }
+  .rangeField input {
+    margin-top: 4px;
+  }
+  .colorGrid {
+    --color-width: 120px;
+  }
+  .colorValue {
+    height: 46px;
+    padding: 0 4px 0 0;
+    gap: 0;
+  }
+  .colorValue input[type='text'] {
+    height: 100%;
+  }
+  .colorValue input[type='color'] {
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+  }
+}
+@media (max-width: 760px) {
+  .section {
+    padding: 20px 16px;
+  }
+}
+@container (max-width:265px) {
+  .colorGrid,
+  .twoColumns {
+    grid-template-columns: 1fr;
+  }
+}

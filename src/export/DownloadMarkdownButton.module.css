@@ -4,6 +4,7 @@
 }
 .button {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 8px;
   background: var(--app-action-background);
@@ -23,22 +24,24 @@
   font-family: var(--app-font-mono);
   font-size: 12px;
 }
-.feedback {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-}
 
 .button:active {
   transform: translateY(1px);
 }
 @media (max-width: 760px) {
   .button {
-    padding-inline: 12px;
+    padding-inline: 8px;
+    gap: 4px;
     font-size: 12px;
+  }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .button {
+    min-height: 44px;
+  }
+}
+@media (max-width: 380px) {
+  .button svg {
+    display: none;
   }
 }

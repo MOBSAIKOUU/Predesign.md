@@ -102,3 +102,39 @@
     padding-block: 8px;
   }
 }
+.controls button[aria-pressed='true'] {
+  background: var(--app-selected);
+  color: var(--app-text);
+  border-color: var(--app-selection-indicator);
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .toolbar {
+    padding: 6px 8px;
+    min-height: 56px;
+  }
+  .controls button,
+  .controls select {
+    height: 44px;
+  }
+  .controls button {
+    min-width: 44px;
+  }
+  .controls select {
+    width: 88px;
+    min-width: 0;
+    padding-inline: 4px;
+  }
+}
+@container (max-width:340px) {
+  .controls {
+    gap: 2px;
+  }
+  .controls select {
+    width: 82px;
+  }
+  .toolbar {
+    padding-inline: 4px;
+    font-size: 12px;
+    gap: 6px;
+  }
+}

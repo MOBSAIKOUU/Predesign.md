@@ -13,7 +13,7 @@
 .screen {
   border-radius: 37px;
   overflow: hidden;
-  background: #fafafa;
+  background: var(--preview-background, #fafafa);
 }
 .statusBar {
   height: 48px;
@@ -22,8 +22,8 @@
   align-items: center;
   justify-content: space-between;
   position: relative;
-  color: #181818;
-  background: #fafafa;
+  color: var(--preview-text, #181818);
+  background: var(--preview-background, #fafafa);
   font:
     650 12px/1 ui-sans-serif,
     sans-serif;
@@ -51,11 +51,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fafafa;
+  background: var(--preview-background, #fafafa);
 }
 .homeArea span {
   width: 104px;
   height: 4px;
-  background: #1a1a1a;
+  background: var(--preview-text, #181818);
   border-radius: 10px;
 }

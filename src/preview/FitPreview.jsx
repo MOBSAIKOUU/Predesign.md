@@ -45,7 +45,10 @@ export default function FitPreview({ children, width, toolbarStart, toolbarEnd }
   }, []);
 
   // Very short viewports need more space for a clickable frame than for its scaled-down shadow.
-  const shadowSpace = Math.min(maximumShadowSpace, Math.floor(measurements.height / 6));
+  const shadowSpace = Math.min(
+    measurements.width <= 500 || measurements.height <= 320 ? 16 : maximumShadowSpace,
+    Math.floor(measurements.height / 6),
+  );
   const availableWidth = Math.max(1, measurements.width - shadowSpace * 2);
   const availableHeight = Math.max(1, measurements.height - shadowSpace * 2);
   const fitScale = measurements.contentHeight

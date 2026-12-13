@@ -18,7 +18,15 @@ export default function PreviewPanel() {
   const { styleId, systemStyles, motion, preview } = document;
   const layout = previewLayouts[preview.layoutId];
   const style = resolveStyle(styleId, systemStyles);
-  usePreviewMotion({ containerRef, motion, templateId: preview.layoutId, replayCount, paused });
+  const onActiveChange = useDesignStore((state) => state.setMotionActive);
+  usePreviewMotion({
+    onActiveChange,
+    containerRef,
+    motion,
+    templateId: preview.layoutId,
+    replayCount,
+    paused,
+  });
 
   const variables = {
     '--preview-accent': systemStyles.primaryColor,

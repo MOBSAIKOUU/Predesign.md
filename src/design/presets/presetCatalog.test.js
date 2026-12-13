@@ -1,4 +1,6 @@
 /** Protects the seven family catalogs from missing choices, invalid references, and unreadable palettes. */
+import legacyCatalog from '../legacyCatalog.json';
+import { templateCatalog } from '../../templates/templateCatalog';
 import { describe, expect, it } from 'vitest';
 import { fontOptions } from '../fontOptions';
 import { colorPalettes } from '../colorPalettes';
@@ -143,4 +145,19 @@ describe('style preset catalog', () => {
     expect(getStylePreset('unknown-preset')).toBeNull();
     expect(getStylePreset(null)).toBeNull();
   });
+});
+it('keeps every v1 preset and editable field available to saved designs', () => {
+  expect(legacyCatalog).toEqual(
+    templateCatalog.map(({ id, elements }) => ({
+      id,
+      presets: Object.fromEntries(
+        getPresetsForTemplate(id).map((preset) => [preset.id, preset.designStyleId]),
+      ),
+      elements: elements.map(({ id, supportedVariants, defaultText }) => ({
+        id,
+        supportedVariants,
+        fields: Object.keys(defaultText),
+      })),
+    })),
+  );
 });

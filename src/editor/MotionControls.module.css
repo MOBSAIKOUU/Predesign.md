@@ -16,7 +16,7 @@
   font-weight: 500;
 }
 .heading > span {
-  font: 11px/16px var(--app-font-mono);
+  font: 12px/16px var(--app-font-mono);
   color: var(--app-text-muted);
 }
 .description {
@@ -50,4 +50,13 @@
 }
 .playback button:disabled {
   opacity: 0.45;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .playback button {
+    min-height: 44px;
+  }
+  .heading,
+  .playback {
+    flex-wrap: wrap;
+  }
 }

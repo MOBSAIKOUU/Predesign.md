@@ -1,8 +1,8 @@
 /** Validates saved design values and checks that every element, text field, variant, and guidance pack belongs to the selected template. */
 import { z } from 'zod';
-import { templateCatalog } from '../templates/templateCatalog';
+import legacyCatalog from './legacyCatalog.json';
 import { fontOptions } from './fontOptions';
-import { getStylePreset } from './presets/presetCatalog';
+
 import { defaultMotion, motionProfiles, normalizeMotion } from '../motion/motionProfiles';
 
 export const motionSchema = z
@@ -68,15 +68,14 @@ export const designSchema = z
   })
   .strict()
   .superRefine((document, context) => {
-    const template = templateCatalog.find((entry) => entry.id === document.templateId);
+    const template = legacyCatalog.find((entry) => entry.id === document.templateId);
     if (!template) {
       context.addIssue({ code: 'custom', message: 'Unknown template.', path: ['templateId'] });
       return;
     }
 
     if (document.presetId !== null) {
-      const preset = getStylePreset(document.presetId);
-      if (!preset || preset.templateId !== document.templateId) {
+      if (!Object.hasOwn(template.presets, document.presetId)) {
         context.addIssue({
           code: 'custom',
           message: 'Choose a preset from the current layout family.',
@@ -103,7 +102,7 @@ export const designSchema = z
         });
       }
       for (const field of Object.keys(settings.text ?? {})) {
-        if (!Object.hasOwn(element.defaultText, field)) {
+        if (!element.fields.includes(field)) {
           context.addIssue({
             code: 'custom',
             message: 'Unknown text field.',

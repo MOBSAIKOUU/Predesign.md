@@ -1,0 +1,301 @@
+[
+  {
+    "id": "dashboard",
+    "presets": {
+      "dashboard-signal-desk": "minimalism",
+      "dashboard-care-rounds": "flat",
+      "dashboard-market-ledger": "glass",
+      "dashboard-race-control": "neumorphism",
+      "dashboard-screen-room": "bento",
+      "dashboard-route-map": "brutalism",
+      "dashboard-classroom-pulse": "editorial",
+      "dashboard-terminal-watch": "technical",
+      "dashboard-people-count": "rounded",
+      "dashboard-field-report": "studio"
+    },
+    "elements": [
+      {
+        "id": "dashboard-sidebar",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["brand", "workspace", "item1", "item2", "item3", "item4", "item5"]
+      },
+      {
+        "id": "dashboard-header",
+        "supportedVariants": ["default", "minimal"],
+        "fields": ["search"]
+      },
+      {
+        "id": "dashboard-title",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["heading", "description"]
+      },
+      {
+        "id": "dashboard-primary-button",
+        "supportedVariants": ["filled", "outline"],
+        "fields": ["label"]
+      },
+      {
+        "id": "dashboard-metrics",
+        "supportedVariants": ["cards", "minimal"],
+        "fields": ["heading"]
+      },
+      {
+        "id": "dashboard-table",
+        "supportedVariants": ["comfortable", "compact"],
+        "fields": ["heading", "action"]
+      }
+    ]
+  },
+  {
+    "id": "platform",
+    "presets": {
+      "platform-issue-track": "minimalism",
+      "platform-common-ground": "flat",
+      "platform-research-folio": "glass",
+      "platform-maker-club": "neumorphism",
+      "platform-edit-suite": "bento",
+      "platform-customer-lane": "brutalism",
+      "platform-course-builder": "editorial",
+      "platform-api-console": "technical",
+      "platform-payment-rail": "rounded",
+      "platform-legal-office": "studio"
+    },
+    "elements": [
+      {
+        "id": "platform-navigation",
+        "supportedVariants": ["default", "minimal"],
+        "fields": ["brand", "item1", "item2", "item3"]
+      },
+      {
+        "id": "platform-header",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["heading", "description"]
+      },
+      {
+        "id": "platform-primary-button",
+        "supportedVariants": ["filled", "outline"],
+        "fields": ["label"]
+      },
+      {
+        "id": "platform-content",
+        "supportedVariants": ["cards", "minimal"],
+        "fields": ["heading", "card1", "card2", "card3"]
+      },
+      {
+        "id": "platform-activity",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["heading", "description"]
+      }
+    ]
+  },
+  {
+    "id": "mobile",
+    "presets": {
+      "mobile-pocket-bank": "minimalism",
+      "mobile-quiet-morning": "flat",
+      "mobile-reading-hour": "glass",
+      "mobile-sprint-club": "neumorphism",
+      "mobile-night-radio": "bento",
+      "mobile-city-pass": "brutalism",
+      "mobile-language-garden": "editorial",
+      "mobile-focus-timer": "technical",
+      "mobile-lunch-break": "rounded",
+      "mobile-trail-notes": "studio"
+    },
+    "elements": [
+      {
+        "id": "mobile-header",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["greeting", "heading", "description"]
+      },
+      {
+        "id": "mobile-summary",
+        "supportedVariants": ["cards", "minimal"],
+        "fields": ["heading", "description", "value", "caption"]
+      },
+      {
+        "id": "mobile-primary-button",
+        "supportedVariants": ["filled", "outline"],
+        "fields": ["label"]
+      },
+      {
+        "id": "mobile-list",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["heading", "item1", "item2", "item3"]
+      },
+      {
+        "id": "mobile-navigation",
+        "supportedVariants": ["default", "minimal"],
+        "fields": ["item1", "item2", "item3", "item4"]
+      }
+    ]
+  },
+  {
+    "id": "landing",
+    "presets": {
+      "landing-stack-launch": "minimalism",
+      "landing-good-practice": "flat",
+      "landing-house-journal": "glass",
+      "landing-track-season": "neumorphism",
+      "landing-after-hours": "bento",
+      "landing-open-horizon": "brutalism",
+      "landing-play-lab": "editorial",
+      "landing-command-line": "technical",
+      "landing-new-capital": "rounded",
+      "landing-built-to-last": "studio"
+    },
+    "elements": [
+      {
+        "id": "landing-navigation",
+        "supportedVariants": ["default", "minimal"],
+        "fields": ["brand", "item1", "item2", "item3"]
+      },
+      {
+        "id": "landing-heading",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["heading", "description"]
+      },
+      {
+        "id": "landing-primary-button",
+        "supportedVariants": ["filled", "outline"],
+        "fields": ["label"]
+      },
+      {
+        "id": "landing-content",
+        "supportedVariants": ["cards", "minimal"],
+        "fields": ["heading", "item1", "item2", "item3"]
+      },
+      {
+        "id": "landing-footer",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["brand", "caption"]
+      }
+    ]
+  },
+  {
+    "id": "storefront",
+    "presets": {
+      "storefront-form-and-function": "minimalism",
+      "storefront-botanical-shelf": "flat",
+      "storefront-rare-edition": "glass",
+      "storefront-court-supply": "neumorphism",
+      "storefront-gilded-room": "bento",
+      "storefront-outbound-goods": "brutalism",
+      "storefront-little-wonders": "editorial",
+      "storefront-studio-tools": "technical",
+      "storefront-pantry-run": "rounded",
+      "storefront-made-of-earth": "studio"
+    },
+    "elements": [
+      {
+        "id": "storefront-navigation",
+        "supportedVariants": ["default", "minimal"],
+        "fields": ["brand", "item1", "item2", "item3"]
+      },
+      {
+        "id": "storefront-heading",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["heading", "description"]
+      },
+      {
+        "id": "storefront-primary-button",
+        "supportedVariants": ["filled", "outline"],
+        "fields": ["label"]
+      },
+      {
+        "id": "storefront-content",
+        "supportedVariants": ["cards", "minimal"],
+        "fields": ["heading", "item1", "item2", "item3"]
+      },
+      {
+        "id": "storefront-footer",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["brand", "caption"]
+      }
+    ]
+  },
+  {
+    "id": "portfolio",
+    "presets": {
+      "portfolio-product-logic": "minimalism",
+      "portfolio-garden-studio": "flat",
+      "portfolio-written-work": "glass",
+      "portfolio-moving-type": "neumorphism",
+      "portfolio-still-frame": "bento",
+      "portfolio-urban-lines": "brutalism",
+      "portfolio-color-play": "editorial",
+      "portfolio-source-notes": "technical",
+      "portfolio-live-set": "rounded",
+      "portfolio-material-study": "studio"
+    },
+    "elements": [
+      {
+        "id": "portfolio-navigation",
+        "supportedVariants": ["default", "minimal"],
+        "fields": ["brand", "item1", "item2", "item3"]
+      },
+      {
+        "id": "portfolio-heading",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["heading", "description"]
+      },
+      {
+        "id": "portfolio-primary-button",
+        "supportedVariants": ["filled", "outline"],
+        "fields": ["label"]
+      },
+      {
+        "id": "portfolio-content",
+        "supportedVariants": ["cards", "minimal"],
+        "fields": ["heading", "item1", "item2", "item3"]
+      },
+      {
+        "id": "portfolio-footer",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["brand", "caption"]
+      }
+    ]
+  },
+  {
+    "id": "editorial",
+    "presets": {
+      "editorial-system-review": "minimalism",
+      "editorial-slow-living": "flat",
+      "editorial-sunday-edition": "glass",
+      "editorial-sideline": "neumorphism",
+      "editorial-screen-culture": "bento",
+      "editorial-farther-afield": "brutalism",
+      "editorial-young-ideas": "editorial",
+      "editorial-lab-notebook": "technical",
+      "editorial-daily-brief": "rounded",
+      "editorial-table-stories": "studio"
+    },
+    "elements": [
+      {
+        "id": "editorial-navigation",
+        "supportedVariants": ["default", "minimal"],
+        "fields": ["brand", "item1", "item2", "item3"]
+      },
+      {
+        "id": "editorial-heading",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["heading", "description"]
+      },
+      {
+        "id": "editorial-primary-button",
+        "supportedVariants": ["filled", "outline"],
+        "fields": ["label"]
+      },
+      {
+        "id": "editorial-content",
+        "supportedVariants": ["cards", "minimal"],
+        "fields": ["heading", "item1", "item2", "item3"]
+      },
+      {
+        "id": "editorial-footer",
+        "supportedVariants": ["default", "compact"],
+        "fields": ["brand", "caption"]
+      }
+    ]
+  }
+]

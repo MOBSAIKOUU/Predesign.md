@@ -1,6 +1,6 @@
 /** Composes the workspace header, design panel, and live preview. Registers browser lifecycle saving without owning design-update logic. */
-import { useEffect } from 'react';
-import { Check, CircleHelp, Moon, Sun, X } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { Check, TriangleAlert, CircleHelp, Moon, Sun, X } from 'lucide-react';
 import { useInterfaceTheme } from './useInterfaceTheme';
 import darkLogo from '../assets/md-logo-dark.svg';
 import lightLogo from '../assets/md-logo-light.svg';
@@ -11,7 +11,7 @@ import DownloadMarkdownButton from '../export/DownloadMarkdownButton';
 import styles from './App.module.css';
 
 const saveLabels = {
-  empty: 'Saved on this device',
+  empty: 'Saves on this device',
   saving: 'Saving changes…',
   saved: 'Saved on this device',
   invalid: 'Fresh design · old save retained',
@@ -23,8 +23,28 @@ export default function App() {
   const isDarkMode = interfaceTheme === 'dark';
   const themeToggleLabel = isDarkMode ? 'Switch to light mode' : 'Switch to dark mode';
   const saveStatus = useDesignStore((state) => state.saveStatus);
+  const saveWarning = saveStatus === 'invalid' || saveStatus === 'unavailable';
+  const help = useRef(null);
   const notice = useDesignStore((state) => state.notice);
   const clearNotice = useDesignStore((state) => state.clearNotice);
+
+  useEffect(() => {
+    const panel = help.current;
+    function dismiss(event) {
+      if (!panel.open) return;
+      if (event.type === 'keydown') {
+        if (event.key !== 'Escape') return;
+        panel.querySelector('summary').focus();
+      } else if (panel.contains(event.target)) return;
+      panel.open = false;
+    }
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('keydown', dismiss);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('keydown', dismiss);
+    };
+  }, []);
 
   useEffect(() => {
     function flushWhenHidden() {
@@ -50,7 +70,7 @@ export default function App() {
             className={styles.brandMark}
             src={isDarkMode ? darkLogo : lightLogo}
             alt="Predesign.md logo"
-            width="38"
+            width="36"
             height="36"
           />
           <span className={styles.wordmark}>
@@ -58,8 +78,9 @@ export default function App() {
           </span>
         </div>
         <div className={styles.headerActions}>
-          <span className={styles.saveStatus} role="status">
-            <Check size={10} />
+          <span className={styles.saveStatus} data-warning={saveWarning} role="status">
+            {saveStatus === 'saved' && <Check size={16} />}
+            {saveWarning && <TriangleAlert size={16} />}
             {saveLabels[saveStatus]}
           </span>
           <button
@@ -71,7 +92,7 @@ export default function App() {
           >
             {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
           </button>
-          <details className={styles.help}>
+          <details ref={help} className={styles.help}>
             <summary aria-label="How Predesign.md works">
               <CircleHelp size={16} />
             </summary>
@@ -81,17 +102,21 @@ export default function App() {
                 Choose a style, try it on different layouts, and download a Markdown brief for your
                 coding tool.
               </p>
-              <small>Your current design is saved in this browser.</small>
+              <small>
+                {saveWarning
+                  ? 'Download your brief before leaving.'
+                  : 'Changes save in this browser.'}
+              </small>
             </div>
           </details>
           <span className={styles.actionDivider} />
           <DownloadMarkdownButton />
         </div>
       </header>
-      <div className={styles.workspace}>
+      <main className={styles.workspace}>
         <DesignPanel />
         <PreviewPanel />
-      </div>
+      </main>
       {notice && (
         <div className={styles.notice} role="status" data-editor-chrome>
           <span>{notice}</span>

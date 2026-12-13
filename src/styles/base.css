@@ -28,6 +28,7 @@
   --app-reveal-animation: app-reveal var(--app-reveal-duration) var(--app-ease);
   --app-fade-animation: app-fade var(--app-reveal-duration) var(--app-ease);
   font-family:
+    'Inter Variable',
     Inter,
     ui-sans-serif,
     -apple-system,
@@ -110,8 +111,6 @@ svg {
   transition-timing-function: var(--app-ease);
 }
 [data-editor-chrome] .lucide {
-  width: 16px;
-  height: 16px;
   stroke-width: 1.5;
 }
 @keyframes app-reveal {

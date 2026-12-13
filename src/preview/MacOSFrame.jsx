@@ -13,7 +13,7 @@ export default function MacOSFrame({ children }) {
         </div>
         <div className={styles.address}>
           <LockKeyhole size={10} />
-          <span>your-website.com</span>
+          <span>predesign.md</span>
         </div>
         <PanelTop size={14} className={styles.windowIcon} />
       </div>

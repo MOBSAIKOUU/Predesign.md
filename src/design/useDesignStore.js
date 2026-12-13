@@ -26,6 +26,9 @@ export function createDesignStore({ storage } = {}) {
   store = createStore((set, get) => ({
     design: restored.document ?? createStyleDocument(),
     previewMotionReplayCount: 0,
+    previousStyle: null,
+    previewMotionActive: false,
+    setMotionActive: (previewMotionActive) => set({ previewMotionActive }),
     previewMotionPaused: false,
     saveStatus: restored.status,
     notice:
@@ -33,6 +36,7 @@ export function createDesignStore({ storage } = {}) {
         ? 'Your saved design could not be restored. The previous save is kept until you edit.'
         : '',
 
+    showNotice: (notice) => set({ notice }),
     clearNotice() {
       set({ notice: '' });
     },
@@ -59,7 +63,16 @@ export function createDesignStore({ storage } = {}) {
     applyStylePreset(styleId) {
       const current = get().design;
       if (!styleIds.includes(styleId) || current.styleId === styleId) return;
+      set({ previousStyle: { styleId: current.styleId, systemStyles: current.systemStyles } });
       updateDocument({ ...current, styleId, systemStyles: getStyleDefaults(styleId) });
+      get().replayPreviewMotion();
+    },
+
+    undoStyleChange() {
+      const { previousStyle, design } = get();
+      if (!previousStyle) return;
+      updateDocument({ ...design, ...previousStyle });
+      set({ previousStyle: null });
       get().replayPreviewMotion();
     },
 
@@ -69,6 +82,7 @@ export function createDesignStore({ storage } = {}) {
     },
 
     updateMotion(key, value) {
+      set({ previewMotionPaused: false });
       const current = get().design;
       updateDocument({
         ...current,
@@ -92,6 +106,7 @@ export function createDesignStore({ storage } = {}) {
     },
 
     restoreDefaults() {
+      set({ previousStyle: null });
       const current = get().design;
       set({ previewMotionPaused: false });
       updateDocument(

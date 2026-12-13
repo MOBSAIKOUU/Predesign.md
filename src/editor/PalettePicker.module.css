@@ -1,6 +1,6 @@
 /* Displays one combined preset list with color swatches while keeping manual inputs close below the bounded browser. */
 .picker {
-  margin-bottom: 20px;
+  margin: 12px 0 20px;
 }
 .swatches {
   display: flex;
@@ -52,6 +52,30 @@
 .grid[hidden] {
   display: none;
 }
+/* Leave the last row and keyboard focus outlines fully visible. */
+@supports (animation-timeline: scroll(self)) {
+  @media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .grid {
+      mask-image: linear-gradient(black calc(100% - 24px), transparent);
+      mask-size: 100% 100%;
+      animation:
+        var(--app-reveal-animation),
+        revealLastRow linear both;
+      animation-timeline: auto, scroll(self);
+      animation-range:
+        normal,
+        calc(100% - 24px) 100%;
+    }
+    .grid:has(:focus-visible) {
+      mask-image: none;
+    }
+  }
+}
+@keyframes revealLastRow {
+  to {
+    mask-size: 100% calc(100% + 24px);
+  }
+}
 .option {
   min-width: 0;
   text-align: left;
@@ -73,7 +97,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 4px;
-  font-size: 11px;
+  font-size: 12px;
   padding-top: 8px;
   min-height: 36px;
 }
@@ -84,4 +108,18 @@
 }
 .browse > svg {
   transition: transform var(--app-feedback-duration) var(--app-ease);
+}
+@media (max-width: 760px) {
+  .grid {
+    max-height: none;
+    overflow: visible;
+    grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  }
+  .browse > .swatches {
+    width: 48px;
+  }
+  .browse {
+    gap: 8px;
+    padding: 8px;
+  }
 }

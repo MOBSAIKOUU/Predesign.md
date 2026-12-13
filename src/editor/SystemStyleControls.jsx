@@ -3,9 +3,10 @@ import ColorControl from './ColorControl';
 import PalettePicker from './PalettePicker';
 import { colorFields } from '../design/systemStyleOptions';
 import { fontOptions } from '../design/fontOptions';
-import styles from './DesignPanel.module.css';
+import styles from './EditorFields.module.css';
 
 export default function SystemStyleControls({
+  direction,
   systemStyles,
   onStyleChange,
   onPaletteChange,
@@ -16,7 +17,11 @@ export default function SystemStyleControls({
       <div className={styles.sectionTitle}>
         <h2 id="system-heading">Look & feel</h2>
       </div>
-      <PalettePicker systemStyles={systemStyles} onPaletteChange={onPaletteChange} />
+      <PalettePicker
+        direction={direction}
+        systemStyles={systemStyles}
+        onPaletteChange={onPaletteChange}
+      />
       <label className={styles.field}>
         <span className={styles.fieldLabel}>Display typeface</span>
         <select
