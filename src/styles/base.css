@@ -1,25 +1,24 @@
 ﻿/* Defines dark-default and optional light editor colors, base styles, and accessible defaults. Preview designs have independent colors. */
 :root {
   color-scheme: dark;
-  --app-background: #141414;
-  --app-panel: #1b1b1b;
-  --app-header: #191919;
-  --app-surface: #252525;
-  --app-control: #232323;
-  --app-selected: #292929;
-  --app-border: #303030;
-  --app-border-strong: #555555;
-  --app-text: #e5e5e5;
-  --app-text-secondary: #b6b6b6;
-  --app-text-muted: #929292;
-  --app-text-subtle: #858585;
-  --app-hover: #2d2d2d;
-  --app-selection-indicator: #c7c7c7;
-  --app-action-background: #e9e9e9;
-  --app-action-text: #202020;
+  --app-background: #121316;
+  --app-panel: #1b1c20;
+  --app-header: var(--app-panel);
+  --app-surface: #292b31;
+  --app-control: #27292f;
+  --app-selected: #303448;
+  --app-border: #313339;
+  --app-border-strong: #50535d;
+  --app-text: #f3f4f7;
+  --app-text-secondary: #c7c9d2;
+  --app-text-muted: #a1a4b0;
+  --app-hover: #313339;
+  --app-selection-indicator: #b2bfff;
+  --app-action-background: #f2f3f7;
+  --app-action-text: #191a1e;
   --app-action-hover: #ffffff;
-  --app-focus: #aaaaaa;
-  --app-shadow: #00000044;
+  --app-focus: #b2bfff;
+  --app-shadow: #00000052;
   --app-font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
   --app-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --app-feedback-duration: 160ms;
@@ -41,25 +40,23 @@
 }
 :root[data-interface-theme='light'] {
   color-scheme: light;
-  --app-background: #f5f5f5;
-  --app-panel: #fafafa;
-  --app-header: #ffffff;
+  --app-background: #f2f3f6;
+  --app-panel: #ffffff;
   --app-surface: #ffffff;
-  --app-control: #ffffff;
-  --app-selected: #eeeeee;
-  --app-border: #d9d9d9;
-  --app-border-strong: #b5b5b5;
-  --app-text: #202020;
-  --app-text-secondary: #525252;
-  --app-text-muted: #666666;
-  --app-text-subtle: #737373;
-  --app-hover: #e8e8e8;
-  --app-selection-indicator: #525252;
-  --app-action-background: #202020;
+  --app-control: #f2f3f6;
+  --app-selected: #e9edff;
+  --app-border: #e7e9ef;
+  --app-border-strong: #bec2ce;
+  --app-text: #1b1d24;
+  --app-text-secondary: #494e5c;
+  --app-text-muted: #616674;
+  --app-hover: #e8eaf0;
+  --app-selection-indicator: #4657b4;
+  --app-action-background: #1b1d24;
   --app-action-text: #ffffff;
-  --app-action-hover: #383838;
-  --app-focus: #525252;
-  --app-shadow: #0000001a;
+  --app-action-hover: #333640;
+  --app-focus: #4657b4;
+  --app-shadow: #161b3326;
 }
 * {
   box-sizing: border-box;

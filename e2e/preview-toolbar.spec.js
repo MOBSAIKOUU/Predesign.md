@@ -9,6 +9,11 @@ for (const width of [1440, 1024, 844, 769, 390, 320]) {
     const controls = page.getByRole('group', { name: 'Preview view controls', exact: true });
     const labelBounds = await label.boundingBox();
     const controlsBounds = await controls.boundingBox();
+    const island = await page.getByRole('group', { name: 'Preview toolbar' }).boundingBox();
+    const canvas = await page.getByRole('group', { name: 'Preview canvas' }).boundingBox();
+    expect(island.width).toBeLessThanOrEqual(canvas.width - 12);
+    expect(Math.abs(island.x + island.width / 2 - canvas.x - canvas.width / 2)).toBeLessThan(1);
+    expect(island.y + island.height).toBeLessThanOrEqual(canvas.y);
     expect(
       Math.abs(
         labelBounds.y + labelBounds.height / 2 - controlsBounds.y - controlsBounds.height / 2,

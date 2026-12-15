@@ -6,7 +6,6 @@
   display: flex;
   flex-direction: column;
   background: var(--app-panel);
-  border-right: 1px solid var(--app-border);
 }
 .iconButton {
   display: inline-flex;
@@ -43,51 +42,56 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--app-border);
+  padding: 16px 16px 8px 24px;
 }
 .panelHeader h1 {
   margin: 0;
   margin-right: auto;
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.035em;
 }
 .styleChoices {
   display: grid;
   gap: 4px;
   min-width: 0;
   margin: 0;
-  padding: 16px;
+  padding: 12px 16px 8px;
   border: 0;
-  border-bottom: 1px solid var(--app-border);
 }
 .styleChoices legend {
   float: left;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 4px 8px;
-  color: var(--app-text-secondary);
-  font-size: 12px;
+  padding: 0 8px 8px;
+  color: var(--app-text);
+  font-size: 14px;
+  font-weight: 500;
 }
 .styleChoice {
   position: relative;
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
   align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 4px 8px;
-  border: 1px solid transparent;
-  border-radius: 8px;
+  gap: 10px;
+  min-height: 50px;
+  padding: 6px 8px;
+  border-radius: 10px;
   cursor: pointer;
 }
 .styleChoice:hover {
   background: var(--app-hover);
 }
 .styleChoice:has(input:checked) {
-  border-color: var(--app-border-strong);
   background: var(--app-selected);
+}
+.selectedMark {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  color: var(--app-selection-indicator);
+  pointer-events: none;
 }
 .styleChoice:has(input:focus-visible) {
   outline: 2px solid var(--app-focus);
@@ -106,8 +110,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1px solid var(--sample-accent);
-  border-radius: 3px;
+  border-radius: 5px;
   background: var(--sample-paper);
   color: var(--sample-ink);
   font-size: 15px;
@@ -119,7 +122,6 @@
   border-radius: 1px;
 }
 .styleSample[data-direction='brutalism'] {
-  border: 2px solid var(--sample-ink);
   background: var(--sample-accent);
 }
 .styleSample[data-direction='bento'] {
@@ -134,6 +136,7 @@
 }
 .choiceCaption strong {
   font-weight: 500;
+  padding-right: 18px;
 }
 .choiceCaption small {
   margin-top: 2px;
@@ -153,8 +156,6 @@
   .panel {
     width: 100%;
     flex: 0 0 clamp(180px, 40%, 340px);
-    border-right: 0;
-    border-bottom: 1px solid var(--app-border);
   }
   .panel[data-view='controls'] {
     flex: 1;
@@ -181,16 +182,15 @@
     gap: 4px;
     min-height: 44px;
     flex: 1;
-    border: 1px solid var(--app-border);
-    background: transparent;
+    border: 0;
+    background: var(--app-control);
     color: var(--app-text-secondary);
     border-radius: 8px;
     font-size: 12px;
   }
   .viewButton[aria-pressed='true'] {
     background: var(--app-selected);
-    color: var(--app-text);
-    border-color: var(--app-border-strong);
+    color: var(--app-selection-indicator);
   }
 
   .styleChoices {
@@ -199,9 +199,12 @@
   }
   .styleChoices legend {
     grid-column: 1 / -1;
+    padding: 0 0 4px;
+    font-size: 12px;
   }
   .styleChoice {
-    min-height: 46px;
+    min-height: 44px;
+    gap: 6px;
   }
   .styleSample {
     height: 28px;
@@ -224,6 +227,19 @@
   .choiceCaption small {
     display: none;
   }
+  .selectedMark {
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+  }
+}
+@media (min-width: 320px) and (max-width: 359px) {
+  .styleChoices {
+    padding-inline: 8px;
+  }
+  .choiceCaption strong {
+    font-size: 12px;
+  }
 }
 @media (max-width: 319px) {
   .styleChoices {
@@ -235,8 +251,6 @@
     width: 246px;
     flex: 0 0 246px;
     max-height: none;
-    border-right: 1px solid var(--app-border);
-    border-bottom: 0;
   }
 
   .panel[data-view='preview'] {
@@ -246,7 +260,6 @@
   .panel[data-view='preview'] .panelHeader {
     flex-wrap: wrap;
     padding: 4px;
-    border-bottom: 0;
   }
   .viewButton svg {
     transform: rotate(-90deg);

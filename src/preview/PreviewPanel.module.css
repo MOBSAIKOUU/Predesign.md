@@ -7,20 +7,6 @@
   min-height: 0;
   background: var(--app-background);
 }
-.layoutName {
-  display: block;
-  overflow: hidden;
-  color: var(--app-text);
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.dimensions {
-  color: var(--app-text-muted);
-  font-family: var(--app-font-mono);
-  font-size: 12px;
-  white-space: nowrap;
-}
 .frameArea {
   width: 100%;
   color: var(--preview-text);

@@ -8,7 +8,7 @@
   align-items: center;
   gap: 8px;
   background: var(--app-action-background);
-  border: 1px solid var(--app-action-background);
+  border: 0;
   border-radius: 8px;
   color: var(--app-action-text);
   padding: 0 16px;

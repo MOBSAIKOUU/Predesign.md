@@ -46,14 +46,14 @@ test('defaults dark even on a light OS, remembers switching, and preserves the p
   await expect(toggle).not.toBeChecked();
   await expect.poll(thumbOffset).toBeLessThan(0);
   await expect(page.locator('html')).toHaveAttribute('data-interface-theme', 'light');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 245, 245)');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(242, 243, 246)');
   expect(await previewAppearance(preview)).toEqual(previewBefore);
   const secondDownload = page.waitForEvent('download');
   await downloadButton.click();
   expect(readFileSync(await (await secondDownload).path(), 'utf8')).toBe(markdownBefore);
   await page.reload();
   await expect(toggle).toHaveAttribute('aria-checked', 'false');
-  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f5f5f5');
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#ffffff');
   await toggle.click();
   await page.reload();
   await expect(toggle).toBeChecked();
@@ -72,6 +72,7 @@ for (const width of [1440, 390, 320, 280]) {
       width,
     );
     const styleName = page.getByText('Neobrutalism', { exact: true });
+    await page.getByRole('radio', { name: 'Neobrutalism' }).check();
     expect(await styleName.evaluate((name) => name.scrollWidth - name.clientWidth)).toBe(0);
     await page.getByRole('combobox', { name: 'Preview layout' }).selectOption('platform');
     await page.getByRole('button', { name: 'Browse palettes' }).click();

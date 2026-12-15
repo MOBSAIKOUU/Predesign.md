@@ -1,7 +1,7 @@
 ﻿/** Presents global style choices before preview controls and reusable appearance settings. */
 import { useState } from 'react';
 import { fontOptions } from '../design/fontOptions';
-import { Undo2, ChevronUp, ChevronDown, RotateCcw } from 'lucide-react';
+import { Check, Undo2, ChevronUp, ChevronDown, RotateCcw } from 'lucide-react';
 import ShipbitsIcon from '../assets/shipbits/ShipbitsIcon';
 import { useDesignStore } from '../design/useDesignStore';
 import { styleDirections } from '../design/styleDirections';
@@ -48,6 +48,7 @@ function StyleChoices({ styleId, onChange }) {
             <strong>{direction.label}</strong>
             <small id={id + '-description'}>{direction.description}</small>
           </span>
+          {styleId === id && <Check className={styles.selectedMark} size={15} aria-hidden="true" />}
         </label>
       ))}
     </fieldset>
@@ -116,7 +117,7 @@ export default function DesignPanel() {
       data-editor-chrome
     >
       <div className={styles.panelHeader}>
-        <h1>Visual direction</h1>
+        <h1>Design Pallete</h1>
         {previousStyle && (
           <button
             type="button"

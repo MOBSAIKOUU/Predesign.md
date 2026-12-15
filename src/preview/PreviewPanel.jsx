@@ -57,12 +57,7 @@ export default function PreviewPanel() {
       <FitPreview
         key={preview.layoutId}
         width={layout.width + (layout.frame === 'ios' ? 16 : 2)}
-        toolbarStart={<strong className={styles.layoutName}>{layout.label}</strong>}
-        toolbarEnd={
-          <span className={styles.dimensions}>
-            {layout.width} × {layout.height}
-          </span>
-        }
+        layout={layout}
       >
         <div className={styles.frameArea} style={variables} ref={containerRef}>
           <PreviewFrame frameType={layout.frame}>

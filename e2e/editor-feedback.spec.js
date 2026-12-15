@@ -10,8 +10,33 @@ test('Help closes on Escape and outside clicks and returns keyboard focus', asyn
   await expect(help).toBeHidden();
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await page.getByRole('heading', { name: 'Visual direction' }).click();
+  await page.getByRole('heading', { name: 'Design Pallete' }).click();
   await expect(help).toBeHidden();
+});
+
+test('marks the active style and palette without card borders in either theme', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page.getByRole('radio', { name: 'Bento' }).check();
+  await page.getByRole('button', { name: 'Browse palettes' }).click();
+  const navy = page.getByRole('button', { name: 'Use Navy palette' });
+  await navy.click();
+  await page.mouse.move(0, 0);
+  const style = page.locator('label').filter({ has: page.getByRole('radio', { name: 'Bento' }) });
+  const slate = page.getByRole('button', { name: 'Use Slate palette' });
+  for (const theme of ['dark', 'light']) {
+    await expect(page.locator('html')).toHaveAttribute('data-interface-theme', theme);
+    await expect(style).toHaveCSS('border-width', '0px');
+    await expect(style).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(navy).toHaveCSS('border-width', '0px');
+    await expect(navy).toHaveAttribute('aria-pressed', 'true');
+    await expect(navy).not.toHaveCSS(
+      'background-color',
+      await slate.evaluate((el) => getComputedStyle(el).backgroundColor),
+    );
+    await page.getByRole('switch', { name: 'Dark mode' }).click();
+  }
 });
 
 test('undo recovers custom appearance without reverting the preview title', async ({ page }) => {

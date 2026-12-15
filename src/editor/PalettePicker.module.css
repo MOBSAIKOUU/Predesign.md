@@ -6,7 +6,6 @@
   display: flex;
   overflow: hidden;
   height: 24px;
-  border: 1px solid var(--app-border);
   border-radius: 4px;
 }
 .swatches > span {
@@ -19,8 +18,8 @@
   gap: 12px;
   width: 100%;
   padding: 8px 12px;
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
+  background: var(--app-control);
+  border: 0;
   border-radius: 8px;
   color: var(--app-text-secondary);
   font-size: 12px;
@@ -79,17 +78,17 @@
 .option {
   min-width: 0;
   text-align: left;
-  border: 1px solid var(--app-border);
+  border: 0;
   background: var(--app-control);
   border-radius: 8px;
   padding: 8px;
   color: var(--app-text-secondary);
 }
 .option:hover {
-  border-color: var(--app-text-subtle);
+  background: var(--app-hover);
 }
 .option[aria-pressed='true'] {
-  border-color: var(--app-selection-indicator);
+  color: var(--app-selection-indicator);
   background: var(--app-selected);
 }
 .option > span:last-child {
@@ -104,7 +103,6 @@
 
 .browse:hover {
   background: var(--app-hover);
-  border-color: var(--app-border-strong);
 }
 .browse > svg {
   transition: transform var(--app-feedback-duration) var(--app-ease);

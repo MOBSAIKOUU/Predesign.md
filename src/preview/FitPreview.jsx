@@ -1,13 +1,14 @@
 /** Fits the frame with room for its shadow and provides independent zoom controls with native scrolling for enlarged views. */
 import { useLayoutEffect, useRef, useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { ChevronDown, Minus, Monitor, Plus, Smartphone } from 'lucide-react';
 import usePreviewWheelZoom from './usePreviewWheelZoom';
 import styles from './FitPreview.module.css';
 
 const maximumShadowSpace = 32;
 const zoomLevels = [0.1, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
 
-export default function FitPreview({ children, width, toolbarStart, toolbarEnd }) {
+export default function FitPreview({ children, width, layout }) {
+  const Device = layout.frame === 'ios' ? Smartphone : Monitor;
   const viewportRef = useRef(null);
   const contentRef = useRef(null);
   const [measurements, setMeasurements] = useState({ width: 0, height: 0, contentHeight: 0 });
@@ -78,8 +79,17 @@ export default function FitPreview({ children, width, toolbarStart, toolbarEnd }
 
   return (
     <div className={styles.viewer}>
-      <div className={styles.toolbar} data-editor-chrome>
-        <div className={styles.toolbarStart}>{toolbarStart}</div>
+      <div className={styles.toolbar} data-editor-chrome role="group" aria-label="Preview toolbar">
+        <div
+          className={styles.layout}
+          title={`${layout.label} · ${layout.width} × ${layout.height}`}
+        >
+          <Device size={16} aria-hidden="true" />
+          <strong>{layout.label}</strong>
+          <span>
+            {layout.width} × {layout.height}
+          </span>
+        </div>
         <div className={styles.controls} role="group" aria-label="Preview view controls">
           <button
             type="button"
@@ -88,24 +98,28 @@ export default function FitPreview({ children, width, toolbarStart, toolbarEnd }
             disabled={smallerZoom === undefined}
             onClick={() => changeZoom(smallerZoom)}
           >
-            <Minus size={13} />
+            <Minus size={16} />
           </button>
-          <select
-            aria-label="Preview zoom"
-            title="Ctrl/⌘ + scroll to zoom"
-            value={zoom ?? 'fit'}
-            onChange={(event) =>
-              event.target.value === 'fit' ? fitPreview() : changeZoom(Number(event.target.value))
-            }
-          >
-            <option value="fit">Fit ({Math.round(fitScale * 100)}%)</option>
-            {customZoom && <option value={zoom}>{Math.round(zoom * 100)}%</option>}
-            {zoomLevels.map((level) => (
-              <option key={level} value={level}>
-                {level * 100}%
-              </option>
-            ))}
-          </select>
+          <div className={styles.zoom}>
+            <span aria-hidden="true">{Math.round(scale * 100)}%</span>
+            <ChevronDown size={13} aria-hidden="true" />
+            <select
+              aria-label="Preview zoom"
+              title="Ctrl/⌘ + scroll to zoom"
+              value={zoom ?? 'fit'}
+              onChange={(event) =>
+                event.target.value === 'fit' ? fitPreview() : changeZoom(Number(event.target.value))
+              }
+            >
+              <option value="fit">Fit ({Math.round(fitScale * 100)}%)</option>
+              {customZoom && <option value={zoom}>{Math.round(zoom * 100)}%</option>}
+              {zoomLevels.map((level) => (
+                <option key={level} value={level}>
+                  {level * 100}%
+                </option>
+              ))}
+            </select>
+          </div>
           <button
             type="button"
             aria-label="Zoom in"
@@ -113,7 +127,7 @@ export default function FitPreview({ children, width, toolbarStart, toolbarEnd }
             disabled={largerZoom === undefined}
             onClick={() => changeZoom(largerZoom)}
           >
-            <Plus size={13} />
+            <Plus size={16} />
           </button>
           <button
             type="button"
@@ -124,7 +138,6 @@ export default function FitPreview({ children, width, toolbarStart, toolbarEnd }
             Fit
           </button>
         </div>
-        <div className={styles.toolbarEnd}>{toolbarEnd}</div>
       </div>
       <div
         ref={viewportRef}

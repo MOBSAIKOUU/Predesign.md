@@ -1,4 +1,4 @@
-/* Aligns the preview label and zoom controls in one fixed toolbar above a bounded, scrollable canvas. */
+/* Keep the pill outside the scroll area so panning never hides the controls. */
 .viewer {
   display: flex;
   flex-direction: column;
@@ -9,54 +9,179 @@
   container-type: inline-size;
 }
 .toolbar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  min-height: 64px;
-  padding: 12px 24px;
+  align-self: center;
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  display: flex;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--app-border);
-  background: var(--app-background);
+  align-items: center;
+  gap: 16px;
+  max-width: calc(100% - 16px);
+  margin-top: 18px;
+  padding: 6px 7px 6px 18px;
+  border-radius: 999px;
+  color-scheme: dark;
+  color: #f7f8fc;
+  font-size: 13px;
+  white-space: nowrap;
 }
-.toolbarStart {
-  min-width: 0;
+/* Only the shell grows. Keep the hit targets and fit measurements stable. */
+.toolbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #08090b;
+  border-radius: inherit;
+  box-shadow:
+    0 4px 14px #0002,
+    0 1px 3px #0002;
+  transition:
+    inset var(--app-reveal-duration) cubic-bezier(0.2, 0.9, 0.35, 1.25),
+    box-shadow var(--app-reveal-duration) var(--app-ease);
 }
-.toolbarEnd {
-  justify-self: end;
+.toolbar:is(:hover, :focus-within)::before {
+  inset: -3px -6px;
+  box-shadow:
+    0 8px 24px #0003,
+    0 2px 5px #0002;
 }
-.controls {
+.layout,
+.controls,
+.zoom {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  flex-shrink: 0;
+}
+.layout {
+  gap: 10px;
+  min-width: 0;
+}
+.layout strong {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.layout svg,
+.layout span {
+  color: #b2b6c3;
+}
+.layout span {
+  font: 12px var(--app-font-mono);
+}
+.controls {
+  gap: 2px;
+}
+.controls::before {
+  content: '';
+  width: 1px;
+  height: 18px;
+  margin-right: 6px;
+  background: #ffffff36;
 }
 .controls button,
-.controls select {
-  height: 32px;
-  border: 1px solid var(--app-border);
-  border-radius: 8px;
-  background: var(--app-header);
-  color: var(--app-text-secondary);
-  font-size: 12px;
-  font-variant-numeric: tabular-nums;
+.zoom {
+  justify-content: center;
+  height: 34px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
 }
 .controls button {
-  display: grid;
-  place-items: center;
-  min-width: 32px;
-  padding: 0 8px;
-}
-.controls button:hover:not(:disabled) {
-  background: var(--app-hover);
+  display: flex;
+  align-items: center;
+  min-width: 34px;
+  padding: 0;
 }
 .controls button:disabled {
   opacity: 0.4;
 }
-.controls select {
-  min-width: 100px;
-  padding: 0 8px;
+.controls button[aria-pressed] {
+  min-width: 48px;
+  margin-left: 4px;
+  background: #292a30;
+  font-weight: 600;
+}
+.controls button:hover:not(:disabled),
+.zoom:hover {
+  background: #35363d;
+}
+.controls button[aria-pressed='true'] {
+  background: #f4f5fa;
+  color: #15161a;
+}
+.controls button:focus-visible,
+.zoom:has(:focus-visible) {
+  outline: 2px solid #bac7ff;
+  outline-offset: 2px;
+}
+.zoom {
+  position: relative;
+  width: 68px;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.zoom select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+@media (max-height: 600px) {
+  .toolbar {
+    margin-top: 8px;
+    padding-block: 3px;
+  }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .toolbar {
+    margin-top: 8px;
+    padding-block: 2px;
+  }
+  .controls button,
+  .zoom {
+    min-width: 44px;
+    height: 44px;
+  }
+}
+@container (max-width: 520px) {
+  .layout span {
+    display: none;
+  }
+  .toolbar {
+    gap: 10px;
+    padding-inline: 14px 4px;
+    font-size: 12px;
+  }
+  .controls {
+    gap: 0;
+  }
+  .controls::before {
+    margin-right: 0;
+  }
+  .controls button[aria-pressed] {
+    min-width: 44px;
+    margin-left: 0;
+  }
+  .zoom {
+    width: 60px;
+  }
+}
+@container (max-width: 359px) {
+  .layout svg {
+    display: none;
+  }
+}
+@container (max-width: 315px) {
+  .layout svg {
+    display: block;
+  }
+  .layout strong {
+    display: none;
+  }
 }
 .viewport {
   position: relative;
@@ -75,66 +200,4 @@
 .content {
   position: absolute;
   transform-origin: top left;
-}
-@container (max-width: 700px) {
-  .toolbar {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 8px;
-    padding-inline: 12px;
-  }
-  .toolbarEnd {
-    display: none;
-  }
-}
-@container (max-width: 360px) {
-  .controls button {
-    min-width: 28px;
-    padding-inline: 6px;
-  }
-  .controls select {
-    min-width: 90px;
-    padding-inline: 4px;
-  }
-}
-@media (max-height: 600px) {
-  .toolbar {
-    min-height: 48px;
-    padding-block: 8px;
-  }
-}
-.controls button[aria-pressed='true'] {
-  background: var(--app-selected);
-  color: var(--app-text);
-  border-color: var(--app-selection-indicator);
-}
-@media (pointer: coarse), (max-width: 760px) {
-  .toolbar {
-    padding: 6px 8px;
-    min-height: 56px;
-  }
-  .controls button,
-  .controls select {
-    height: 44px;
-  }
-  .controls button {
-    min-width: 44px;
-  }
-  .controls select {
-    width: 88px;
-    min-width: 0;
-    padding-inline: 4px;
-  }
-}
-@container (max-width:340px) {
-  .controls {
-    gap: 2px;
-  }
-  .controls select {
-    width: 82px;
-  }
-  .toolbar {
-    padding-inline: 4px;
-    font-size: 12px;
-    gap: 6px;
-  }
 }

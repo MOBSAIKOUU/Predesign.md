@@ -1,8 +1,6 @@
 ﻿/* Groups motion settings and temporary playback controls within the existing look-and-feel section. */
 .controls {
   margin-top: 24px;
-  padding-top: 24px;
-  border-top: 1px solid var(--app-border);
 }
 .heading {
   display: flex;
@@ -38,7 +36,7 @@
   flex: 1;
   min-height: 36px;
   padding: 8px;
-  border: 1px solid var(--app-border);
+  border: 0;
   border-radius: 8px;
   background: var(--app-control);
   color: var(--app-text-secondary);

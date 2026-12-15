@@ -12,7 +12,7 @@ export function readInterfaceTheme() {
 export function applyInterfaceTheme(theme) {
   document.documentElement.dataset.interfaceTheme = theme;
   const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (themeColor) themeColor.content = theme === 'light' ? '#f5f5f5' : '#141414';
+  if (themeColor) themeColor.content = theme === 'light' ? '#ffffff' : '#1b1c20';
 }
 
 export function saveInterfaceTheme(theme) {

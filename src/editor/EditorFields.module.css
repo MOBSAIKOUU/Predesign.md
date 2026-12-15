@@ -1,7 +1,9 @@
 /* Shared controls respond to the width of the editor rail. */
 .section {
-  padding: 24px;
-  border-bottom: 1px solid var(--app-border);
+  padding: 20px 24px 8px;
+}
+.section:last-child {
+  padding-bottom: 24px;
 }
 .sectionTitle {
   display: flex;
@@ -38,7 +40,7 @@
   align-items: center;
   gap: 8px;
   padding: 8px;
-  border: 1px solid var(--app-border);
+  border: 0;
   background: var(--app-control);
   border-radius: 8px;
   margin-top: 8px;
@@ -59,7 +61,7 @@
   padding: 0;
 }
 .colorValue input[type='color']::-webkit-color-swatch {
-  border: 1px solid var(--app-border);
+  border: 0;
   border-radius: 4px;
 }
 .colorValue input[type='text'] {
@@ -85,7 +87,7 @@
   width: 100%;
   margin-top: 8px;
   padding: 8px 12px;
-  border: 1px solid var(--app-border);
+  border: 0;
   border-radius: 8px;
   background: var(--app-control);
   color: var(--app-text-secondary);
@@ -168,7 +170,7 @@
     max-height: min(460px, 60dvh);
     margin-block: 6px;
     padding: 4px;
-    border: 1px solid var(--app-border-strong);
+    border: 0;
     border-radius: 10px;
     background: var(--app-surface);
     box-shadow: 0 8px 24px var(--app-shadow);
@@ -214,9 +216,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   margin-top: 4px;
-}
-.colorValue:focus-within {
-  border-color: var(--app-focus);
 }
 .advanced {
   margin-top: 16px;
