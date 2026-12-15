@@ -43,13 +43,23 @@ export const fontOptions = {
     group: 'Bundled sans serif',
     family: '"Open Sans Variable", Arial, sans-serif',
   },
-  lato: { label: 'Lato', group: 'Bundled sans serif', family: 'Lato, Arial, sans-serif' },
+  lato: {
+    label: 'Lato',
+    group: 'Bundled sans serif',
+    family: 'Lato, Arial, sans-serif',
+    headingWeight: 700,
+  },
   montserrat: {
     label: 'Montserrat',
     group: 'Bundled sans serif',
     family: '"Montserrat Variable", Arial, sans-serif',
   },
-  poppins: { label: 'Poppins', group: 'Bundled sans serif', family: 'Poppins, Arial, sans-serif' },
+  poppins: {
+    label: 'Poppins',
+    group: 'Bundled sans serif',
+    family: 'Poppins, Arial, sans-serif',
+    headingWeight: 600,
+  },
   merriweather: {
     label: 'Merriweather',
     group: 'Bundled serif & mono',

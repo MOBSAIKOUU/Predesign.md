@@ -39,6 +39,7 @@ export default function PreviewPanel() {
     '--preview-body-family': style.bodyFamily,
     '--preview-font-size': systemStyles.baseFontSize + 'px',
     '--preview-title-size': style.titleSize + 'px',
+    '--preview-narrow-title-size': style.narrowTitleSize + 'px',
     '--preview-title-weight': style.type.weight,
     '--preview-title-leading': style.type.lineHeight,
     '--preview-title-tracking': style.type.tracking,

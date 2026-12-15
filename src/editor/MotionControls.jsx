@@ -1,4 +1,4 @@
-/** Chooses one exported entrance effect; playback controls affect this preview only. */
+/** Chooses and replays an entrance effect in the preview. */
 import { Pause, Play, RotateCcw } from 'lucide-react';
 import { motionProfiles, resolveMotion } from '../motion/motionProfiles';
 import useReducedMotion from '../motion/useReducedMotion';
@@ -27,7 +27,7 @@ export default function MotionControls({
     <div className={styles.controls}>
       <div className={styles.heading}>
         <h3>Preview motion</h3>
-        <span>Included in .md</span>
+        <span>Preview only</span>
       </div>
       <label className={fields.field}>
         <span className={fields.fieldLabel}>Motion effect</span>

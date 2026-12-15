@@ -1,4 +1,4 @@
-/** Shared finite entrance recipes used by both the live preview and exported brief. */
+/** Entrance effects for the live preview. */
 const easing = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
 
 export const motionProfiles = {

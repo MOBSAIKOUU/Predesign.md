@@ -63,6 +63,9 @@
 }
 .styleChoices legend {
   float: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 0 4px 8px;
   color: var(--app-text-secondary);
   font-size: 12px;

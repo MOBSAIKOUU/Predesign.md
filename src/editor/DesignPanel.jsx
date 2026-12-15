@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { fontOptions } from '../design/fontOptions';
 import { Undo2, ChevronUp, ChevronDown, RotateCcw } from 'lucide-react';
+import ShipbitsIcon from '../assets/shipbits/ShipbitsIcon';
 import { useDesignStore } from '../design/useDesignStore';
 import { styleDirections } from '../design/styleDirections';
 import { defaultPreviewTitle, previewTitleLimit } from '../design/styleDocument';
@@ -14,7 +15,10 @@ import styles from './DesignPanel.module.css';
 function StyleChoices({ styleId, onChange }) {
   return (
     <fieldset className={styles.styleChoices}>
-      <legend>UI style</legend>
+      <legend>
+        <ShipbitsIcon name="pen" />
+        UI style
+      </legend>
       {Object.entries(styleDirections).map(([id, direction]) => (
         <label key={id} className={styles.styleChoice}>
           <input
@@ -54,7 +58,10 @@ function PreviewSettings({ preview, onLayoutChange, onTitleChange }) {
   return (
     <section className={fields.section} aria-labelledby="preview-settings-heading">
       <div className={fields.sectionTitle}>
-        <h2 id="preview-settings-heading">Preview</h2>
+        <h2 id="preview-settings-heading">
+          <ShipbitsIcon name="image" />
+          Preview
+        </h2>
       </div>
       <label className={fields.field}>
         <span className={fields.fieldLabel}>Preview layout</span>

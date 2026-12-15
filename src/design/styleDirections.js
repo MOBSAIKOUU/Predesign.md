@@ -20,14 +20,11 @@ export const styleDirections = {
     space: { gap: 24, inset: 32, padding: 16 },
     border: 1,
     shadow: 'surfaceShadow',
+    surfaceUse: 'Media backgrounds. Keep supporting rows on Background.',
     layout:
-      'Lead with one left-aligned reading column. Use space and type size to separate groups, with a thin rule only where the boundary would otherwise be unclear.',
-    components:
-      'Give the primary action a solid fill. Style secondary actions like text links while retaining their button or link semantics. Leave supporting rows unboxed. Let wide tables or media extend beyond the reading column when needed.',
+      'Center a narrow reading column. Align headings, paragraphs and supporting rows to its left edge. Let wide tables or media extend beyond it when needed.',
     responsive:
-      'Avoid nested panels and decorative backgrounds. On small screens, reduce the outer inset before shrinking the text.',
-    visualCheck:
-      'The heading, first paragraph and supporting rows share a starting edge. The main action is easy to find without a surrounding card.',
+      'On narrow screens, reduce the outer margins first and stack related groups in reading order.',
   },
   editorial: {
     label: 'Editorial',
@@ -46,14 +43,13 @@ export const styleDirections = {
     space: { gap: 28, inset: 36, padding: 20 },
     border: 1,
     shadow: 'surfaceShadow',
+    surfaceUse: 'Base for media tints. Keep reading columns on Background.',
+    textUse:
+      'Headings, body copy and labels on Background or Surface. Also use for navigation and headline rules.',
     layout:
-      'Give the lead headline the strongest change in scale. Pair a wide reading column with a narrower column for related context only when the content warrants it.',
-    components:
-      'Use a horizontal rule to introduce a section. Keep captions close to their media and secondary actions inline with the text they affect.',
+      'Let the headline span the reading area. Give the main story a wide column and place related notes in a narrower one when present. Keep captions with their media.',
     responsive:
-      'Avoid a grid of equally prominent stories. On narrow screens, move supporting notes after their related passage and let headlines wrap.',
-    visualCheck:
-      'The lead is clear before you read the copy. Rules and type scale still separate sections when the columns stack.',
+      'On narrow screens, use one column and move each note below the passage it explains.',
   },
   utilitarian: {
     label: 'Utilitarian',
@@ -77,14 +73,12 @@ export const styleDirections = {
     space: { gap: 16, inset: 28, padding: 16 },
     border: 1,
     shadow: 'surfaceShadow',
+    surfaceUse: 'Navigation, heading area and data panels.',
+    paddedGroup: 'data panels',
     layout:
-      'Put the working controls next to the content they change. Align labels, values and actions in stable columns so users can compare rows at a glance.',
-    components:
-      'Use consistent control heights, visible row separators and tabular figures for comparable numbers. Keep the current selection distinct from hover and keyboard focus.',
+      'Keep controls beside the content they change. Align labels, values and actions in stable columns so readers can compare rows.',
     responsive:
-      'Avoid oversized introductions and separate cards for every field. When space runs out, stack each label with its value and keep its action nearby.',
-    visualCheck:
-      'A user can scan down one column, identify the selected item and act on it without losing the row context.',
+      'On narrow screens, stack each label with its value and keep its action in the same group.',
   },
   brutalism: {
     label: 'Neobrutalism',
@@ -103,14 +97,12 @@ export const styleDirections = {
     space: { gap: 24, inset: 32, padding: 24 },
     border: 2,
     shadow: 'hardShadow',
+    surfaceUse: 'Outlined panels and secondary action fills.',
+    paddedGroup: 'outlined panels',
     layout:
-      'Anchor the composition with a bold heading and one dominant outlined block. Use smaller bounded groups for supporting content.',
-    components:
-      'Carry the same outline weight across panels and buttons. Fill the primary action with Accent and secondary actions with Surface. Keep pressed and focused controls visibly distinct.',
+      'Anchor the layout with a bold heading and one dominant block. Place smaller supporting blocks alongside it, with clear space between outlines.',
     responsive:
-      'Avoid gradients, blurred elevation and decorative stickers. Stack blocks by priority on narrow screens and leave room for the outlines.',
-    visualCheck:
-      'The primary block and action stand out by weight and fill. Outlines stay visible at the edges and controls remain distinct without relying on shadows.',
+      'On narrow screens, stack blocks by priority and keep their outlines inside the margins.',
   },
   bento: {
     label: 'Bento',
@@ -128,14 +120,12 @@ export const styleDirections = {
     space: { gap: 16, inset: 28, padding: 20 },
     border: 1,
     shadow: 'surfaceShadow',
+    surfaceUse: 'Navigation, heading tile and supporting tiles.',
+    paddedGroup: 'tiles',
     layout:
-      'Build a mixed-span grid around the most important task or content. Give it the largest tile. Group related supporting information into smaller tiles with shared edges.',
-    components:
-      'Keep gutters consistent and align content to the same inner inset. Put each action in the tile it affects. Let a long form or table span the available width.',
+      'When content forms distinct groups, use a mixed-span grid. Give the primary task the largest tile. Align smaller tiles to the same grid and keep each action with its content.',
     responsive:
-      'Avoid equal-size card walls, tiles inside tiles and filler added to complete a row. Collapse to one column in reading order when a tile becomes too narrow for its content.',
-    visualCheck:
-      'Tile size reflects priority. Each tile has one clear purpose, and keyboard order follows the visible sequence after the grid stacks.',
+      'Let wide forms or tables span the grid. Switch to one column in reading order when tiles become too narrow.',
   },
 };
 
@@ -154,16 +144,22 @@ export function resolveStyle(styleId, systemStyles) {
   const direction = styleDirections[styleId];
   const appearance = getAppearanceTokens(systemStyles);
   const densityOffset = systemStyles.density === 'compact' ? -4 : 0;
+  const titleSize = Math.round(systemStyles.baseFontSize * direction.type.scale);
   return {
     ...direction,
     ...appearance,
+    type: {
+      ...direction.type,
+      weight: fontOptions[systemStyles.fontFamily].headingWeight ?? direction.type.weight,
+    },
     bodyFamily: direction.bodyFont ? fontOptions[direction.bodyFont].family : appearance.fontFamily,
     bodyLabel: direction.bodyFont ? fontOptions[direction.bodyFont].label : appearance.fontLabel,
     space: Object.fromEntries(
       Object.entries(direction.space).map(([name, value]) => [name, value + densityOffset]),
     ),
     surfaceShadow: appearance.shadows[direction.shadow],
-    titleSize: Math.round(systemStyles.baseFontSize * direction.type.scale),
+    titleSize,
+    narrowTitleSize: (titleSize * 64) / 100,
     controlRadius: Math.min(systemStyles.cornerRadius, 10),
   };
 }

@@ -683,7 +683,7 @@
   padding-inline: min(var(--preview-inset), 22px);
 }
 .skeleton[data-preview-layout='mobile'] .heading h2 {
-  font-size: calc(var(--preview-title-size) * 0.64);
+  font-size: var(--preview-narrow-title-size);
 }
 .mobileContent {
   flex: 1;

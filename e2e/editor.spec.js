@@ -1,5 +1,65 @@
 ﻿/** Exercises the editor's keyboard controls, bundled typefaces, and local persistence. */
 import { expect, test } from '@playwright/test';
+import { fontOptions } from '../src/design/fontOptions.js';
+
+test('previews each family before selection and keeps the chosen font on the closed picker', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const picker = page.getByRole('combobox', { name: 'Display typeface' });
+  const title = page.locator('[data-preview-layout] h2');
+  await picker.click();
+  const options = picker.getByRole('option');
+  await expect(options).toHaveCount(Object.keys(fontOptions).length);
+  for (const { label, family, group } of Object.values(fontOptions)) {
+    const option = page.getByRole('option', { name: label, exact: true });
+    const rendered = await option.evaluate((el) => getComputedStyle(el).fontFamily);
+    expect(rendered.replaceAll('"', ''), label).toBe(family.replaceAll('"', ''));
+    if (group.startsWith('Bundled')) {
+      const loaded = await option.evaluate(async (el) => {
+        await document.fonts.ready;
+        const style = getComputedStyle(el);
+        return document.fonts.check(
+          `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`,
+          el.textContent,
+        );
+      });
+      expect(loaded, label).toBe(true);
+    }
+  }
+  await page.getByRole('option', { name: 'Playfair Display' }).hover();
+  await expect(title).toHaveCSS('font-family', /Inter Variable/);
+  await page.keyboard.press('Escape');
+  await expect(picker).toHaveCSS('font-family', /Inter Variable/);
+  await picker.click();
+  await page.getByRole('option', { name: 'JetBrains Mono' }).click();
+  await expect(picker).toHaveCSS('font-family', /JetBrains Mono Variable/);
+  await expect(title).toHaveCSS('font-family', /JetBrains Mono Variable/);
+});
+
+test('offers styled font choices on phones without customizable select menus', async ({ page }) => {
+  await page.addInitScript(() => {
+    const supports = CSS.supports.bind(CSS);
+    CSS.supports = (...args) => !args.join(' ').includes('base-select') && supports(...args);
+  });
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  const picker = page.getByRole('button', { name: /Display typeface/ });
+  await picker.click();
+  const option = page.getByRole('button', { name: 'Playfair Display', exact: true });
+  await expect(option).toHaveCSS('font-family', /Playfair Display Variable/);
+  await option.press('Escape');
+  await expect(picker).toBeFocused();
+  await expect(picker).toHaveText('Inter');
+  await picker.click();
+  await option.click();
+  await expect(option).toBeHidden();
+  await expect(picker).toHaveCSS('font-family', /Playfair Display Variable/);
+  await expect(page.locator('[data-preview-layout] h2')).toHaveCSS(
+    'font-family',
+    /Playfair Display Variable/,
+  );
+});
 
 test('selects styles with the keyboard and keeps the title when a layout is changed', async ({
   page,

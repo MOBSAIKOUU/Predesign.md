@@ -31,9 +31,20 @@ test('defaults dark even on a light OS, remembers switching, and preserves the p
   await downloadButton.click();
   const markdownBefore = readFileSync(await (await firstDownload).path(), 'utf8');
 
-  const toggle = page.getByRole('button', { name: 'Switch to light mode' });
+  const toggle = page.getByRole('switch', { name: 'Dark mode' });
+  await expect(toggle).toBeChecked();
+  const switchIcon = toggle.locator('svg[data-jiggicon="toggle-left"]');
+  const thumbOffset = () =>
+    switchIcon.evaluate((icon) => {
+      const track = icon.getBoundingClientRect();
+      const thumb = icon.querySelector('[data-rig-layer="1"]').getBoundingClientRect();
+      return thumb.x + thumb.width / 2 - (track.x + track.width / 2);
+    });
+  await expect.poll(thumbOffset).toBeGreaterThan(0);
   await toggle.focus();
   await page.keyboard.press('Enter');
+  await expect(toggle).not.toBeChecked();
+  await expect.poll(thumbOffset).toBeLessThan(0);
   await expect(page.locator('html')).toHaveAttribute('data-interface-theme', 'light');
   await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 245, 245)');
   expect(await previewAppearance(preview)).toEqual(previewBefore);
@@ -41,19 +52,20 @@ test('defaults dark even on a light OS, remembers switching, and preserves the p
   await downloadButton.click();
   expect(readFileSync(await (await secondDownload).path(), 'utf8')).toBe(markdownBefore);
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Switch to dark mode' })).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-checked', 'false');
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#f5f5f5');
-  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await toggle.click();
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Switch to light mode' })).toBeVisible();
+  await expect(toggle).toBeChecked();
 });
 
 for (const width of [1440, 390, 320, 280]) {
   test(`supports light-mode controls without header overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Switch to light mode' }).click();
-    const toggle = page.getByRole('button', { name: 'Switch to dark mode' });
+    const toggle = page.getByRole('switch', { name: 'Dark mode' });
+    await toggle.click();
+    await expect(toggle).not.toBeChecked();
     await expect(toggle).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole('button', { name: /Download/ })).toBeInViewport({ ratio: 1 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -69,6 +81,33 @@ for (const width of [1440, 390, 320, 280]) {
   });
 }
 
+test('loads decorative icons locally and keeps the preview lock independent of the editor theme', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const editorIcons = page.locator('summary img, legend img, aside h2 img');
+  const lock = page.getByLabel('macOS preview frame').locator('img');
+  await expect(editorIcons).toHaveCount(4);
+  await expect(lock).toHaveCount(1);
+  for (const icon of [...(await editorIcons.all()), lock]) {
+    await expect(icon).toBeVisible();
+    await expect(icon).toHaveAttribute('alt', '');
+    expect(
+      await icon.evaluate(
+        (img) =>
+          img.naturalWidth > 0 &&
+          (img.src.startsWith('data:image/svg+xml') || new URL(img.src).origin === location.origin),
+      ),
+    ).toBe(true);
+  }
+  const filter = (icon) => icon.evaluate((img) => getComputedStyle(img).filter);
+  const dark = await filter(editorIcons.first());
+  const frame = await filter(lock);
+  await page.getByRole('switch', { name: 'Dark mode' }).click();
+  expect(await filter(lock)).toBe(frame);
+  expect(await filter(editorIcons.first())).not.toBe(dark);
+});
+
 test('loads both supplied logo variants and all dark-logo favicon assets', async ({
   page,
   request,
@@ -77,7 +116,7 @@ test('loads both supplied logo variants and all dark-logo favicon assets', async
   const logo = page.getByRole('img', { name: 'Predesign.md logo' });
   const darkSource = await logo.getAttribute('src');
   expect(await logo.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
-  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await page.getByRole('switch', { name: 'Dark mode' }).click();
   await expect(logo).not.toHaveAttribute('src', darkSource);
   await expect
     .poll(() => logo.evaluate((image) => image.complete && image.naturalWidth > 0))

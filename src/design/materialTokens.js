@@ -1,4 +1,4 @@
-/** Resolves material shadows once so the preview and exported brief use identical values. */
+/** Resolves the preview's soft and hard shadows. */
 const shadows = { none: 'none', soft: '0 1px 3px #00000003', elevated: '0 5px 15px #00000012' };
 
 export function getMaterialTokens(theme) {

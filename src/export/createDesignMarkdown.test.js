@@ -1,101 +1,121 @@
-﻿/** Checks the portable brief against changes to presentation, preview, motion, and saved input. */
+/** Checks the downloaded brief's scope, type hierarchy, color assignments and layout choices. */
 import { expect, it } from 'vitest';
 import { colorPalettes } from '../design/colorPalettes';
 import { fontOptions } from '../design/fontOptions';
 import { styleIds } from '../design/styleDirections';
 import { createStyleDocument } from '../design/styleDocument';
+import { previewLayouts } from '../preview/previewLayouts';
 import { createDesignMarkdown } from './createDesignMarkdown';
 
-it('writes configured style values and matching layout guidance', () => {
-  const document = createStyleDocument('bento');
-  Object.assign(document.systemStyles, {
-    primaryColor: '#123456',
-    density: 'compact',
-    shadow: 'none',
-    fontFamily: 'merriweather',
-    cornerRadius: 23,
-  });
-  const markdown = createDesignMarkdown(document);
-  expect(markdown).toContain('# Bento UI style brief');
-  expect(markdown).toContain('| Accent | #123456 |');
-  expect(markdown).toContain('| Text on accent | #ffffff |');
-  expect(markdown).toContain('Merriweather');
-  expect(markdown).toContain('Use 12px between related groups');
-  expect(markdown).toContain('23px surface radius, a 10px control radius');
-  expect(markdown).toContain('Draw dividers and horizontal rules with square ends.');
-  expect(markdown).toContain('Surface shadow: `none`.');
-  expect(markdown).toContain('mixed-span grid');
-});
-
-it('keeps authored title text and preview geometry out of the brief', () => {
-  const before = createStyleDocument('editorial');
-  const after = {
-    ...before,
-    preview: { layoutId: 'mobile', title: '# Literal preview title <script>' },
-  };
-  const markdown = createDesignMarkdown(after);
-  expect(markdown).toBe(createDesignMarkdown(before));
-  expect(markdown).not.toMatch(/<script>|literal preview title|mobile app|guidance packs/i);
-});
-
-it('describes selected motion and accounts for reduced motion', () => {
-  const document = createStyleDocument();
-  expect(createDesignMarkdown(document)).toContain('Show content immediately.');
-  document.motion = { profileId: 'slide', intensity: 'subtle', speed: 'standard' };
-  const markdown = createDesignMarkdown(document);
-  expect(markdown).toContain('320ms');
-  expect(markdown).toContain('8px below the resting position');
-  expect(markdown).toContain('reduced motion');
-});
-
-it('rejects an invalid saved appearance before exporting', () => {
-  const document = createStyleDocument();
-  document.systemStyles.primaryColor = 'invalid';
-  expect(() => createDesignMarkdown(document)).toThrow();
-});
-const signatures = {
-  minimalism: [
-    'one left-aligned reading column',
-    'Leave supporting rows unboxed',
-    'share a starting edge',
-  ],
-  editorial: ['lead headline', 'Keep captions close', 'Rules and type scale'],
-  utilitarian: ['stable columns', 'tabular figures', 'row context'],
-  brutalism: ['dominant outlined block', 'outline weight', 'Outlines stay visible'],
-  bento: ['mixed-span grid', 'largest tile', 'Tile size reflects priority'],
-};
-
-it.each(styleIds)('gives %s a distinct hierarchy, component rule and visual check', (id) => {
-  const md = createDesignMarkdown(createStyleDocument(id));
-  for (const [other, phrases] of Object.entries(signatures)) {
-    for (const phrase of phrases) expect(md.includes(phrase)).toBe(other === id);
-  }
-  expect(md.indexOf('## Visual direction')).toBeLessThan(md.indexOf('## Typography'));
-  expect(md).toContain('Scope overrides to the requested UI');
-  expect(md).toContain('take precedence over style defaults');
-  expect(md).toContain('Preserve navigation');
-  expect(md).toContain('what you verified');
-});
-
-it('respects dark colors, custom typography and disabled shadows across styles', () => {
-  const graphite = colorPalettes.find((p) => p.id === 'graphite');
-  for (const id of styleIds) {
-    const doc = createStyleDocument(id);
-    Object.assign(doc.systemStyles, graphite.colors, {
-      fontFamily: 'merriweather',
-      shadow: 'none',
-    });
-    const md = createDesignMarkdown(doc);
-    expect(md).toContain('**Merriweather**');
-    expect(md).toContain('| Background | #252321 |');
-    expect(md).toContain('Surface shadow: `none`');
-    expect(md).not.toMatch(
-      /pale surfaces|sans-serif headings|dark outlines|unblurred offset|Contrast exception/,
+function colorRows(markdown) {
+  return markdown
+    .split('\n')
+    .filter((line) => line.startsWith('| ') && line.includes('#'))
+    .map((line) =>
+      line
+        .split('|')
+        .slice(1, -1)
+        .map((cell) => cell.trim()),
     );
+}
+
+it.each(styleIds)('limits %s to reusable visual guidance for planned and existing pages', (id) => {
+  const md = createDesignMarkdown(createStyleDocument(id));
+  expect(md.match(/^## .+$/gm)).toEqual(['## Typography', '## Color roles', '## Layout']);
+  expect(md).toMatch(/planned.*existing/i);
+  expect(md).not.toMatch(
+    /implementation|run .*checks|report|motion|animation|shadow|radius|1040|326px|undefined|\bNaN/i,
+  );
+});
+
+it.each(styleIds)('keeps %s independent of preview content, geometry and effects', (id) => {
+  const doc = createStyleDocument(id);
+  const original = createDesignMarkdown(doc);
+  for (const layoutId of Object.keys(previewLayouts)) {
+    doc.preview = { layoutId, title: '# Private title <script>' };
+    expect(createDesignMarkdown(doc)).toBe(original);
+  }
+  doc.motion = { profileId: 'stagger', intensity: 'subtle', speed: 'standard' };
+  Object.assign(doc.systemStyles, { cornerRadius: 23, shadow: 'elevated' });
+  expect(createDesignMarkdown(doc)).toBe(original);
+});
+
+it.each(styleIds)('assigns each chosen typeface to the correct %s text roles', (id) => {
+  const doc = createStyleDocument(id);
+  for (const [key, font] of Object.entries(fontOptions)) {
+    doc.systemStyles.fontFamily = key;
+    const body = ['editorial', 'brutalism'].includes(id)
+      ? '"Inter Variable", Arial, sans-serif'
+      : font.family;
+    const md = createDesignMarkdown(doc);
+    expect(md.match(/^- Headings.*$/m)?.[0]).toContain(font.family);
+    expect(md.match(/^- Body text and controls.*$/m)?.[0]).toContain(body);
   }
 });
 
-it('flags only affected text pairs without silently replacing the chosen tokens', () => {
+it('scales edited type for wide and narrow layouts and preserves the heading metrics', () => {
+  const doc = createStyleDocument('editorial');
+  doc.systemStyles.baseFontSize = 18;
+  const md = createDesignMarkdown(doc);
+  expect(md).toMatch(/Body text and controls.*18px.*1\.5/);
+  expect(md).toMatch(/lead heading.*104px.*66\.56px.*weight 600.*1\.3.*-0\.045em/i);
+});
+
+it.each([
+  ['poppins', 600],
+  ['lato', 700],
+])('uses the available heading weight for bundled static %s', (fontFamily, weight) => {
+  const doc = createStyleDocument('brutalism');
+  doc.systemStyles.fontFamily = fontFamily;
+  expect(createDesignMarkdown(doc)).toContain(`weight ${weight}`);
+});
+
+it('distinguishes strong editorial rules from secondary dividers', () => {
+  const md = createDesignMarkdown(createStyleDocument('editorial'));
+  const rows = colorRows(md);
+  expect(rows.find(([role]) => role === 'Text')[2]).toMatch(/heading.*rule/i);
+  expect(rows.find(([role]) => role === 'Border')[2]).toMatch(/divider/i);
+});
+
+it.each(styleIds)('maps all palettes to specific %s uses, including on dark surfaces', (id) => {
+  const doc = createStyleDocument(id);
+  for (const { colors, name } of colorPalettes) {
+    Object.assign(doc.systemStyles, colors);
+    const md = createDesignMarkdown(doc);
+    const rows = colorRows(md);
+    expect(rows, name).toHaveLength(7);
+    expect(rows, name).toEqual(
+      expect.arrayContaining([
+        ['Background', colors.backgroundColor, expect.stringMatching(/page/i)],
+        ['Surface', colors.surfaceColor, expect.stringMatching(/media|panel|tile/i)],
+        ['Text', colors.textColor, expect.stringMatching(/headings.*body/i)],
+        ['Secondary text', colors.mutedColor, expect.stringMatching(/captions|metadata/i)],
+        ['Border', colors.borderColor, expect.stringMatching(/divider|rule/i)],
+        ['Accent', colors.primaryColor, expect.stringMatching(/primary action/i)],
+        [
+          'Text on accent',
+          expect.stringMatching(/^#[a-f0-9]{6}$/),
+          expect.stringMatching(/labels.*accent/i),
+        ],
+      ]),
+    );
+    expect(md, name).not.toContain('4.5:1');
+  }
+});
+
+it.each([
+  ['#123456', '#ffffff'],
+  ['#777777', '#000000'],
+  ['#f8e090', '#171717'],
+])('pairs a custom %s fill with readable text on accent', (fill, text) => {
+  const doc = createStyleDocument();
+  doc.systemStyles.primaryColor = fill;
+  const rows = colorRows(createDesignMarkdown(doc));
+  expect(rows.find(([role]) => role === 'Accent')[1]).toBe(fill);
+  expect(rows.find(([role]) => role === 'Text on accent')[1]).toBe(text);
+});
+
+it('gives local contrast fixes only for failing pairs and keeps the original palette', () => {
   const doc = createStyleDocument();
   Object.assign(doc.systemStyles, {
     textColor: '#000000',
@@ -104,35 +124,42 @@ it('flags only affected text pairs without silently replacing the chosen tokens'
     backgroundColor: '#222222',
   });
   const md = createDesignMarkdown(doc);
-  expect(md).toContain('Text on Background, Secondary text on Surface');
   expect(md).toContain('| Secondary text | #909090 |');
-  expect(md).not.toContain('Secondary text on Background');
+  expect(md).toContain('| Text | #000000 |');
+  expect(md).toContain('4.5:1');
+  expect(md).toMatch(/Text on Background.*#ffffff/);
+  expect(md).toMatch(/Secondary text on Surface.*#000000/);
+  expect(md).not.toMatch(/Secondary text on Background|Text on Surface/);
 });
 
-it('carries every font and palette into the output, independent of preview layout', () => {
-  for (const id of styleIds) {
+it.each([
+  ['minimalism', /reading column/, /outer margins/, 20, 28],
+  ['editorial', /wide column/, /below the passage/, 24, 32],
+  ['utilitarian', /stable columns/, /label with its value/, 12, 24],
+  ['brutalism', /dominant block/, /stack blocks/i, 20, 28],
+  ['bento', /mixed-span grid/, /one column/, 12, 24],
+])(
+  'explains %s grouping, narrow layouts and compact spacing',
+  (id, grouping, narrow, gap, inset) => {
     const doc = createStyleDocument(id);
-    for (const [key, font] of Object.entries(fontOptions)) {
-      doc.systemStyles.fontFamily = key;
-      expect(createDesignMarkdown(doc)).toContain(font.family);
-    }
-    for (const palette of colorPalettes) {
-      Object.assign(doc.systemStyles, palette.colors);
-      const md = createDesignMarkdown(doc);
-      for (const color of Object.values(palette.colors)) expect(md).toContain(color);
-      expect(
-        createDesignMarkdown({ ...doc, preview: { layoutId: 'mobile', title: 'Private title' } }),
-      ).toBe(md);
-    }
-  }
+    doc.systemStyles.density = 'compact';
+    const layout = createDesignMarkdown(doc).split('## Layout\n')[1];
+    expect(layout).toMatch(grouping);
+    expect(layout).toMatch(narrow);
+    expect(layout).toContain(`${gap}px between groups`);
+    expect(layout).toContain(`${inset}px`);
+  },
+);
+
+it('rejects an invalid saved appearance before exporting', () => {
+  const doc = createStyleDocument();
+  doc.systemStyles.primaryColor = 'invalid';
+  expect(() => createDesignMarkdown(doc)).toThrow();
 });
 
-it('exports the selected entrance and no other timing recipe', () => {
-  const doc = createStyleDocument('brutalism');
-  doc.motion = { profileId: 'stagger', intensity: 'subtle', speed: 'standard' };
-  const md = createDesignMarkdown(doc);
-  expect(md).toContain('opacity from 0 to 1 over 280ms');
-  expect(md).toContain('70ms in reading order');
-  expect(md).not.toContain('320ms');
-  expect(md).toContain('4px 4px 0 #292620');
+it('reserves internal padding guidance for styles with inset content', () => {
+  const doc = createStyleDocument('bento');
+  doc.systemStyles.density = 'compact';
+  expect(createDesignMarkdown(doc)).toContain('16px inside tiles');
+  expect(createDesignMarkdown(createStyleDocument('editorial'))).not.toContain('px inside');
 });

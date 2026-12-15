@@ -26,7 +26,7 @@ describe('the interface theme', () => {
   it('starts dark and uses the supplied dark logo', () => {
     render(<App />);
     expect(document.documentElement).toHaveAttribute('data-interface-theme', 'dark');
-    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Dark mode', checked: true })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Predesign.md logo' })).toHaveAttribute('src', darkLogo);
   });
 
@@ -34,7 +34,7 @@ describe('the interface theme', () => {
     localStorage.setItem(themeStorageKey, 'light');
     render(<App />);
     expect(document.documentElement).toHaveAttribute('data-interface-theme', 'light');
-    expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument();
+    expect(screen.getByRole('switch', { name: 'Dark mode', checked: false })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'Predesign.md logo' })).toHaveAttribute(
       'src',
       lightLogo,
@@ -46,13 +46,13 @@ describe('the interface theme', () => {
     render(<App />);
     const designBefore = designStore.getState().design;
     const markdownBefore = createDesignMarkdown(designBefore);
-    screen.getByRole('button', { name: 'Switch to light mode' }).focus();
+    screen.getByRole('switch', { name: 'Dark mode', checked: true }).focus();
     await user.keyboard('{Enter}');
     expect(document.documentElement).toHaveAttribute('data-interface-theme', 'light');
     expect(localStorage.getItem(themeStorageKey)).toBe('light');
     expect(designStore.getState().design).toBe(designBefore);
     expect(createDesignMarkdown(designStore.getState().design)).toBe(markdownBefore);
-    await user.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    await user.click(screen.getByRole('switch', { name: 'Dark mode', checked: false }));
     expect(document.documentElement).toHaveAttribute('data-interface-theme', 'dark');
     expect(localStorage.getItem(themeStorageKey)).toBe('dark');
   });
@@ -72,7 +72,7 @@ describe('the interface theme', () => {
     });
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+    await user.click(screen.getByRole('switch', { name: 'Dark mode', checked: true }));
     expect(document.documentElement).toHaveAttribute('data-interface-theme', 'light');
   });
 });

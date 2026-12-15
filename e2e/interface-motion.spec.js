@@ -6,7 +6,7 @@ test('animates editor disclosures and feedback, and disables both for reduced mo
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  const themeToggle = page.getByRole('button', { name: 'Switch to light mode' });
+  const themeToggle = page.getByRole('switch', { name: 'Dark mode' });
   const palettes = page.getByLabel('Color palettes', { exact: true });
   await palettes.evaluate((element) => {
     element.addEventListener('animationstart', (event) => {
@@ -26,16 +26,18 @@ test('animates editor disclosures and feedback, and disables both for reduced mo
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(palettes).toHaveCSS('animation-duration', '0s');
   await expect(themeToggle).toHaveCSS('transition-duration', '0s');
+  await expect(themeToggle.locator('[data-rig-layer="1"]')).toHaveCSS('transition-duration', '0s');
 });
 
 test('shows keyboard focus on editor actions', async ({ page }) => {
   await page.goto('/');
-  const toggle = page.getByRole('button', { name: 'Switch to light mode' });
+  const toggle = page.getByRole('switch', { name: 'Dark mode' });
   await page.keyboard.press('Tab');
   await expect(toggle).toBeFocused();
   await expect(toggle).toHaveCSS('outline-style', 'solid');
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: 'Switch to dark mode' })).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(toggle).not.toBeChecked();
+  await expect(toggle).toBeFocused();
 });
 
 test('keeps help readable inside a narrow screen', async ({ page }) => {

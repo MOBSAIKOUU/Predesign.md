@@ -92,9 +92,15 @@ summary {
 :focus-visible {
   outline: 2px solid var(--app-focus);
 }
-svg {
+svg,
+.shipbits-icon {
   flex-shrink: 0;
   display: block;
+}
+/* The desktop frame stays dark in either editor theme. */
+:root[data-interface-theme='dark'] .shipbits-icon,
+[data-frame='macos'] .shipbits-icon {
+  filter: invert(1) brightness(1.12);
 }
 ::selection {
   background: #686868;

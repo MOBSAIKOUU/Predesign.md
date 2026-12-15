@@ -1,5 +1,6 @@
 /** Presents desktop template content in a decorative macOS-style window. Its title-bar controls are intentionally inert. */
-import { LockKeyhole, PanelTop } from 'lucide-react';
+import { PanelTop } from 'lucide-react';
+import ShipbitsIcon from '../assets/shipbits/ShipbitsIcon';
 import styles from './MacOSFrame.module.css';
 
 export default function MacOSFrame({ children }) {
@@ -12,7 +13,7 @@ export default function MacOSFrame({ children }) {
           <span />
         </div>
         <div className={styles.address}>
-          <LockKeyhole size={10} />
+          <ShipbitsIcon name="lock" size={13} />
           <span>predesign.md</span>
         </div>
         <PanelTop size={14} className={styles.windowIcon} />

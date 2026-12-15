@@ -1,6 +1,8 @@
 /** Composes the workspace header, design panel, and live preview. Registers browser lifecycle saving without owning design-update logic. */
 import { useEffect, useRef } from 'react';
-import { Check, TriangleAlert, CircleHelp, Moon, Sun, X } from 'lucide-react';
+import { ToggleLeft } from 'jiggicons-react';
+import { Check, TriangleAlert, X } from 'lucide-react';
+import ShipbitsIcon from '../assets/shipbits/ShipbitsIcon';
 import { useInterfaceTheme } from './useInterfaceTheme';
 import darkLogo from '../assets/md-logo-dark.svg';
 import lightLogo from '../assets/md-logo-light.svg';
@@ -21,7 +23,6 @@ const saveLabels = {
 export default function App() {
   const { interfaceTheme, toggleInterfaceTheme } = useInterfaceTheme();
   const isDarkMode = interfaceTheme === 'dark';
-  const themeToggleLabel = isDarkMode ? 'Switch to light mode' : 'Switch to dark mode';
   const saveStatus = useDesignStore((state) => state.saveStatus);
   const saveWarning = saveStatus === 'invalid' || saveStatus === 'unavailable';
   const help = useRef(null);
@@ -87,20 +88,23 @@ export default function App() {
             type="button"
             className={styles.themeToggle}
             onClick={toggleInterfaceTheme}
-            aria-label={themeToggleLabel}
-            title={themeToggleLabel}
+            role="switch"
+            aria-checked={isDarkMode}
+            aria-label="Dark mode"
+            title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {isDarkMode ? <Sun size={16} /> : <Moon size={16} />}
+            <span>Dark mode</span>
+            <ToggleLeft variant="solid" size={36} animate="none" />
           </button>
           <details ref={help} className={styles.help}>
-            <summary aria-label="How Predesign.md works">
-              <CircleHelp size={16} />
+            <summary aria-label="How Predesign.md works" title="How Predesign.md works">
+              <ShipbitsIcon name="book" size={20} />
             </summary>
             <div>
               <strong>How to use</strong>
               <p>
-                Choose a style, try it on different layouts, and download a Markdown brief for your
-                coding tool.
+                Try a style on different layouts. Download the typefaces, color roles and layout
+                guidance for a new page or a redesign.
               </p>
               <small>
                 {saveWarning
