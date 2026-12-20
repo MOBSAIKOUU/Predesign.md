@@ -19,16 +19,30 @@ function colorRows(markdown) {
     );
 }
 
-it.each(styleIds)('limits %s to reusable visual guidance for planned and existing pages', (id) => {
+it.each(styleIds)('exports structured tokens, visual guidance, and guardrails for %s', (id) => {
   const md = createDesignMarkdown(createStyleDocument(id));
-  expect(md.match(/^## .+$/gm)).toEqual(['## Typography', '## Color roles', '## Layout']);
+  expect(md.match(/^## .+$/gm)).toEqual([
+    '## Design tokens',
+    '## Typography',
+    '## Color roles',
+    '## Shape & elevation',
+    '## Layout',
+    '## UI/UX principles',
+    '## Guardrails',
+  ]);
   expect(md).toMatch(/planned.*existing/i);
-  expect(md).not.toMatch(
-    /implementation|run .*checks|report|motion|animation|shadow|radius|1040|326px|undefined|\bNaN/i,
-  );
+  expect(md).toContain('**Visual alignment:**');
+  expect(md).toContain('**Consistent 8px spacing:**');
+  expect(md).toContain('**Easy-to-tap buttons:**');
+  expect(md).toContain('**Keep choices simple:**');
+  expect(md).toContain('**Group related items:**');
+  expect(md).toContain('**Balanced color mix:**');
+  expect(md).toContain('**Clear focus & accessibility:**');
+  expect(md).not.toContain('**Smooth squircle corners:**');
+  expect(md).not.toMatch(/motion effect|replay|pause|animation|1040|326px|undefined|\bNaN/i);
 });
 
-it.each(styleIds)('keeps %s independent of preview content, geometry and effects', (id) => {
+it.each(styleIds)('keeps %s independent of preview content and motion effects', (id) => {
   const doc = createStyleDocument(id);
   const original = createDesignMarkdown(doc);
   for (const layoutId of Object.keys(previewLayouts)) {
@@ -36,8 +50,24 @@ it.each(styleIds)('keeps %s independent of preview content, geometry and effects
     expect(createDesignMarkdown(doc)).toBe(original);
   }
   doc.motion = { profileId: 'stagger', intensity: 'subtle', speed: 'standard' };
-  Object.assign(doc.systemStyles, { cornerRadius: 23, shadow: 'elevated' });
   expect(createDesignMarkdown(doc)).toBe(original);
+});
+
+it('exports corner radius, shadow, and optional squircle alongside built-in principles', () => {
+  const doc = createStyleDocument('bento');
+  Object.assign(doc.systemStyles, {
+    cornerRadius: 20,
+    shadow: 'elevated',
+    principles: ['squircle'],
+  });
+  const md = createDesignMarkdown(doc);
+  expect(md).toContain('--radius-surface: 20px;');
+  expect(md).toContain('--corner-shape: squircle;');
+  expect(md).toContain('an **elevated** surface shadow');
+  expect(md).toContain('## UI/UX principles');
+  expect(md).toContain('**Smooth squircle corners:**');
+  expect(md).toContain('**Visual alignment:**');
+  expect(md).toContain('**Consistent 8px spacing:**');
 });
 
 it.each(styleIds)('assigns each chosen typeface to the correct %s text roles', (id) => {
@@ -99,7 +129,7 @@ it.each(styleIds)('maps all palettes to specific %s uses, including on dark surf
         ],
       ]),
     );
-    expect(md, name).not.toContain('4.5:1');
+    expect(md, name).toContain('WCAG AA contrast (≥ 4.5:1)');
   }
 });
 

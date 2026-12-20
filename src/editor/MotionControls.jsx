@@ -40,9 +40,15 @@ export default function MotionControls({
           ))}
         </select>
       </label>
-      <p className={styles.description}>
-        {effect === 'off' ? 'Content appears immediately.' : effectiveMotion.description}
-      </p>
+      {reducedMotion ? (
+        <p className={styles.description} role="status">
+          Reduced motion is enabled on your device.
+        </p>
+      ) : (
+        <p className={styles.description}>
+          {effect === 'off' ? 'Content appears immediately.' : effectiveMotion.description}
+        </p>
+      )}
       {effectiveMotion.enabled && (
         <div className={styles.playback}>
           <button
@@ -66,15 +72,6 @@ export default function MotionControls({
           </button>
         </div>
       )}
-      {reducedMotion ? (
-        <p className={styles.description} role="status">
-          Your device prefers reduced motion · preview animations are off
-        </p>
-      ) : effectiveMotion.enabled ? (
-        <p className={styles.description}>
-          Plays once on effect changes or Replay · Pause affects this preview only
-        </p>
-      ) : null}
     </div>
   );
 }

@@ -18,9 +18,9 @@ describe('motion resolution', () => {
   });
 
   it.each([
-    ['fade', 280, 0, 0],
-    ['slide', 320, 0, 8],
-    ['stagger', 280, 70, 0],
+    ['fade', 900, 0, 0],
+    ['slide', 950, 0, 16],
+    ['stagger', 800, 200, 0],
   ])(
     'resolves %s to a distinct finite entrance without hover transforms',
     (profileId, duration, stagger, translateY) => {

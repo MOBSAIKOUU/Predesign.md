@@ -1,4 +1,4 @@
-﻿/** Exercises actual file downloads and their difference between style edits and viewing changes. */
+/** Exercises actual file downloads and their difference between style edits and viewing changes. */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
@@ -23,10 +23,11 @@ test('downloads a reusable style brief without preview text or geometry', async 
   await page.getByRole('combobox', { name: 'Preview zoom' }).selectOption('1.5');
   await page.getByText('Advanced appearance', { exact: true }).click();
   await page.getByRole('combobox', { name: 'Motion effect' }).selectOption('slide');
-  await page.getByRole('combobox', { name: 'Shadow' }).selectOption('none');
-  await page.getByRole('slider', { name: 'Corner radius' }).press('End');
   expect(await downloadBrief(page)).toEqual(initial);
 
+  await page.getByRole('combobox', { name: 'Shadow' }).selectOption('none');
+  await page.getByRole('slider', { name: 'Corner radius' }).press('End');
+  await page.getByRole('button', { name: 'Smooth squircle corners' }).click();
   await page.getByRole('combobox', { name: 'Display typeface' }).selectOption('merriweather');
   await page.getByRole('combobox', { name: 'Density' }).selectOption('compact');
   await page.getByRole('textbox', { name: 'Accent hex' }).fill('#123456');
@@ -36,6 +37,10 @@ test('downloads a reusable style brief without preview text or geometry', async 
   expect(updated.content).toContain('| Accent | #123456 |');
   expect(updated.content).toContain('| Text on accent | #ffffff |');
   expect(updated.content).toContain('12px between groups');
+  expect(updated.content).toContain('--radius-surface: 24px;');
+  expect(updated.content).toContain('--corner-shape: squircle;');
+  expect(updated.content).toContain('**Smooth squircle corners:**');
+  expect(updated.content).toContain('flat with no drop shadows');
   expect(updated.content).not.toMatch(/Private launch title|guidance packs|macOS|iOS/i);
 });
 

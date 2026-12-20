@@ -79,6 +79,6 @@ it('disables enabled playback and reports live reduced-motion preferences', () =
   });
   expect(replay).toBeDisabled();
   expect(screen.getByRole('button', { name: 'Pause preview motion' })).toBeDisabled();
-  expect(screen.getByRole('status')).toHaveTextContent('Your device prefers reduced motion');
+  expect(screen.getByRole('status')).toHaveTextContent('Reduced motion is enabled on your device.');
   expect(screen.getByRole('combobox', { name: 'Motion effect' })).toHaveValue('stagger');
 });

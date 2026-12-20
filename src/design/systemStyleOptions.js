@@ -11,6 +11,7 @@ export const defaultSystemStyles = {
   cornerRadius: 12,
   density: 'comfortable',
   shadow: 'soft',
+  principles: [],
 };
 
 export const colorFields = [

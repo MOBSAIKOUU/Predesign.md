@@ -191,13 +191,20 @@ const skeletons = {
   editorial: Editorial,
 };
 
-export default function StyleSkeleton({ layoutId, layout, styleId, title }) {
+export default function StyleSkeleton({
+  layoutId,
+  layout,
+  styleId,
+  cornerShape = 'rounded',
+  title,
+}) {
   const Content = skeletons[layoutId];
   return (
     <div
       className={styles.skeleton}
       data-preview-layout={layoutId}
       data-design-style={styleId}
+      data-corner-shape={cornerShape}
       style={{ width: layout.width, height: layout.height }}
     >
       <Navigation />

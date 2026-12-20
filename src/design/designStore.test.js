@@ -1,4 +1,4 @@
-﻿/** Verifies persistence, style changes, and migration of the previous page-design format. */
+/** Verifies persistence, style changes, and migration of the previous page-design format. */
 import { expect, it } from 'vitest';
 import { createDefaultDesign } from './createDefaultDesign';
 import { createStyleDocument } from './styleDocument';
@@ -116,4 +116,20 @@ it('accepts edits even when local persistence fails', () => {
   store.getState().flushSave();
   expect(store.getState().saveStatus).toBe('unavailable');
   expect(store.getState().design.styleId).toBe('utilitarian');
+});
+
+it('toggles and persists UI/UX principles and defaults older saves without principles', () => {
+  const legacy = createStyleDocument('bento', 'dashboard');
+  delete legacy.systemStyles.principles;
+  const storage = memoryStorage(JSON.stringify(legacy));
+  const store = createDesignStore({ storage });
+  expect(store.getState().design.systemStyles.principles).toEqual([]);
+  store.getState().togglePrinciple('squircle');
+  store.getState().togglePrinciple('eight-point-grid');
+  expect(store.getState().design.systemStyles.principles).toEqual(['squircle', 'eight-point-grid']);
+  store.getState().togglePrinciple('squircle');
+  store.getState().flushSave();
+  expect(createDesignStore({ storage }).getState().design.systemStyles.principles).toEqual([
+    'eight-point-grid',
+  ]);
 });

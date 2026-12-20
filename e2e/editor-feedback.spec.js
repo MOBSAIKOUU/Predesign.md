@@ -10,7 +10,7 @@ test('Help closes on Escape and outside clicks and returns keyboard focus', asyn
   await expect(help).toBeHidden();
   await expect(trigger).toBeFocused();
   await trigger.click();
-  await page.getByRole('heading', { name: 'Design Pallete' }).click();
+  await page.getByRole('heading', { name: 'Design Palette' }).click();
   await expect(help).toBeHidden();
 });
 

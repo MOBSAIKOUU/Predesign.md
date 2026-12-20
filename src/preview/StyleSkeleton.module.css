@@ -100,7 +100,7 @@
 }
 .lines {
   display: grid;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
 }
 .lines span {
@@ -115,17 +115,17 @@
 .actions {
   display: flex;
   gap: 8px;
-  margin-top: var(--preview-action-gap, 20px);
+  margin-top: var(--preview-action-gap, 16px);
 }
 .actions span {
-  width: 70px;
-  height: 25px;
+  width: 72px;
+  height: 28px;
   background: var(--preview-accent);
   border: var(--preview-border-width) solid transparent;
   border-radius: var(--preview-control-radius);
 }
 .actions span + span {
-  width: 46px;
+  width: 48px;
   background: transparent;
   border-color: var(--preview-border);
 }
@@ -357,6 +357,17 @@
 .skeleton[data-design-style='minimalism'] .board {
   grid-template-columns: minmax(0, 2.7fr) minmax(0, 1fr);
 }
+.skeleton[data-preview-layout='portfolio'][data-design-style='minimalism'] .portfolio {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+.skeleton[data-preview-layout='storefront'][data-design-style='minimalism'] .support,
+.skeleton[data-preview-layout='editorial'][data-design-style='minimalism'] .stories {
+  border-top: 1px solid var(--preview-border);
+  padding-top: 16px;
+}
+.skeleton[data-preview-layout='mobile'][data-design-style='minimalism'] .dock {
+  border-top: 1px solid var(--preview-border);
+}
 
 /* Editorial borrows the asymmetry and rules of a printed spread. */
 .skeleton[data-design-style='editorial'] .navigation {
@@ -397,6 +408,24 @@
 }
 .skeleton[data-design-style='editorial'] .metrics {
   grid-template: minmax(0, 1fr) / repeat(2, minmax(0, 1fr));
+}
+.skeleton[data-preview-layout='editorial'][data-design-style='editorial'] .stories,
+.skeleton[data-preview-layout='portfolio'][data-design-style='editorial'] .portfolio > :last-child {
+  border-left: 1px solid var(--preview-border);
+  padding-left: var(--preview-gap);
+}
+.skeleton[data-preview-layout='storefront'][data-design-style='editorial'] .lead {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+.skeleton[data-preview-layout='landing'][data-design-style='editorial'] .support {
+  border-left: 1px solid var(--preview-border);
+  padding-left: var(--preview-gap);
+}
+.skeleton[data-preview-layout='mobile'][data-design-style='editorial'] .navigation {
+  border-bottom: 3px double var(--preview-text);
+}
+.skeleton[data-preview-layout='mobile'][data-design-style='editorial'] .dock {
+  border-top: 1px solid var(--preview-text);
 }
 .skeleton[data-design-style='editorial']:is(
     [data-preview-layout='dashboard'],
@@ -466,6 +495,48 @@
 .skeleton[data-design-style='utilitarian'] .board > [data-surface='rows'] {
   grid-column: auto;
 }
+.skeleton[data-design-style='utilitarian']:is(
+    [data-preview-layout='platform'],
+    [data-preview-layout='portfolio'],
+    [data-preview-layout='storefront']
+  )
+  .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.skeleton[data-design-style='utilitarian']:is(
+    [data-preview-layout='platform'],
+    [data-preview-layout='portfolio'],
+    [data-preview-layout='storefront']
+  )
+  .heading
+  h2 {
+  flex: 1;
+  margin: 0;
+}
+.skeleton[data-design-style='utilitarian']:is(
+    [data-preview-layout='platform'],
+    [data-preview-layout='portfolio'],
+    [data-preview-layout='storefront']
+  )
+  .headingDetails
+  .lines {
+  display: none;
+}
+.skeleton[data-design-style='utilitarian']:is(
+    [data-preview-layout='platform'],
+    [data-preview-layout='portfolio'],
+    [data-preview-layout='storefront']
+  )
+  .actions {
+  margin-top: 0;
+}
+.skeleton[data-preview-layout='mobile'][data-design-style='utilitarian'] .dock {
+  background: var(--preview-surface);
+  padding-bottom: 12px;
+}
 
 /* Neobrutalism pairs bold type with outlined pastel components and hard shadows. */
 .skeleton[data-design-style='brutalism'] .navigation {
@@ -499,6 +570,23 @@
 }
 .skeleton[data-design-style='brutalism'] .artwork {
   border: var(--preview-border-width) solid var(--preview-border);
+}
+.skeleton[data-preview-layout='platform'][data-design-style='brutalism']
+  .collection
+  > [data-surface='media'],
+.skeleton[data-preview-layout='portfolio'][data-design-style='brutalism'] .portfolio > :first-child,
+.skeleton[data-preview-layout='editorial'][data-design-style='brutalism'] .stories > :first-child,
+.skeleton[data-preview-layout='storefront'][data-design-style='brutalism']
+  .lead
+  [data-surface='media'] {
+  background: var(--wash);
+}
+.skeleton[data-preview-layout='mobile'][data-design-style='brutalism'] .dock {
+  border: var(--preview-border-width) solid var(--preview-border);
+  border-radius: var(--preview-radius);
+  background: var(--preview-surface);
+  box-shadow: var(--preview-shadow);
+  padding-block: 10px;
 }
 
 /* Bento uses consistent gutters around tiles sized to their contents. */
@@ -562,6 +650,43 @@
 }
 .skeleton[data-preview-layout='portfolio'][data-design-style='bento'] .portfolio > :last-child {
   grid-column: span 2;
+}
+.skeleton[data-preview-layout='storefront'][data-design-style='bento'] .body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(min-content, 1.5fr) minmax(0, 1fr);
+}
+.skeleton[data-preview-layout='storefront'][data-design-style='bento'] :is(.lead, .support) {
+  display: contents;
+}
+.skeleton[data-preview-layout='storefront'][data-design-style='bento'] .heading {
+  grid-column: span 2;
+}
+.skeleton[data-preview-layout='storefront'][data-design-style='bento']
+  .lead
+  [data-surface='media'] {
+  grid-column: 3;
+  grid-row: 1 / -1;
+}
+.skeleton[data-preview-layout='editorial'][data-design-style='bento'] .body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.skeleton[data-preview-layout='editorial'][data-design-style='bento'] .heading {
+  grid-column: 1 / -1;
+}
+.skeleton[data-preview-layout='editorial'][data-design-style='bento'] .editorial {
+  display: contents;
+}
+.skeleton[data-preview-layout='mobile'][data-design-style='bento'] .navigation {
+  margin-inline: 12px;
+}
+.skeleton[data-preview-layout='mobile'][data-design-style='bento'] .dock {
+  border: 1px solid var(--preview-border);
+  border-radius: var(--preview-radius);
+  background: var(--preview-surface);
+  padding-block: 10px;
 }
 
 /* The landing skeleton shows each direction's composition at the same dimensions. */
@@ -701,4 +826,19 @@
 }
 .dock span:first-child {
   background: var(--preview-accent);
+}
+/* Continuous superellipse corners when the Smooth squircle corners toggle is active. */
+.skeleton[data-corner-shape='squircle']
+  :is(
+    .surface,
+    .artwork,
+    .artwork span,
+    .mark,
+    .utility,
+    .actions span,
+    .navigation,
+    .heading,
+    .dock
+  ) {
+  corner-shape: squircle;
 }

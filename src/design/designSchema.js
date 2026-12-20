@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import legacyCatalog from './legacyCatalog.json';
 import { fontOptions } from './fontOptions';
+import { designPrincipleIds } from './designPrinciples';
 
 import { defaultMotion, motionProfiles, normalizeMotion } from '../motion/motionProfiles';
 
@@ -38,6 +39,7 @@ export const systemStylesSchema = z
     cornerRadius: z.number().int().min(0).max(24),
     density: z.enum(['comfortable', 'compact']),
     shadow: z.enum(['none', 'soft', 'elevated']),
+    principles: z.array(z.enum(designPrincipleIds)).max(designPrincipleIds.length).default([]),
   })
   .strict();
 const elementSettingsSchema = z

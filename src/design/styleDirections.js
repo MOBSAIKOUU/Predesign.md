@@ -82,7 +82,7 @@ export const styleDirections = {
   },
   brutalism: {
     label: 'Neobrutalism',
-    description: 'Pastels, ink outlines, bold shadows',
+    description: 'Ink outlines, bold shadows',
     colors: {
       primaryColor: '#d4a580',
       backgroundColor: '#f5ece2',
@@ -137,6 +137,7 @@ export function getStyleDefaults(styleId) {
     ...defaultSystemStyles,
     ...direction.defaults,
     ...direction.colors,
+    principles: [...(direction.defaults.principles ?? [])],
   };
 }
 

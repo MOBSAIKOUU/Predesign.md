@@ -1,7 +1,8 @@
-﻿/** Owns the selected style, preview preferences, playback, and safe local persistence. */
+/** Owns the selected style, preview preferences, playback, and safe local persistence. */
 import { createStore } from 'zustand/vanilla';
 import { useStore } from 'zustand';
 import { colorPalettes } from './colorPalettes';
+import { designPrincipleIds } from './designPrinciples';
 import { createDesignStorage } from './designStorage';
 import { getStyleDefaults, styleIds } from './styleDirections';
 import { createStyleDocument, styleDocumentSchema } from './styleDocument';
@@ -79,6 +80,16 @@ export function createDesignStore({ storage } = {}) {
     updateSystemStyle(key, value) {
       const current = get().design;
       updateDocument({ ...current, systemStyles: { ...current.systemStyles, [key]: value } });
+    },
+
+    togglePrinciple(principleId) {
+      if (!designPrincipleIds.includes(principleId)) return;
+      const current = get().design;
+      const activeSet = new Set(current.systemStyles.principles);
+      if (activeSet.has(principleId)) activeSet.delete(principleId);
+      else activeSet.add(principleId);
+      const principles = designPrincipleIds.filter((id) => activeSet.has(id));
+      updateDocument({ ...current, systemStyles: { ...current.systemStyles, principles } });
     },
 
     updateMotion(key, value) {

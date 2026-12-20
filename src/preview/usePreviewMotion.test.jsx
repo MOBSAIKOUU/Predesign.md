@@ -1,4 +1,4 @@
-﻿import { useRef } from 'react';
+import { useRef } from 'react';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import usePreviewMotion from './usePreviewMotion';
@@ -79,7 +79,7 @@ afterEach(() => {
 describe('preview motion lifecycle', () => {
   it.each([
     ['fade', [0, 0, 0]],
-    ['stagger', [0, 70, 140]],
+    ['stagger', [0, 200, 400]],
   ])('uses opacity alone for %s with the correct sequence', (profileId, delays) => {
     render(<Preview motion={{ ...activeMotion, profileId }} />);
     expect(animations.map(({ options }) => options.delay)).toEqual(delays);
@@ -96,12 +96,12 @@ describe('preview motion lifecycle', () => {
       'button',
     ]);
     expect(animations[0].keyframes).toEqual([
-      { opacity: 0, transform: 'translateY(8px)' },
+      { opacity: 0, transform: 'translateY(16px)' },
       { opacity: 1, transform: 'translateY(0px)' },
     ]);
     expect(animations.map(({ options }) => options.delay)).toEqual([0, 0, 0]);
     expect(animations[0].options).toMatchObject({
-      duration: 320,
+      duration: 950,
       iterations: 1,
       fill: 'backwards',
     });

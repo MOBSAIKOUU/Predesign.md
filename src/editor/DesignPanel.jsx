@@ -1,4 +1,4 @@
-﻿/** Presents global style choices before preview controls and reusable appearance settings. */
+/** Presents global style choices before preview controls and reusable appearance settings. */
 import { useState } from 'react';
 import { fontOptions } from '../design/fontOptions';
 import { Check, Undo2, ChevronUp, ChevronDown, RotateCcw } from 'lucide-react';
@@ -63,6 +63,7 @@ function PreviewSettings({ preview, onLayoutChange, onTitleChange }) {
           <ShipbitsIcon name="image" />
           Preview
         </h2>
+        <span className={fields.badge}>Preview only</span>
       </div>
       <label className={fields.field}>
         <span className={fields.fieldLabel}>Preview layout</span>
@@ -82,12 +83,8 @@ function PreviewSettings({ preview, onLayoutChange, onTitleChange }) {
           placeholder={defaultPreviewTitle}
           value={preview.title}
           onChange={(event) => onTitleChange(event.target.value)}
-          aria-describedby="preview-title-note"
         />
       </label>
-      <p id="preview-title-note" className={styles.smallNote}>
-        Visible in the preview only
-      </p>
     </section>
   );
 }
@@ -102,6 +99,7 @@ export default function DesignPanel() {
   const selectPreview = useDesignStore((state) => state.selectPreview);
   const updatePreviewTitle = useDesignStore((state) => state.updatePreviewTitle);
   const updateSystemStyle = useDesignStore((state) => state.updateSystemStyle);
+  const togglePrinciple = useDesignStore((state) => state.togglePrinciple);
   const applyPalette = useDesignStore((state) => state.applyPalette);
   const restoreDefaults = useDesignStore((state) => state.restoreDefaults);
   const updateMotion = useDesignStore((state) => state.updateMotion);
@@ -117,7 +115,7 @@ export default function DesignPanel() {
       data-editor-chrome
     >
       <div className={styles.panelHeader}>
-        <h1>Design Pallete</h1>
+        <h1>Design Palette</h1>
         {previousStyle && (
           <button
             type="button"
@@ -168,6 +166,7 @@ export default function DesignPanel() {
           direction={styleDirections[document.styleId]}
           systemStyles={document.systemStyles}
           onStyleChange={updateSystemStyle}
+          onPrincipleToggle={togglePrinciple}
           onPaletteChange={applyPalette}
         >
           <MotionControls

@@ -1,4 +1,4 @@
-﻿/** Fits a fixed skeleton inside the workspace and keeps style tokens local to that preview. */
+/** Fits a fixed skeleton inside the workspace and keeps style tokens local to that preview. */
 import { useRef } from 'react';
 import { useDesignStore } from '../design/useDesignStore';
 import { resolveStyle } from '../design/styleDirections';
@@ -18,6 +18,10 @@ export default function PreviewPanel() {
   const { styleId, systemStyles, motion, preview } = document;
   const layout = previewLayouts[preview.layoutId];
   const style = resolveStyle(styleId, systemStyles);
+  const cornerShape =
+    systemStyles.principles.includes('squircle') && systemStyles.cornerRadius > 0
+      ? 'squircle'
+      : 'rounded';
   const onActiveChange = useDesignStore((state) => state.setMotionActive);
   usePreviewMotion({
     onActiveChange,
@@ -65,6 +69,7 @@ export default function PreviewPanel() {
               layoutId={preview.layoutId}
               layout={layout}
               styleId={styleId}
+              cornerShape={cornerShape}
               title={preview.title.trim() || defaultPreviewTitle}
             />
           </PreviewFrame>
