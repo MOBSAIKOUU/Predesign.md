@@ -12,6 +12,7 @@ export const defaultSystemStyles = {
   density: 'comfortable',
   shadow: 'soft',
   principles: [],
+  includeTonticons: false,
 };
 
 export const colorFields = [

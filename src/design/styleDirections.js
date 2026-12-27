@@ -18,7 +18,7 @@ export const styleDirections = {
     defaults: { fontFamily: 'inter', baseFontSize: 15, cornerRadius: 4, shadow: 'none' },
     type: { weight: 560, scale: 2.6, lineHeight: 1.28, tracking: '-0.04em' },
     space: { gap: 24, inset: 32, padding: 16 },
-    border: 1,
+    border: 0,
     shadow: 'surfaceShadow',
     surfaceUse: 'Media backgrounds. Keep supporting rows on Background.',
     layout:
@@ -118,7 +118,7 @@ export const styleDirections = {
     defaults: { fontFamily: 'inter', cornerRadius: 18, shadow: 'soft' },
     type: { weight: 680, scale: 4.1, lineHeight: 1.3, tracking: '-0.055em' },
     space: { gap: 16, inset: 28, padding: 20 },
-    border: 1,
+    border: 0,
     shadow: 'surfaceShadow',
     surfaceUse: 'Navigation, heading tile and supporting tiles.',
     paddedGroup: 'tiles',

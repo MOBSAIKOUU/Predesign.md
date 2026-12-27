@@ -63,11 +63,11 @@
 .themeToggle[aria-checked='true'] svg {
   color: var(--app-text);
 }
-/* ToggleLeft's thumb travels seven units across its 24-unit viewBox. */
-.themeToggle [data-rig-layer='1'] {
+/* ToggleSwitch's knob travels 7 units across its 24-unit coordinate grid (cx 8.5 -> 15.5). */
+.themeToggle [data-part='knob'] {
   transition: transform var(--app-feedback-duration) cubic-bezier(0.2, 0.9, 0.35, 1.25);
 }
-.themeToggle[aria-checked='true'] [data-rig-layer='1'] {
+.themeToggle[aria-checked='true'] [data-part='knob'] {
   transform: translateX(7px);
 }
 .themeToggle:hover {

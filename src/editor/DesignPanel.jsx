@@ -1,8 +1,7 @@
 /** Presents global style choices before preview controls and reusable appearance settings. */
 import { useState } from 'react';
 import { fontOptions } from '../design/fontOptions';
-import { Check, Undo2, ChevronUp, ChevronDown, RotateCcw } from 'lucide-react';
-import ShipbitsIcon from '../assets/shipbits/ShipbitsIcon';
+import { ArrowLeft, Check, ChevronDown, ChevronUp, Image, Palette, Refresh } from 'tonticons-react';
 import { useDesignStore } from '../design/useDesignStore';
 import { styleDirections } from '../design/styleDirections';
 import { defaultPreviewTitle, previewTitleLimit } from '../design/styleDocument';
@@ -16,7 +15,7 @@ function StyleChoices({ styleId, onChange }) {
   return (
     <fieldset className={styles.styleChoices}>
       <legend>
-        <ShipbitsIcon name="pen" />
+        <Palette variant="glass" size={16} aria-hidden="true" />
         UI style
       </legend>
       {Object.entries(styleDirections).map(([id, direction]) => (
@@ -48,7 +47,9 @@ function StyleChoices({ styleId, onChange }) {
             <strong>{direction.label}</strong>
             <small id={id + '-description'}>{direction.description}</small>
           </span>
-          {styleId === id && <Check className={styles.selectedMark} size={15} aria-hidden="true" />}
+          {styleId === id && (
+            <Check className={styles.selectedMark} variant="glass" size={15} aria-hidden="true" />
+          )}
         </label>
       ))}
     </fieldset>
@@ -60,7 +61,7 @@ function PreviewSettings({ preview, onLayoutChange, onTitleChange }) {
     <section className={fields.section} aria-labelledby="preview-settings-heading">
       <div className={fields.sectionTitle}>
         <h2 id="preview-settings-heading">
-          <ShipbitsIcon name="image" />
+          <Image variant="glass" size={16} aria-hidden="true" />
           Preview
         </h2>
         <span className={fields.badge}>Preview only</span>
@@ -124,7 +125,7 @@ export default function DesignPanel() {
             title={'Restore ' + styleDirections[previousStyle.styleId].label}
             aria-label="Undo style change"
           >
-            <Undo2 size={16} />
+            <ArrowLeft variant="glass" size={16} aria-hidden="true" />
           </button>
         )}
         <button
@@ -134,7 +135,12 @@ export default function DesignPanel() {
           aria-label="Expand controls"
           onClick={() => setView(view === 'controls' ? 'split' : 'controls')}
         >
-          {view === 'controls' ? <ChevronUp size={16} /> : <ChevronDown size={16} />}Controls
+          {view === 'controls' ? (
+            <ChevronUp variant="glass" size={16} aria-hidden="true" />
+          ) : (
+            <ChevronDown variant="glass" size={16} aria-hidden="true" />
+          )}
+          Controls
         </button>
         <button
           type="button"
@@ -143,7 +149,12 @@ export default function DesignPanel() {
           aria-label="Expand preview"
           onClick={() => setView(view === 'preview' ? 'split' : 'preview')}
         >
-          {view === 'preview' ? <ChevronDown size={16} /> : <ChevronUp size={16} />}Preview
+          {view === 'preview' ? (
+            <ChevronDown variant="glass" size={16} aria-hidden="true" />
+          ) : (
+            <ChevronUp variant="glass" size={16} aria-hidden="true" />
+          )}
+          Preview
         </button>
         <button
           className={styles.iconButton}
@@ -152,7 +163,7 @@ export default function DesignPanel() {
           title="Reset current design"
           onClick={restoreDefaults}
         >
-          <RotateCcw size={16} />
+          <Refresh variant="glass" size={16} aria-hidden="true" />
         </button>
       </div>
       <div className={styles.panelScroll}>

@@ -1,9 +1,8 @@
 /** Renders bounded system-wide color, slider, squircle, and select controls grouped by interaction type. */
-import { Check } from 'lucide-react';
+import { Settings } from 'tonticons-react';
 import { squirclePrinciple } from '../design/designPrinciples';
 import ColorControl from './ColorControl';
 import PalettePicker from './PalettePicker';
-import ShipbitsIcon from '../assets/shipbits/ShipbitsIcon';
 import { colorFields } from '../design/systemStyleOptions';
 import TypefacePicker from './TypefacePicker';
 import styles from './EditorFields.module.css';
@@ -17,12 +16,13 @@ export default function SystemStyleControls({
   children,
 }) {
   const isSquircle = (systemStyles.principles ?? []).includes(squirclePrinciple.id);
+  const includeTonticons = Boolean(systemStyles.includeTonticons);
 
   return (
     <section className={styles.section} aria-labelledby="system-heading">
       <div className={styles.sectionTitle}>
         <h2 id="system-heading">
-          <ShipbitsIcon name="settings" />
+          <Settings variant="glass" size={16} aria-hidden="true" />
           Look & feel
         </h2>
       </div>
@@ -83,16 +83,14 @@ export default function SystemStyleControls({
               onChange={(event) => onStyleChange('cornerRadius', Number(event.target.value))}
             />
           </label>
-          <button
-            type="button"
-            className={styles.principleToggle}
-            aria-pressed={isSquircle}
-            title={squirclePrinciple.hint}
-            onClick={() => onPrincipleToggle?.(squirclePrinciple.id)}
-          >
+          <label className={styles.checkboxField} title={squirclePrinciple.hint}>
+            <input
+              type="checkbox"
+              checked={isSquircle}
+              onChange={() => onPrincipleToggle?.(squirclePrinciple.id)}
+            />
             <span>{squirclePrinciple.label}</span>
-            {isSquircle && <Check size={14} aria-hidden="true" />}
-          </button>
+          </label>
         </fieldset>
 
         <fieldset className={styles.controlGroup}>
@@ -120,6 +118,21 @@ export default function SystemStyleControls({
               </select>
             </label>
           </div>
+        </fieldset>
+
+        <fieldset className={styles.controlGroup}>
+          <legend className={styles.groupHeading}>Icons</legend>
+          <label
+            className={styles.checkboxField}
+            title="Include Tonticons install and usage steps in the Markdown brief"
+          >
+            <input
+              type="checkbox"
+              checked={includeTonticons}
+              onChange={() => onStyleChange('includeTonticons', !includeTonticons)}
+            />
+            <span>Use Tonticons icons</span>
+          </label>
         </fieldset>
 
         {children}

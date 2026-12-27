@@ -1,4 +1,4 @@
-﻿/* Defines dark-default and optional light editor colors, base styles, and accessible defaults. Preview designs have independent colors. */
+/* Defines dark-default and optional light editor colors, base styles, and accessible defaults. Preview designs have independent colors. */
 :root {
   color-scheme: dark;
   --app-background: #121316;
@@ -89,15 +89,9 @@ summary {
 :focus-visible {
   outline: 2px solid var(--app-focus);
 }
-svg,
-.shipbits-icon {
+svg {
   flex-shrink: 0;
   display: block;
-}
-/* The desktop frame stays dark in either editor theme. */
-:root[data-interface-theme='dark'] .shipbits-icon,
-[data-frame='macos'] .shipbits-icon {
-  filter: invert(1) brightness(1.12);
 }
 ::selection {
   background: #686868;
@@ -112,9 +106,6 @@ svg,
   transition-property: color, background-color, border-color, box-shadow, opacity;
   transition-duration: var(--app-feedback-duration);
   transition-timing-function: var(--app-ease);
-}
-[data-editor-chrome] .lucide {
-  stroke-width: 1.5;
 }
 @keyframes app-reveal {
   from {

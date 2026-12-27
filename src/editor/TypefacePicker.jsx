@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'tonticons-react';
 import { fontOptions } from '../design/fontOptions';
 import styles from './EditorFields.module.css';
 
@@ -66,7 +66,7 @@ export default function TypefacePicker({ value, weight, onChange }) {
         onClick={() => setExpanded(!expanded)}
       >
         {selected.label}
-        <ChevronDown size={14} />
+        <ChevronDown variant="glass" size={14} aria-hidden="true" />
       </button>
       <div id={id} className={styles.fontList} hidden={!expanded}>
         {groups.map(({ label, fonts }) => (
@@ -84,7 +84,7 @@ export default function TypefacePicker({ value, weight, onChange }) {
                 }}
               >
                 {font.label}
-                {key === value && <Check size={14} />}
+                {key === value && <Check variant="glass" size={14} aria-hidden="true" />}
               </button>
             ))}
           </div>

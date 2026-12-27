@@ -39,32 +39,27 @@
   font-weight: 500;
   color: var(--app-text);
 }
-.principleToggle {
+.checkboxField {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
-  width: 100%;
-  min-height: 36px;
+  min-height: 28px;
   margin-top: 12px;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--app-control);
   color: var(--app-text-secondary);
   font-size: 12px;
-  text-align: left;
+  line-height: 16px;
+  cursor: pointer;
 }
-.principleToggle:hover {
-  background: var(--app-hover);
+.checkboxField:hover {
   color: var(--app-text);
 }
-.principleToggle[aria-pressed='true'] {
-  background: var(--app-selected);
-  color: var(--app-text);
-}
-.principleToggle[aria-pressed='true'] svg {
-  color: var(--app-selection-indicator);
+.checkboxField input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: var(--app-selection-indicator);
+  cursor: pointer;
 }
 .fieldLabel {
   display: block;
@@ -286,7 +281,7 @@
   .field > .typeface,
   .typeface option,
   .fontList button,
-  .principleToggle,
+  .checkboxField,
   .rangeField input {
     min-height: 44px;
   }

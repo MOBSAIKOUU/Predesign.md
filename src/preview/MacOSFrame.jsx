@@ -1,6 +1,5 @@
 /** Presents desktop template content in a decorative macOS-style window. Its title-bar controls are intentionally inert. */
-import { PanelTop } from 'lucide-react';
-import ShipbitsIcon from '../assets/shipbits/ShipbitsIcon';
+import { Lock, Sidebar } from 'tonticons-react';
 import styles from './MacOSFrame.module.css';
 
 export default function MacOSFrame({ children }) {
@@ -13,10 +12,16 @@ export default function MacOSFrame({ children }) {
           <span />
         </div>
         <div className={styles.address}>
-          <ShipbitsIcon name="lock" size={13} />
+          <Lock variant="glass" size={13} trigger="none" aria-hidden="true" />
           <span>predesign.md</span>
         </div>
-        <PanelTop size={14} className={styles.windowIcon} />
+        <Sidebar
+          variant="glass"
+          size={14}
+          trigger="none"
+          className={styles.windowIcon}
+          aria-hidden="true"
+        />
       </div>
       <div className={styles.content}>{children}</div>
     </div>

@@ -27,7 +27,8 @@ test('downloads a reusable style brief without preview text or geometry', async 
 
   await page.getByRole('combobox', { name: 'Shadow' }).selectOption('none');
   await page.getByRole('slider', { name: 'Corner radius' }).press('End');
-  await page.getByRole('button', { name: 'Smooth squircle corners' }).click();
+  await page.getByRole('checkbox', { name: 'Smooth squircle corners' }).check();
+  await page.getByRole('checkbox', { name: 'Use Tonticons icons' }).check();
   await page.getByRole('combobox', { name: 'Display typeface' }).selectOption('merriweather');
   await page.getByRole('combobox', { name: 'Density' }).selectOption('compact');
   await page.getByRole('textbox', { name: 'Accent hex' }).fill('#123456');
@@ -40,6 +41,8 @@ test('downloads a reusable style brief without preview text or geometry', async 
   expect(updated.content).toContain('--radius-surface: 24px;');
   expect(updated.content).toContain('--corner-shape: squircle;');
   expect(updated.content).toContain('**Smooth squircle corners:**');
+  expect(updated.content).toContain('## Icons');
+  expect(updated.content).toContain('npm install tonticons-react');
   expect(updated.content).toContain('flat with no drop shadows');
   expect(updated.content).not.toMatch(/Private launch title|guidance packs|macOS|iOS/i);
 });
@@ -75,7 +78,7 @@ test('downloaded type, spacing and color assignments match the rendered preview'
           Background: hex(css.backgroundColor),
           Text: hex(title.color),
           Accent: hex(getComputedStyle(primary).backgroundColor),
-          Border: hex(getComputedStyle(root.querySelector('[data-surface="rows"]')).borderTopColor),
+          Border: css.getPropertyValue('--preview-border').trim(),
           Surface: css.getPropertyValue('--preview-surface').trim(),
           'Secondary text': css.getPropertyValue('--preview-muted').trim(),
         },

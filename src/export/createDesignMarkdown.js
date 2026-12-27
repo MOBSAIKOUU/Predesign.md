@@ -100,7 +100,10 @@ function formatColors(colors, style) {
     surfaceColor: style.surfaceUse,
     textColor: style.textUse ?? 'Headings, body copy and labels on Background or Surface.',
     mutedColor: 'Captions, metadata and hints on Background or Surface.',
-    borderColor: 'Dividers and outlines around groups or controls.',
+    borderColor:
+      style.border === 0
+        ? 'Reserved for subtle focus states or optional form fields; default surfaces are borderless.'
+        : 'Dividers and outlines around groups or controls.',
   };
   const rows = colorFields.map(({ key, label }) => [label, colors[key], usage[key]]);
   rows.push([
@@ -123,7 +126,10 @@ function formatShapeAndElevation(systemStyles, style) {
         ? `Corners use ${cornerRadius}px on surfaces and ${style.controlRadius}px on controls with continuous curvature (\`corner-shape: squircle\`, falling back to standard \`border-radius\` where unsupported).`
         : `Corners use ${cornerRadius}px on surfaces and ${style.controlRadius}px on controls.`;
 
-  const borderLine = `Borders use ${style.border}px solid \`${borderColor}\` (Border role).`;
+  const borderLine =
+    style.border === 0
+      ? 'Borders are omitted (`0px`) on surfaces, navigation, and rows—separate groups by surface tone and spacing.'
+      : `Borders use ${style.border}px solid \`${borderColor}\` (Border role).`;
 
   const shadowArticle = shadow === 'elevated' ? 'an' : 'a';
   const shadowLine =
@@ -156,12 +162,46 @@ function formatPrinciples(systemStyles) {
   return markdownSection('UI/UX principles', [bulletList(items)]);
 }
 
+function formatIcons(systemStyles) {
+  if (!systemStyles.includeTonticons) return '';
+  return markdownSection('Icons', [
+    'Install `tonticons-react` in your React project (supports React 18 and 19; inline SVGs with no external asset requests or stylesheets):',
+    codeBlock('sh', 'npm install tonticons-react'),
+    codeBlock(
+      'jsx',
+      [
+        "import { Home, Search, Settings } from 'tonticons-react';",
+        '',
+        'export function ExampleIcons() {',
+        '  return (',
+        '    <>',
+        '      <Home variant="glass" size={20} title="Home" />',
+        '      <Search variant="glass" size={20} trigger="hover" aria-hidden="true" />',
+        '      <Settings variant="glass" size={20} trigger="click" aria-hidden="true" />',
+        '    </>',
+        '  );',
+        '}',
+      ].join('\n'),
+    ),
+    bulletList([
+      'Use `variant="glass"` by default (translucent gradients with exposed lines following text color for contrast on light and dark backgrounds); `"outline"`, `"solid"`, and `"duotone"` are also available.',
+      'Set `size` (default `24`) to match your UI scale, and `trigger` to `"hover"`, `"click"`, `"mount"`, or `"none"` (use `"none"` for static decorative icons).',
+      'Pass `title` for meaningful standalone icons, or place unlabelled decorative icons inside native buttons with `aria-hidden="true"`.',
+    ]),
+  ]);
+}
+
 function formatGuardrails(systemStyles, style) {
   const rules = [
     'Use only the hex values and CSS tokens listed above; do not introduce unapproved colors, decorative gradients, or arbitrary spacing values.',
     'Preserve existing reading order and content; do not invent unrelated sections or copy.',
     'Keep at most one primary Accent action per view or group and communicate state with text or icons in addition to color.',
   ];
+  if (style.border === 0) {
+    rules.push(
+      'Keep surfaces and tiles borderless—separate groups with surface tone and spacing rather than outlines.',
+    );
+  }
   if (systemStyles.shadow === 'none') {
     rules.push('Keep surfaces flat—do not add drop shadows when the selected elevation is `none`.');
   } else if (style.shadow === 'hardShadow') {
@@ -185,6 +225,7 @@ export function createDesignMarkdown(document) {
       formatShapeAndElevation(systemStyles, style),
       formatLayout(systemStyles, style),
       formatPrinciples(systemStyles),
+      formatIcons(systemStyles),
       formatGuardrails(systemStyles, style),
     ]
       .filter(Boolean)

@@ -1,4 +1,4 @@
-﻿/** Verifies editor color modes, saved preferences, preview isolation, responsive controls, and the supplied branding in a real browser. */
+/** Verifies editor color modes, saved preferences, preview isolation, responsive controls, and the supplied branding in a real browser. */
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
@@ -33,11 +33,11 @@ test('defaults dark even on a light OS, remembers switching, and preserves the p
 
   const toggle = page.getByRole('switch', { name: 'Dark mode' });
   await expect(toggle).toBeChecked();
-  const switchIcon = toggle.locator('svg[data-jiggicon="toggle-left"]');
+  const switchIcon = toggle.locator('svg');
   const thumbOffset = () =>
     switchIcon.evaluate((icon) => {
       const track = icon.getBoundingClientRect();
-      const thumb = icon.querySelector('[data-rig-layer="1"]').getBoundingClientRect();
+      const thumb = icon.querySelector('[data-part="knob"]').getBoundingClientRect();
       return thumb.x + thumb.width / 2 - (track.x + track.width / 2);
     });
   await expect.poll(thumbOffset).toBeGreaterThan(0);
@@ -82,31 +82,24 @@ for (const width of [1440, 390, 320, 280]) {
   });
 }
 
-test('loads decorative icons locally and keeps the preview lock independent of the editor theme', async ({
+test('renders decorative icons inline and keeps the preview lock independent of the editor theme', async ({
   page,
 }) => {
   await page.goto('/');
-  const editorIcons = page.locator('summary img, legend img, aside h2 img');
-  const lock = page.getByLabel('macOS preview frame').locator('img');
+  const editorIcons = page.locator('summary svg, legend svg, aside h2 svg');
+  const lock = page.getByLabel('macOS preview frame').locator('svg').first();
   await expect(editorIcons).toHaveCount(4);
-  await expect(lock).toHaveCount(1);
+  await expect(lock).toBeVisible();
   for (const icon of [...(await editorIcons.all()), lock]) {
     await expect(icon).toBeVisible();
-    await expect(icon).toHaveAttribute('alt', '');
-    expect(
-      await icon.evaluate(
-        (img) =>
-          img.naturalWidth > 0 &&
-          (img.src.startsWith('data:image/svg+xml') || new URL(img.src).origin === location.origin),
-      ),
-    ).toBe(true);
+    await expect(icon).toHaveAttribute('aria-hidden', 'true');
   }
-  const filter = (icon) => icon.evaluate((img) => getComputedStyle(img).filter);
-  const dark = await filter(editorIcons.first());
-  const frame = await filter(lock);
+  const color = (icon) => icon.evaluate((svg) => getComputedStyle(svg).color);
+  const dark = await color(editorIcons.first());
+  const frame = await color(lock);
   await page.getByRole('switch', { name: 'Dark mode' }).click();
-  expect(await filter(lock)).toBe(frame);
-  expect(await filter(editorIcons.first())).not.toBe(dark);
+  expect(await color(lock)).toBe(frame);
+  expect(await color(editorIcons.first())).not.toBe(dark);
 });
 
 test('loads both supplied logo variants and all dark-logo favicon assets', async ({

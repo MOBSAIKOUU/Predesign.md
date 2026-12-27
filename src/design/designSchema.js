@@ -40,6 +40,7 @@ export const systemStylesSchema = z
     density: z.enum(['comfortable', 'compact']),
     shadow: z.enum(['none', 'soft', 'elevated']),
     principles: z.array(z.enum(designPrincipleIds)).max(designPrincipleIds.length).default([]),
+    includeTonticons: z.boolean().default(false),
   })
   .strict();
 const elementSettingsSchema = z

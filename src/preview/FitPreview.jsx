@@ -1,6 +1,6 @@
 /** Fits the frame with room for its shadow and provides independent zoom controls with native scrolling for enlarged views. */
 import { useLayoutEffect, useRef, useState } from 'react';
-import { ChevronDown, Minus, Monitor, Plus, Smartphone } from 'lucide-react';
+import { ChevronDown, Desktop, Minus, Mobile, Plus } from 'tonticons-react';
 import usePreviewWheelZoom from './usePreviewWheelZoom';
 import styles from './FitPreview.module.css';
 
@@ -8,7 +8,7 @@ const maximumShadowSpace = 32;
 const zoomLevels = [0.1, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
 
 export default function FitPreview({ children, width, layout }) {
-  const Device = layout.frame === 'ios' ? Smartphone : Monitor;
+  const Device = layout.frame === 'ios' ? Mobile : Desktop;
   const viewportRef = useRef(null);
   const contentRef = useRef(null);
   const [measurements, setMeasurements] = useState({ width: 0, height: 0, contentHeight: 0 });
@@ -84,7 +84,7 @@ export default function FitPreview({ children, width, layout }) {
           className={styles.layout}
           title={`${layout.label} · ${layout.width} × ${layout.height}`}
         >
-          <Device size={16} aria-hidden="true" />
+          <Device variant="glass" size={16} aria-hidden="true" />
           <strong>{layout.label}</strong>
           <span>
             {layout.width} × {layout.height}
@@ -98,11 +98,11 @@ export default function FitPreview({ children, width, layout }) {
             disabled={smallerZoom === undefined}
             onClick={() => changeZoom(smallerZoom)}
           >
-            <Minus size={16} />
+            <Minus variant="glass" size={16} aria-hidden="true" />
           </button>
           <div className={styles.zoom}>
             <span aria-hidden="true">{Math.round(scale * 100)}%</span>
-            <ChevronDown size={13} aria-hidden="true" />
+            <ChevronDown variant="glass" size={13} aria-hidden="true" />
             <select
               aria-label="Preview zoom"
               title="Ctrl/⌘ + scroll to zoom"
@@ -127,7 +127,7 @@ export default function FitPreview({ children, width, layout }) {
             disabled={largerZoom === undefined}
             onClick={() => changeZoom(largerZoom)}
           >
-            <Plus size={16} />
+            <Plus variant="glass" size={16} aria-hidden="true" />
           </button>
           <button
             type="button"

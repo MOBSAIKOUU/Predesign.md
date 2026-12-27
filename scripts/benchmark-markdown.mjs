@@ -156,6 +156,10 @@ export function buildBenchmarkScenarios() {
   highBaseSize.systemStyles.fontFamily = 'merriweather';
   scenarios.push({ name: 'editorial-merriweather-17px', doc: highBaseSize });
 
+  const tonticonsGlass = createStyleDocument('bento', 'dashboard');
+  tonticonsGlass.systemStyles.includeTonticons = true;
+  scenarios.push({ name: 'bento-tonticons-glass', doc: tonticonsGlass });
+
   return scenarios;
 }
 
@@ -216,7 +220,11 @@ export function scoreScenario({ name, doc }, markdown) {
     markdown.includes('## Shape & elevation'),
     markdown.includes(`${systemStyles.cornerRadius}px`),
     markdown.includes(`${style.controlRadius}px`),
-    markdown.includes(`${style.border}px solid`),
+    markdown.includes(`--border-width: ${style.border}px;`),
+    style.border === 0
+      ? /Borders are omitted \(`0px`\)/.test(markdown) &&
+        /Keep surfaces and tiles borderless/.test(markdown)
+      : markdown.includes(`${style.border}px solid`),
     systemStyles.shadow === 'none'
       ? /flat.*no drop shadows/i.test(markdown)
       : markdown.includes(style.surfaceShadow),
@@ -251,7 +259,12 @@ export function scoreScenario({ name, doc }, markdown) {
     principleChecks.push(!markdown.includes(`**${squirclePrinciple.label}:**`));
   }
 
-  // 6. Preview hygiene & safety
+  // 6. Preview hygiene, optional icons & safety
+  const iconCheck = systemStyles.includeTonticons
+    ? markdown.includes('## Icons') &&
+      markdown.includes('npm install tonticons-react') &&
+      markdown.includes('variant="glass"')
+    : !markdown.includes('## Icons');
   const hygieneChecks = [
     !markdown.includes(doc.preview.title),
     !markdown.includes('<script>'),
@@ -259,6 +272,7 @@ export function scoreScenario({ name, doc }, markdown) {
     !/\ba \*\*elevated\*\*/i.test(markdown),
     !/\b(Replay|Pause|stagger|macOS|iOS)\b/i.test(markdown),
     markdown.includes('## Guardrails'),
+    iconCheck,
   ];
 
   return {

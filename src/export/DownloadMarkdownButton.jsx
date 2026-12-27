@@ -1,6 +1,6 @@
 /** Turns the current validated design into a downloadable Markdown brief and reports success or export errors. */
 import { useState } from 'react';
-import { ArrowDownToLine, Check } from 'lucide-react';
+import { Check, Download } from 'tonticons-react';
 import { useDesignStore } from '../design/useDesignStore';
 import { createDesignMarkdown } from './createDesignMarkdown';
 import { downloadMarkdown } from './downloadMarkdown';
@@ -27,7 +27,11 @@ export default function DownloadMarkdownButton() {
   return (
     <div className={styles.container}>
       <button type="button" className={styles.button} onClick={handleDownload}>
-        {downloaded === document ? <Check size={13} /> : <ArrowDownToLine size={13} />}
+        {downloaded === document ? (
+          <Check variant="glass" size={14} aria-hidden="true" />
+        ) : (
+          <Download variant="glass" size={14} aria-hidden="true" />
+        )}
         <span>
           Download <span className={styles.extension}>.md</span>
         </span>

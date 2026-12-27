@@ -1,4 +1,4 @@
-﻿<!-- Describes the Predesign.md workspace, portable Markdown export, and local development. -->
+<!-- Describes the Predesign.md workspace, portable Markdown export, and local development. -->
 
 # Predesign.md
 
@@ -17,9 +17,7 @@ The workspace runs in the browser and saves the current design locally. A prior 
 
 The editor theme defaults to dark and is saved independently. Preview motion respects the device's reduced-motion preference. Webfonts and their licenses ship with the static build.
 
-The editor and desktop frame use five [Shipbits Mono icons](https://shipbits.dev/icons) by Jansen Cadorna. The [original SVGs](https://github.com/cadornajansen/shipbits/tree/a30e304bd75baf7efec694c3e6d6b2f6c25a8428/public/icons/mono) are bundled locally with their [MIT license](public/icon-licenses/shipbits.txt).
-
-The Dark mode switch uses [Jiggicons](https://jiggicons.com/docs/react) by Adrian Abelarde. Its thumb follows the saved theme and respects reduced motion. The [license](public/icon-licenses/jiggicons.txt) ships with the app.
+The workspace icons and Dark mode switch use [tonticons-react](https://www.npmjs.com/package/tonticons-react) inline SVGs (no external asset requests).
 
 ## Develop locally
 

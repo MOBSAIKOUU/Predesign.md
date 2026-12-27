@@ -68,6 +68,36 @@ it('exports corner radius, shadow, and optional squircle alongside built-in prin
   expect(md).toContain('**Smooth squircle corners:**');
   expect(md).toContain('**Visual alignment:**');
   expect(md).toContain('**Consistent 8px spacing:**');
+  expect(md).not.toContain('## Icons');
+});
+
+it('includes Tonticons install and usage instructions only when enabled', () => {
+  const doc = createStyleDocument('minimalism');
+  expect(createDesignMarkdown(doc)).not.toContain('tonticons-react');
+  doc.systemStyles.includeTonticons = true;
+  const md = createDesignMarkdown(doc);
+  expect(md).toContain('## Icons');
+  expect(md).toContain('npm install tonticons-react');
+  expect(md).toContain("from 'tonticons-react'");
+  expect(md).toContain('variant="glass"');
+});
+
+it('matches borderless guidance for minimalism and bento while keeping borders for others', () => {
+  for (const id of ['minimalism', 'bento']) {
+    const md = createDesignMarkdown(createStyleDocument(id));
+    expect(md, id).toContain('--border-width: 0px;');
+    expect(md, id).toMatch(/Borders are omitted \(`0px`\)/);
+    expect(md, id).toMatch(/Keep surfaces and tiles borderless/);
+  }
+  for (const [id, width] of [
+    ['editorial', 1],
+    ['utilitarian', 1],
+    ['brutalism', 2],
+  ]) {
+    const md = createDesignMarkdown(createStyleDocument(id));
+    expect(md, id).toContain(`--border-width: ${width}px;`);
+    expect(md, id).toContain(`Borders use ${width}px solid`);
+  }
 });
 
 it.each(styleIds)('assigns each chosen typeface to the correct %s text roles', (id) => {
@@ -120,7 +150,7 @@ it.each(styleIds)('maps all palettes to specific %s uses, including on dark surf
         ['Surface', colors.surfaceColor, expect.stringMatching(/media|panel|tile/i)],
         ['Text', colors.textColor, expect.stringMatching(/headings.*body/i)],
         ['Secondary text', colors.mutedColor, expect.stringMatching(/captions|metadata/i)],
-        ['Border', colors.borderColor, expect.stringMatching(/divider|rule/i)],
+        ['Border', colors.borderColor, expect.stringMatching(/divider|rule|borderless/i)],
         ['Accent', colors.primaryColor, expect.stringMatching(/primary action/i)],
         [
           'Text on accent',

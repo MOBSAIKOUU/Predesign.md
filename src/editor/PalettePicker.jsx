@@ -1,6 +1,6 @@
 /** Shows all color presets together in one compact browser and derives the selected preset from the six current system colors. */
 import { useId, useState } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown } from 'tonticons-react';
 import { colorPalettes } from '../design/colorPalettes';
 import styles from './PalettePicker.module.css';
 
@@ -43,7 +43,7 @@ export default function PalettePicker({ direction, systemStyles, onPaletteChange
         <span>
           {isDefault ? direction.label + ' default' : (selected?.name ?? 'Custom colors')}
         </span>
-        <ChevronDown size={12} />
+        <ChevronDown variant="glass" size={12} aria-hidden="true" />
       </button>
       <div id={listId} hidden={!expanded} className={styles.grid} aria-label="Color palettes">
         {colorPalettes.map((palette) => (
@@ -58,7 +58,9 @@ export default function PalettePicker({ direction, systemStyles, onPaletteChange
             <PaletteSwatches colors={palette.colors} />
             <span>
               {palette.name}
-              {selected?.id === palette.id && <Check size={11} />}
+              {selected?.id === palette.id && (
+                <Check variant="glass" size={11} aria-hidden="true" />
+              )}
             </span>
           </button>
         ))}

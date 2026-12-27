@@ -1,5 +1,5 @@
 /** Chooses and replays an entrance effect in the preview. */
-import { Pause, Play, RotateCcw } from 'lucide-react';
+import { Play, Refresh, Stop } from 'tonticons-react';
 import { motionProfiles, resolveMotion } from '../motion/motionProfiles';
 import useReducedMotion from '../motion/useReducedMotion';
 import styles from './MotionControls.module.css';
@@ -57,7 +57,7 @@ export default function MotionControls({
             disabled={reducedMotion}
             onClick={onReplay}
           >
-            <RotateCcw size={16} />
+            <Refresh variant="glass" size={16} aria-hidden="true" />
             Replay
           </button>
           <button
@@ -67,7 +67,11 @@ export default function MotionControls({
             disabled={reducedMotion || !active}
             onClick={onTogglePaused}
           >
-            {paused ? <Play size={16} /> : <Pause size={16} />}
+            {paused ? (
+              <Play variant="glass" size={16} aria-hidden="true" />
+            ) : (
+              <Stop variant="glass" size={16} aria-hidden="true" />
+            )}
             {paused ? 'Resume' : 'Pause'}
           </button>
         </div>

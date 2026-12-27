@@ -1,8 +1,6 @@
 /** Composes the workspace header, design panel, and live preview. Registers browser lifecycle saving without owning design-update logic. */
 import { useEffect, useRef } from 'react';
-import { ToggleLeft } from 'jiggicons-react';
-import { Check, TriangleAlert, X } from 'lucide-react';
-import ShipbitsIcon from '../assets/shipbits/ShipbitsIcon';
+import { Check, Close, Help, ToggleSwitch, Warning } from 'tonticons-react';
 import { useInterfaceTheme } from './useInterfaceTheme';
 import darkLogo from '../assets/md-logo-dark.svg';
 import lightLogo from '../assets/md-logo-light.svg';
@@ -80,8 +78,8 @@ export default function App() {
         </div>
         <div className={styles.headerActions}>
           <span className={styles.saveStatus} data-warning={saveWarning} role="status">
-            {saveStatus === 'saved' && <Check size={16} />}
-            {saveWarning && <TriangleAlert size={16} />}
+            {saveStatus === 'saved' && <Check variant="glass" size={16} aria-hidden="true" />}
+            {saveWarning && <Warning variant="glass" size={16} aria-hidden="true" />}
             {saveLabels[saveStatus]}
           </span>
           <button
@@ -94,11 +92,11 @@ export default function App() {
             title={isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           >
             <span>Dark mode</span>
-            <ToggleLeft variant="solid" size={36} animate="none" />
+            <ToggleSwitch variant="glass" size={30} trigger="none" aria-hidden="true" />
           </button>
           <details ref={help} className={styles.help}>
             <summary aria-label="How Predesign.md works" title="How Predesign.md works">
-              <ShipbitsIcon name="book" size={20} />
+              <Help variant="glass" size={18} aria-hidden="true" />
             </summary>
             <div>
               <strong>How to use</strong>
@@ -125,7 +123,7 @@ export default function App() {
         <div className={styles.notice} role="status" data-editor-chrome>
           <span>{notice}</span>
           <button type="button" aria-label="Dismiss message" onClick={clearNotice}>
-            <X size={13} />
+            <Close variant="glass" size={13} aria-hidden="true" />
           </button>
         </div>
       )}

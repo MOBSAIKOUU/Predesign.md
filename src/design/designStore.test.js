@@ -133,3 +133,14 @@ it('toggles and persists UI/UX principles and defaults older saves without princ
     'eight-point-grid',
   ]);
 });
+
+it('persists the optional Tonticons setting and defaults older saves to false', () => {
+  const legacy = createStyleDocument('minimalism', 'landing');
+  delete legacy.systemStyles.includeTonticons;
+  const storage = memoryStorage(JSON.stringify(legacy));
+  const store = createDesignStore({ storage });
+  expect(store.getState().design.systemStyles.includeTonticons).toBe(false);
+  store.getState().updateSystemStyle('includeTonticons', true);
+  store.getState().flushSave();
+  expect(createDesignStore({ storage }).getState().design.systemStyles.includeTonticons).toBe(true);
+});

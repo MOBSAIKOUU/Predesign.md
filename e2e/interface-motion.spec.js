@@ -1,4 +1,4 @@
-﻿/** Checks purposeful editor motion, reduced-motion support, and keyboard focus without involving template animations. */
+/** Checks purposeful editor motion, reduced-motion support, and keyboard focus without involving template animations. */
 import { expect, test } from '@playwright/test';
 
 test('animates editor disclosures and feedback, and disables both for reduced motion', async ({
@@ -26,7 +26,7 @@ test('animates editor disclosures and feedback, and disables both for reduced mo
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(palettes).toHaveCSS('animation-duration', '0s');
   await expect(themeToggle).toHaveCSS('transition-duration', '0s');
-  await expect(themeToggle.locator('[data-rig-layer="1"]')).toHaveCSS('transition-duration', '0s');
+  await expect(themeToggle.locator('[data-part="knob"]')).toHaveCSS('transition-duration', '0s');
 });
 
 test('shows keyboard focus on editor actions', async ({ page }) => {
