@@ -124,8 +124,8 @@ export default function DesignPanel() {
             onClick={undoStyle}
             title={'Restore ' + styleDirections[previousStyle.styleId].label}
             aria-label="Undo style change"
-          >
-            <ArrowLeft variant="glass" size={16} aria-hidden="true" />
+            >
+              <ArrowLeft variant="glass" size={16} aria-hidden="true" />
           </button>
         )}
         <button
@@ -163,7 +163,7 @@ export default function DesignPanel() {
           title="Reset current design"
           onClick={restoreDefaults}
         >
-          <Refresh variant="glass" size={16} aria-hidden="true" />
+          <Refresh variant="glass" size={16} trigger="click" aria-hidden="true" />
         </button>
       </div>
       <div className={styles.panelScroll}>
