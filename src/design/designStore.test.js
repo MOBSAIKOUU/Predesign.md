@@ -150,13 +150,22 @@ it('undoes any design change in reverse order, including reset', () => {
   const initial = store.getState().design;
 
   store.getState().updateSystemStyle('primaryColor', '#123456');
+  store.getState().applyPalette('navy');
+  store.getState().applyPalette('navy'); // no-op should not add a duplicate history entry
   store.getState().updateSystemStyle('fontFamily', 'montserrat');
+  store.getState().updateSystemStyle('baseFontSize', 16);
   store.getState().updateSystemStyle('cornerRadius', 16);
+  store.getState().updateSystemStyle('density', 'compact');
+  store.getState().updateSystemStyle('shadow', 'elevated');
+  store.getState().togglePrinciple('squircle');
+  store.getState().updateSystemStyle('includeTonticons', true);
+  store.getState().updateMotion('profileId', 'stagger');
+  store.getState().selectPreview('dashboard');
   store.getState().applyStylePreset('editorial');
   store.getState().updatePreviewTitle('Custom title');
   store.getState().restoreDefaults();
 
-  expect(store.getState().history).toHaveLength(6);
+  expect(store.getState().history).toHaveLength(14);
 
   store.getState().undo();
   expect(store.getState().design.preview.title).toBe('Custom title');
@@ -168,15 +177,45 @@ it('undoes any design change in reverse order, including reset', () => {
 
   store.getState().undo();
   expect(store.getState().design.styleId).toBe(initial.styleId);
-  expect(store.getState().design.systemStyles.cornerRadius).toBe(16);
+  expect(store.getState().design.preview.layoutId).toBe('dashboard');
+  expect(store.getState().design.motion.profileId).toBe('stagger');
+  expect(store.getState().design.systemStyles.includeTonticons).toBe(true);
+  expect(store.getState().design.systemStyles.principles).toEqual(['squircle']);
 
-  store.getState().undo();
-  expect(store.getState().design.systemStyles.fontFamily).toBe('montserrat');
-
-  store.getState().undo();
-  expect(store.getState().design.systemStyles.primaryColor).toBe('#123456');
-
-  store.getState().undo();
+  while (store.getState().history.length > 0) {
+    store.getState().undo();
+  }
   expect(store.getState().design).toEqual(initial);
+  expect(store.getState().history).toHaveLength(0);
+});
+
+it('coalesces rapid color, slider, and title edits into one undo step per burst', () => {
+  const store = createDesignStore({ storage: memoryStorage() });
+  const initialColor = store.getState().design.systemStyles.primaryColor;
+  const initialRadius = store.getState().design.systemStyles.cornerRadius;
+
+  store.getState().updateSystemStyle('primaryColor', '#111111');
+  store.getState().updateSystemStyle('primaryColor', '#222222');
+  store.getState().updateSystemStyle('primaryColor', '#333333');
+  expect(store.getState().history).toHaveLength(1);
+
+  store.getState().updateSystemStyle('cornerRadius', 8);
+  store.getState().updateSystemStyle('cornerRadius', 12);
+  store.getState().updateSystemStyle('cornerRadius', 16);
+  expect(store.getState().history).toHaveLength(2);
+
+  store.getState().updatePreviewTitle('H');
+  store.getState().updatePreviewTitle('He');
+  store.getState().updatePreviewTitle('Hey');
+  expect(store.getState().history).toHaveLength(3);
+
+  store.getState().undo();
+  expect(store.getState().design.preview.title).toBe('Project overview');
+
+  store.getState().undo();
+  expect(store.getState().design.systemStyles.cornerRadius).toBe(initialRadius);
+
+  store.getState().undo();
+  expect(store.getState().design.systemStyles.primaryColor).toBe(initialColor);
   expect(store.getState().history).toHaveLength(0);
 });

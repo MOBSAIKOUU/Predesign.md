@@ -8,27 +8,56 @@ import { getStyleDefaults, styleIds } from './styleDirections';
 import { createStyleDocument, styleDocumentSchema } from './styleDocument';
 
 const MAX_HISTORY = 50;
+const COALESCE_MS = 400;
+const coalescedSystemStyleKeys = new Set([
+  'primaryColor',
+  'backgroundColor',
+  'surfaceColor',
+  'textColor',
+  'mutedColor',
+  'borderColor',
+  'baseFontSize',
+  'cornerRadius',
+]);
 
 export function createDesignStore({ storage } = {}) {
   let store;
+  let lastEditKey = null;
+  let lastEditTime = 0;
   const persistence = createDesignStorage({
     storage,
     onStatusChange: (saveStatus) => store.setState({ saveStatus }),
   });
   const restored = persistence.load();
 
-  function updateDocument(nextDesign, notice = '', { recordHistory = true } = {}) {
+  function updateDocument(
+    nextDesign,
+    notice = '',
+    { recordHistory = true, coalesceKey = null } = {},
+  ) {
     const result = styleDocumentSchema.safeParse(nextDesign);
     if (!result.success) {
       store.setState({ notice: 'Please use a supported value for that setting.' });
       return false;
     }
     const current = store.getState();
-    const history = recordHistory
-      ? [...current.history.slice(-(MAX_HISTORY - 1)), current.design]
-      : current.history;
+    const changed = JSON.stringify(result.data) !== JSON.stringify(current.design);
+    let history = current.history;
+    if (recordHistory && changed) {
+      const now = Date.now();
+      const shouldCoalesce =
+        coalesceKey !== null && coalesceKey === lastEditKey && now - lastEditTime < COALESCE_MS;
+      if (!shouldCoalesce) {
+        history = [...current.history.slice(-(MAX_HISTORY - 1)), current.design];
+      }
+      lastEditKey = coalesceKey;
+      lastEditTime = now;
+    } else if (!recordHistory) {
+      lastEditKey = null;
+      lastEditTime = 0;
+    }
     store.setState({ design: result.data, history, notice });
-    return true;
+    return changed;
   }
 
   store = createStore((set, get) => ({
@@ -59,7 +88,9 @@ export function createDesignStore({ storage } = {}) {
     updatePreviewTitle(title) {
       const current = get().design;
       if (current.preview.title === title) return;
-      updateDocument({ ...current, preview: { ...current.preview, title } });
+      updateDocument({ ...current, preview: { ...current.preview, title } }, '', {
+        coalesceKey: 'preview:title',
+      });
     },
 
     applyPalette(paletteId) {
@@ -91,7 +122,9 @@ export function createDesignStore({ storage } = {}) {
     updateSystemStyle(key, value) {
       const current = get().design;
       if (current.systemStyles[key] === value) return;
-      updateDocument({ ...current, systemStyles: { ...current.systemStyles, [key]: value } });
+      updateDocument({ ...current, systemStyles: { ...current.systemStyles, [key]: value } }, '', {
+        coalesceKey: coalescedSystemStyleKeys.has(key) ? `systemStyle:${key}` : null,
+      });
     },
 
     togglePrinciple(principleId) {
