@@ -92,8 +92,8 @@ function PreviewSettings({ preview, onLayoutChange, onTitleChange }) {
 
 export default function DesignPanel() {
   const [view, setView] = useState('split');
-  const previousStyle = useDesignStore((state) => state.previousStyle);
-  const undoStyle = useDesignStore((state) => state.undoStyleChange);
+  const canUndo = useDesignStore((state) => state.history.length > 0);
+  const undo = useDesignStore((state) => state.undo);
   const active = useDesignStore((state) => state.previewMotionActive);
   const document = useDesignStore((state) => state.design);
   const applyStylePreset = useDesignStore((state) => state.applyStylePreset);
@@ -117,15 +117,15 @@ export default function DesignPanel() {
     >
       <div className={styles.panelHeader}>
         <h1>Design Palette</h1>
-        {previousStyle && (
+        {canUndo && (
           <button
             type="button"
             className={styles.iconButton}
-            onClick={undoStyle}
-            title={'Restore ' + styleDirections[previousStyle.styleId].label}
-            aria-label="Undo style change"
-            >
-              <ArrowLeft variant="glass" size={16} aria-hidden="true" />
+            onClick={undo}
+            title="Undo last change"
+            aria-label="Undo"
+          >
+            <ArrowLeft variant="glass" size={16} aria-hidden="true" />
           </button>
         )}
         <button

@@ -7,6 +7,8 @@ import { createDesignStorage } from './designStorage';
 import { getStyleDefaults, styleIds } from './styleDirections';
 import { createStyleDocument, styleDocumentSchema } from './styleDocument';
 
+const MAX_HISTORY = 50;
+
 export function createDesignStore({ storage } = {}) {
   let store;
   const persistence = createDesignStorage({
@@ -15,19 +17,24 @@ export function createDesignStore({ storage } = {}) {
   });
   const restored = persistence.load();
 
-  function updateDocument(nextDesign, notice = '') {
+  function updateDocument(nextDesign, notice = '', { recordHistory = true } = {}) {
     const result = styleDocumentSchema.safeParse(nextDesign);
     if (!result.success) {
       store.setState({ notice: 'Please use a supported value for that setting.' });
-      return;
+      return false;
     }
-    store.setState({ design: result.data, notice });
+    const current = store.getState();
+    const history = recordHistory
+      ? [...current.history.slice(-(MAX_HISTORY - 1)), current.design]
+      : current.history;
+    store.setState({ design: result.data, history, notice });
+    return true;
   }
 
   store = createStore((set, get) => ({
     design: restored.document ?? createStyleDocument(),
+    history: [],
     previewMotionReplayCount: 0,
-    previousStyle: null,
     previewMotionActive: false,
     setMotionActive: (previewMotionActive) => set({ previewMotionActive }),
     previewMotionPaused: false,
@@ -51,6 +58,7 @@ export function createDesignStore({ storage } = {}) {
 
     updatePreviewTitle(title) {
       const current = get().design;
+      if (current.preview.title === title) return;
       updateDocument({ ...current, preview: { ...current.preview, title } });
     },
 
@@ -64,21 +72,25 @@ export function createDesignStore({ storage } = {}) {
     applyStylePreset(styleId) {
       const current = get().design;
       if (!styleIds.includes(styleId) || current.styleId === styleId) return;
-      set({ previousStyle: { styleId: current.styleId, systemStyles: current.systemStyles } });
-      updateDocument({ ...current, styleId, systemStyles: getStyleDefaults(styleId) });
-      get().replayPreviewMotion();
+      if (updateDocument({ ...current, styleId, systemStyles: getStyleDefaults(styleId) })) {
+        get().replayPreviewMotion();
+      }
     },
 
-    undoStyleChange() {
-      const { previousStyle, design } = get();
-      if (!previousStyle) return;
-      updateDocument({ ...design, ...previousStyle });
-      set({ previousStyle: null });
-      get().replayPreviewMotion();
+    undo() {
+      const { history, design } = get();
+      if (history.length === 0) return;
+      const previous = history[history.length - 1];
+      set({ history: history.slice(0, -1), previewMotionPaused: false });
+      updateDocument(previous, '', { recordHistory: false });
+      if (previous.styleId !== design.styleId) {
+        get().replayPreviewMotion();
+      }
     },
 
     updateSystemStyle(key, value) {
       const current = get().design;
+      if (current.systemStyles[key] === value) return;
       updateDocument({ ...current, systemStyles: { ...current.systemStyles, [key]: value } });
     },
 
@@ -117,7 +129,6 @@ export function createDesignStore({ storage } = {}) {
     },
 
     restoreDefaults() {
-      set({ previousStyle: null });
       const current = get().design;
       set({ previewMotionPaused: false });
       updateDocument(

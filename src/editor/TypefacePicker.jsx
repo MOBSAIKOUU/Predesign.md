@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'tonticons-react';
 import { fontOptions } from '../design/fontOptions';
 import styles from './EditorFields.module.css';
@@ -11,6 +11,7 @@ const groups = ['Bundled sans serif', 'Bundled serif & mono', 'System fonts'].ma
 export default function TypefacePicker({ value, weight, onChange }) {
   const id = useId();
   const [expanded, setExpanded] = useState(false);
+  const containerRef = useRef(null);
   const trigger = useRef(null);
   const selected = fontOptions[value];
   function sample(font) {
@@ -19,8 +20,19 @@ export default function TypefacePicker({ value, weight, onChange }) {
 
   function close() {
     setExpanded(false);
-    trigger.current.focus();
+    trigger.current?.focus();
   }
+
+  useEffect(() => {
+    if (!expanded) return undefined;
+    function dismiss(event) {
+      if (!containerRef.current?.contains(event.target)) {
+        setExpanded(false);
+      }
+    }
+    document.addEventListener('pointerdown', dismiss);
+    return () => document.removeEventListener('pointerdown', dismiss);
+  }, [expanded]);
 
   if (globalThis.CSS?.supports?.('appearance: base-select')) {
     return (
@@ -49,6 +61,7 @@ export default function TypefacePicker({ value, weight, onChange }) {
   // System menus can ignore webfonts. Keep the samples in the document in that case.
   return (
     <div
+      ref={containerRef}
       className={styles.field}
       onKeyDown={(event) => {
         if (expanded && event.key === 'Escape') close();

@@ -29,11 +29,12 @@ export default function App() {
 
   useEffect(() => {
     const panel = help.current;
+    if (!panel) return undefined;
     function dismiss(event) {
       if (!panel.open) return;
       if (event.type === 'keydown') {
         if (event.key !== 'Escape') return;
-        panel.querySelector('summary').focus();
+        panel.querySelector('summary')?.focus();
       } else if (panel.contains(event.target)) return;
       panel.open = false;
     }

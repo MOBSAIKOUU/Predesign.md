@@ -144,3 +144,39 @@ it('persists the optional Tonticons setting and defaults older saves to false', 
   store.getState().flushSave();
   expect(createDesignStore({ storage }).getState().design.systemStyles.includeTonticons).toBe(true);
 });
+
+it('undoes any design change in reverse order, including reset', () => {
+  const store = createDesignStore({ storage: memoryStorage() });
+  const initial = store.getState().design;
+
+  store.getState().updateSystemStyle('primaryColor', '#123456');
+  store.getState().updateSystemStyle('fontFamily', 'montserrat');
+  store.getState().updateSystemStyle('cornerRadius', 16);
+  store.getState().applyStylePreset('editorial');
+  store.getState().updatePreviewTitle('Custom title');
+  store.getState().restoreDefaults();
+
+  expect(store.getState().history).toHaveLength(6);
+
+  store.getState().undo();
+  expect(store.getState().design.preview.title).toBe('Custom title');
+  expect(store.getState().design.styleId).toBe('editorial');
+
+  store.getState().undo();
+  expect(store.getState().design.preview.title).toBe(initial.preview.title);
+  expect(store.getState().design.styleId).toBe('editorial');
+
+  store.getState().undo();
+  expect(store.getState().design.styleId).toBe(initial.styleId);
+  expect(store.getState().design.systemStyles.cornerRadius).toBe(16);
+
+  store.getState().undo();
+  expect(store.getState().design.systemStyles.fontFamily).toBe('montserrat');
+
+  store.getState().undo();
+  expect(store.getState().design.systemStyles.primaryColor).toBe('#123456');
+
+  store.getState().undo();
+  expect(store.getState().design).toEqual(initial);
+  expect(store.getState().history).toHaveLength(0);
+});

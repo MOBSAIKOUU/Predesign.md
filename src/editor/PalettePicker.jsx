@@ -1,5 +1,5 @@
 /** Shows all color presets together in one compact browser and derives the selected preset from the six current system colors. */
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Check, ChevronDown } from 'tonticons-react';
 import { colorPalettes } from '../design/colorPalettes';
 import styles from './PalettePicker.module.css';
@@ -16,7 +16,29 @@ function PaletteSwatches({ colors }) {
 
 export default function PalettePicker({ direction, systemStyles, onPaletteChange }) {
   const [expanded, setExpanded] = useState(false);
+  const pickerRef = useRef(null);
+  const triggerRef = useRef(null);
   const listId = useId();
+
+  useEffect(() => {
+    if (!expanded) return undefined;
+    function dismiss(event) {
+      if (event.type === 'keydown') {
+        if (event.key !== 'Escape') return;
+        setExpanded(false);
+        triggerRef.current?.focus();
+      } else if (!pickerRef.current?.contains(event.target)) {
+        setExpanded(false);
+      }
+    }
+    document.addEventListener('pointerdown', dismiss);
+    document.addEventListener('keydown', dismiss);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('keydown', dismiss);
+    };
+  }, [expanded]);
+
   const selected = colorPalettes.find((palette) =>
     Object.entries(palette.colors).every(
       ([key, color]) => systemStyles[key].toLowerCase() === color,
@@ -30,8 +52,9 @@ export default function PalettePicker({ direction, systemStyles, onPaletteChange
   );
 
   return (
-    <div className={styles.picker}>
+    <div ref={pickerRef} className={styles.picker}>
       <button
+        ref={triggerRef}
         type="button"
         className={styles.browse}
         aria-label="Browse palettes"

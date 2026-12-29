@@ -39,16 +39,20 @@ test('marks the active style and palette without card borders in either theme', 
   }
 });
 
-test('undo recovers custom appearance without reverting the preview title', async ({ page }) => {
+test('undo steps back through design changes across fonts, styles, and preview title', async ({
+  page,
+}) => {
   await page.goto('/');
   await expect(page.getByText('Minimalism default')).toBeVisible();
   const font = page.getByLabel('Display typeface');
   await font.selectOption('montserrat');
   await page.getByRole('radio', { name: 'Editorial' }).check();
   await page.getByLabel('Preview title').fill('Keep this');
-  await page.getByRole('button', { name: 'Undo style change' }).click();
+  const undo = page.getByRole('button', { name: 'Undo' });
+  await undo.click();
+  await expect(page.getByLabel('Preview title')).toHaveValue('Project overview');
+  await undo.click();
   await expect(font).toHaveValue('montserrat');
-  await expect(page.getByLabel('Preview title')).toHaveValue('Keep this');
   await page.reload();
   await expect(font).toHaveValue('montserrat');
 });
