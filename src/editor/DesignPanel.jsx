@@ -64,7 +64,6 @@ function PreviewSettings({ preview, onLayoutChange, onTitleChange }) {
           <Image variant="glass" size={16} aria-hidden="true" />
           Preview
         </h2>
-        <span className={fields.badge}>Preview only</span>
       </div>
       <label className={fields.field}>
         <span className={fields.fieldLabel}>Preview layout</span>
